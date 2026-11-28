@@ -1,6 +1,9 @@
 /* =========================================================
    HOW IT WORKS & WEBSITE FEATURES SECTION
    Soft-UI Neumorphic Grey Theme (#E9ECF1 / #EEF1F6)
+   Strict Palette: Ink #14213D, Body #374151, Muted #5B6472,
+   Borders #C5CBD6, Brand Green #2F7D1F, Warm Amber #B45309
+   Solid colours only: no gradients, no glow, no coloured shadows
    ========================================================= */
 
 @import "../../styles/soft-ui.css";
@@ -11,8 +14,8 @@
     z-index: 5;
     padding-block: clamp(52px, 7vw, 88px);
     background-color: var(--su-bg);
-    border-top: 1px solid var(--su-border-subtle);
-    border-bottom: 1px solid var(--su-border-subtle);
+    border-top: 1px solid var(--su-border-secondary);
+    border-bottom: 1px solid var(--su-border-secondary);
     scroll-margin-top: 96px;
     overflow: hidden;
     box-sizing: border-box;
@@ -44,12 +47,11 @@
     padding: 6px 16px;
     border-radius: var(--su-radius-pill);
     background: var(--su-surface);
+    border: 1px solid var(--su-border-secondary);
     box-shadow: var(--su-shadow-pressed-sm);
-    color: var(--su-accent);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    color: var(--su-amber);
+    font-size: 12.5px;
+    font-weight: 600;
     margin-bottom: 16px;
     line-height: 1;
 }
@@ -72,7 +74,7 @@
 
 .hiw-subtitle {
     margin: 12px auto 0;
-    color: var(--su-text-muted);
+    color: var(--su-text-body);
     font-size: clamp(16px, 1.8vw, 18px);
     font-weight: 450;
     max-width: 620px;
@@ -91,23 +93,24 @@
 .hiw-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    gap: 20px;
     position: relative;
     z-index: 2;
 }
 
-/* Card Design */
+/* Card Design: Neutral soft grey with 1px #C5CBD6 border */
 .hiw-card {
     background: var(--su-surface);
+    border: 1px solid var(--su-border-secondary);
     border-radius: var(--su-radius-card);
-    min-height: 280px;
-    padding: 30px 26px;
+    min-height: 240px;
+    padding: 26px 22px;
     position: relative;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    box-shadow: var(--su-shadow-raised);
+    box-shadow: var(--su-shadow-raised-sm);
     box-sizing: border-box;
     transition:
         transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
@@ -130,90 +133,70 @@
 
 .hiw-card:hover {
     transform: translateY(-2px);
-    box-shadow: var(--su-shadow-raised-hover);
+    box-shadow: var(--su-shadow-raised);
 }
 
-/* Top Row: Icon badge + Watermark number */
+/* Top Row: Sentence-case Step label (amber #B45309, 600) + Watermark number */
 .hiw-card-top {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     position: relative;
     z-index: 2;
 }
 
-.hiw-icon-badge {
-    width: 48px;
-    height: 48px;
-    border-radius: var(--su-radius-btn);
-    background: var(--su-surface);
-    box-shadow: var(--su-shadow-pressed-sm);
-    color: var(--su-accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    z-index: 3;
-    flex-shrink: 0;
-    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.hiw-card:hover .hiw-icon-badge {
-    transform: scale(1.05);
-}
-
-.hiw-icon-svg {
+.hiw-step-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--su-amber);
     display: block;
-    stroke: currentColor;
+    line-height: 1;
 }
 
 .hiw-step-number {
-    font-size: 2.8rem;
+    font-size: 2rem;
     font-weight: 800;
     line-height: 1;
-    color: #C5CBD6;
+    color: var(--su-border-secondary);
     pointer-events: none;
-    font-family: "Space Grotesk", "Plus Jakarta Sans", monospace, sans-serif;
+    font-family: "Space Grotesk", monospace, sans-serif;
     user-select: none;
 }
 
-/* Card Content */
+/* Card Content: Icon placed beside heading (no coloured tile around icon) */
 .hiw-card-content {
-    margin-top: 18px;
+    margin-top: 14px;
     position: relative;
     z-index: 2;
 }
 
-.hiw-step-label {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    display: block;
-    margin-bottom: 8px;
-    line-height: 1;
-    color: var(--su-accent);
-}
-
 .hiw-card-title {
     margin: 0 0 8px;
-    font-size: 1.25rem;
+    font-size: 1.18rem;
     font-weight: 700;
     line-height: 1.3;
     color: var(--su-text-heading);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hiw-card-icon {
+    color: var(--su-accent);
+    flex-shrink: 0;
 }
 
 .hiw-card-desc {
     margin: 0;
     color: var(--su-text-body);
-    font-size: 16px;
-    line-height: 1.6;
+    font-size: 15px;
+    line-height: 1.55;
     font-weight: 400;
 }
 
-/* Bottom Pill Chip */
+/* Bottom Pill Chip: Neutral surface, 1px border, ink text */
 .hiw-card-bottom {
-    margin-top: 22px;
+    margin-top: 18px;
     position: relative;
     z-index: 2;
 }
@@ -222,14 +205,21 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 6px 14px;
+    padding: 5px 12px;
     border-radius: var(--su-radius-pill);
     background: var(--su-surface);
+    border: 1px solid var(--su-border-secondary);
     box-shadow: var(--su-shadow-pressed-sm);
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
-    color: var(--su-accent);
+    color: var(--su-text-heading);
     line-height: 1;
+}
+
+.hiw-chip.hiw-chip-active {
+    background: var(--su-tint-green-bg);
+    border-color: var(--su-tint-green-border);
+    color: var(--su-accent);
 }
 
 .hiw-chip-dot {
@@ -239,23 +229,52 @@
     background: var(--su-accent);
 }
 
-/* Responsive Rules */
-@media (max-width: 1024px) {
+/* Responsive Rules: 2 CARDS PER ROW ON PHONES (<= 640px) */
+@media (max-width: 1024px) and (min-width: 641px) {
     .hiw-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
+        gap: 16px;
     }
 }
 
 @media (max-width: 640px) {
     .hiw-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
     }
 
     .hiw-card {
         min-height: auto;
-        padding: 24px 20px;
+        padding: 16px 14px;
+        border-radius: 14px;
+    }
+
+    .hiw-card-title {
+        font-size: 14px;
+        gap: 6px;
+    }
+
+    .hiw-card-icon {
+        width: 16px;
+        height: 16px;
+    }
+
+    .hiw-card-desc {
+        font-size: 12.5px;
+        line-height: 1.5;
+    }
+
+    .hiw-step-number {
+        font-size: 1.5rem;
+    }
+
+    .hiw-step-label {
+        font-size: 11.5px;
+    }
+
+    .hiw-chip {
+        font-size: 11px;
+        padding: 4px 8px;
     }
 }
 

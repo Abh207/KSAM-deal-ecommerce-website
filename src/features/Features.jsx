@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Search,
@@ -17,7 +17,8 @@ import {
   ArrowRight,
   ExternalLink,
   Plus,
-  Check
+  Check,
+  Tag
 } from "lucide-react";
 import Navbar from "../deals/components/Navbar.jsx";
 import { supabase, isSupabaseConfigured } from "../lib/supabase.js";
@@ -58,7 +59,6 @@ const FAQ_ITEMS = [
     q: "Do you have personalised recommendations?",
     a: "Not yet. KSAM Deal currently focuses on direct keyword search, category filtering, and honest discount tracking across supported partner stores."
   }
-  // TODO: Add questions on retailer API integrations once additional merchant feeds are approved.
 ];
 
 function getWelcomeCountdown() {
@@ -73,6 +73,68 @@ function getWelcomeCountdown() {
   };
 }
 
+/* Accessible expandable text block for compact mobile cards */
+function ExpandableText({ text, id }) {
+  const [expanded, setExpanded] = useState(false);
+  const isLong = text && text.length > 70;
+
+  return (
+    <div className="ft-card-text-wrap">
+      <p
+        id={id}
+        className={`ft-card-text ${expanded || !isLong ? "is-expanded" : ""}`}
+      >
+        {text}
+      </p>
+      {isLong && (
+        <button
+          type="button"
+          aria-expanded={expanded}
+          aria-controls={id}
+          onClick={() => setExpanded((prev) => !prev)}
+          className="ft-read-more-btn"
+        >
+          {expanded ? "Read less" : "Read more"}
+        </button>
+      )}
+    </div>
+  );
+}
+
+/* Staggered card reveal observer (fires once, respects reduced motion) */
+function useCardReveal() {
+  const ref = useRef(null);
+  const [revealed, setRevealed] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setRevealed(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setRevealed(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return [ref, revealed];
+}
+
 export function Features() {
   const [openFaq, setOpenFaq] = useState(null);
   const [stores, setStores] = useState(DEFAULT_STORES);
@@ -81,6 +143,8 @@ export function Features() {
     categoriesCount: CATEGORY_TABS.filter((c) => c.id !== "all").length,
     dealsCount: 66
   });
+
+  const [whatCardsRef, whatCardsRevealed] = useCardReveal();
 
   // Welcome Offer states & working countdown timer
   const [countdown, setCountdown] = useState(getWelcomeCountdown);
@@ -168,10 +232,10 @@ export function Features() {
 
       <main className="ft-main-content">
         <div className="ft-container">
-          {/* 1. Page Header (Intro: Two Column Layout) */}
+          {/* 1. Page Header (Hero: Two Column Layout on Desktop, Stacked on Phones) */}
           <section className="ft-intro-card" aria-labelledby="features-title">
             <div className="ft-intro-grid">
-              <div>
+              <div className="ft-hero-text-col">
                 <h1 id="features-title" className="ft-title-main">
                   Features
                 </h1>
@@ -180,26 +244,70 @@ export function Features() {
                 </p>
                 <ul className="ft-intro-facts" aria-label="Key platform facts">
                   <li className="ft-intro-fact-item">
-                    <span className="ft-intro-fact-dot" aria-hidden="true" />
+                    <span className="ft-fact-check" aria-hidden="true">
+                      <Check size={16} strokeWidth={2.8} />
+                    </span>
                     <span>One search query searches across multiple stores</span>
                   </li>
                   <li className="ft-intro-fact-item">
-                    <span className="ft-intro-fact-dot" aria-hidden="true" />
+                    <span className="ft-fact-check" aria-hidden="true">
+                      <Check size={16} strokeWidth={2.8} />
+                    </span>
                     <span>Direct purchase links to official merchant storefronts</span>
                   </li>
                   <li className="ft-intro-fact-item">
-                    <span className="ft-intro-fact-dot" aria-hidden="true" />
+                    <span className="ft-fact-check" aria-hidden="true">
+                      <Check size={16} strokeWidth={2.8} />
+                    </span>
                     <span>Real discounts calculated whenever original MRP is provided</span>
                   </li>
                 </ul>
+
+                {/* Plain, accessible action buttons under bullets */}
+                <div className="ft-hero-actions">
+                  <a
+                    href={`${(BASE_URL || "/").replace(/\/*$/, "")}/index.html#deals`}
+                    className="ft-hero-btn-primary"
+                  >
+                    Browse deals
+                  </a>
+                  <a
+                    href={`${BASE_URL}terms.html#how-it-works`}
+                    className="ft-hero-btn-secondary"
+                  >
+                    How it works
+                  </a>
+                </div>
               </div>
 
-              {/* Minimal geometric illustration made of simple shapes */}
-              <div className="ft-illustration" aria-hidden="true">
-                <div className="ft-shape-outer">
-                  <div className="ft-shape-middle">
-                    <div className="ft-shape-inner">
-                      <Search size={24} strokeWidth={2.2} />
+              {/* Dynamic floating stack of three soft product cards */}
+              <div className="ft-hero-visual" aria-hidden="true">
+                <div className="ft-floating-stack">
+                  <div className="ft-floating-card ft-float-1">
+                    <div className="ft-float-icon-box">
+                      <Search size={22} strokeWidth={2.2} />
+                    </div>
+                    <div className="ft-float-card-content">
+                      <span className="ft-float-title">Search Products</span>
+                      <span className="ft-float-sub">Across multiple stores</span>
+                    </div>
+                  </div>
+                  <div className="ft-floating-card ft-float-2">
+                    <div className="ft-float-icon-box">
+                      <Tag size={22} strokeWidth={2.2} />
+                    </div>
+                    <div className="ft-float-card-content">
+                      <span className="ft-float-title">Compare Prices</span>
+                      <span className="ft-float-sub">Real calculated savings</span>
+                    </div>
+                  </div>
+                  <div className="ft-floating-card ft-float-3">
+                    <div className="ft-float-icon-box">
+                      <Store size={22} strokeWidth={2.2} />
+                    </div>
+                    <div className="ft-float-card-content">
+                      <span className="ft-float-title">Official Stores</span>
+                      <span className="ft-float-sub">Direct seller checkouts</span>
                     </div>
                   </div>
                 </div>
@@ -226,58 +334,83 @@ export function Features() {
             </div>
           </section>
 
-          {/* 2. What KSAM Deal Does (Varied Layout Grid) */}
+          {/* 2. What KSAM Deal Does */}
           <section className="ft-section ft-section-what" aria-labelledby="what-ks-does-title">
             <div className="ft-section-header">
               <h2 id="what-ks-does-title" className="ft-section-title">
                 What KSAM Deal Does
               </h2>
+              <div className="ft-section-title-bar" aria-hidden="true" />
               <p className="ft-section-desc">
                 Core discovery capabilities that help you compare and find deals without jumping across dozens of retailer apps.
               </p>
             </div>
 
-            <div className="ft-grid-what">
-              {/* Feature 1: One Search Across Stores (Full Span Card) */}
-              <article className="su-card su-card-hover ft-card-span-full">
-                <div className="ft-card-header">
-                  <Search size={22} className="ft-card-icon" strokeWidth={2.2} />
-                  <h3 className="ft-card-title">One search across stores</h3>
+            <div
+              ref={whatCardsRef}
+              className={`ft-grid-what ${whatCardsRevealed ? "is-revealed" : ""}`}
+            >
+              {/* Feature 1 */}
+              <article
+                className={`su-card su-card-hover ft-what-card ft-stagger-card ${whatCardsRevealed ? "is-revealed" : ""}`}
+                style={{ "--stagger-delay": "0ms" }}
+              >
+                <div>
+                  <div className="ft-card-top-marker">01</div>
+                  <div className="ft-card-header">
+                    <Search size={20} className="ft-card-icon" strokeWidth={2.2} />
+                    <h3 className="ft-card-title">One search across stores</h3>
+                  </div>
+                  <ExpandableText
+                    id="desc-what-1"
+                    text="Enter a product once and see matching items from different online stores in one list."
+                  />
                 </div>
-                <p className="ft-card-text">
-                  Instead of opening individual shopping apps, enter a product query once on KSAM Deal. The platform queries real-time merchant indexes and SerpApi shopping feeds to display matching items in a single view.
-                </p>
                 <div className="ft-card-pill-row">
                   <span className="ft-tag-pill">Unified Search Bar</span>
                   <span className="ft-tag-pill">Live Query Suggestions</span>
-                  <span className="ft-tag-pill">Zero Keyword Markups</span>
+                  <span className="ft-tag-pill">Search by product name</span>
                 </div>
               </article>
 
-              {/* Feature 2: See Prices From Different Stores (6 Span) */}
-              <article className="su-card su-card-hover ft-card-span-6">
-                <div className="ft-card-header">
-                  <GitCompare size={22} className="ft-card-icon" strokeWidth={2.2} />
-                  <h3 className="ft-card-title">See prices from different stores</h3>
+              {/* Feature 2 */}
+              <article
+                className={`su-card su-card-hover ft-what-card ft-stagger-card ${whatCardsRevealed ? "is-revealed" : ""}`}
+                style={{ "--stagger-delay": "80ms" }}
+              >
+                <div>
+                  <div className="ft-card-top-marker">02</div>
+                  <div className="ft-card-header">
+                    <GitCompare size={20} className="ft-card-icon" strokeWidth={2.2} />
+                    <h3 className="ft-card-title">See prices from different stores</h3>
+                  </div>
+                  <ExpandableText
+                    id="desc-what-2"
+                    text="View listed prices and current discounts from participating Indian retailers. When you find a product, you can see which store has the offer and visit that retailer directly to review their terms."
+                  />
                 </div>
-                <p className="ft-card-text">
-                  View listed prices and current discounts from participating Indian retailers. When you find a product, you can see which store has the offer and visit that retailer directly to review their terms.
-                </p>
                 <div className="ft-card-pill-row">
                   <span className="ft-tag-pill">Store Badges</span>
                   <span className="ft-tag-pill">Direct Store Outbound Links</span>
                 </div>
               </article>
 
-              {/* Feature 3: Find Discounted Products (6 Span) */}
-              <article className="su-card su-card-hover ft-card-span-6">
-                <div className="ft-card-header">
-                  <BadgePercent size={22} className="ft-card-icon" strokeWidth={2.2} />
-                  <h3 className="ft-card-title">Find discounted products</h3>
+              {/* Feature 3 */}
+              <article
+                className={`su-card su-card-hover ft-what-card ft-stagger-card ${whatCardsRevealed ? "is-revealed" : ""}`}
+                style={{ "--stagger-delay": "160ms" }}
+              >
+                <div>
+                  <div className="ft-card-top-marker">03</div>
+                  <div className="ft-card-header">
+                    <BadgePercent size={20} className="ft-card-icon" strokeWidth={2.2} />
+                    <h3 className="ft-card-title">Find discounted products</h3>
+                  </div>
+                  <ExpandableText
+                    id="desc-what-3"
+                    text="Discounts are displayed only when an original price or MRP is supplied alongside the sale price. We calculate and show the percentage savings so you know how much is discounted."
+                  />
                 </div>
-                <p className="ft-card-text">
-                  Discounts are displayed only when an original price or MRP is supplied alongside the sale price. We calculate and show the percentage savings so you know how much is discounted.
-                </p>
                 <div className="ft-card-pill-row">
                   <span className="ft-tag-pill">Original Price Strike-through</span>
                   <span className="ft-tag-pill">Percentage Discount Badges</span>
@@ -292,6 +425,7 @@ export function Features() {
               <h2 id="discovery-features-title" className="ft-section-title">
                 Deal Tracking &amp; Store Discovery
               </h2>
+              <div className="ft-section-title-bar" aria-hidden="true" />
               <p className="ft-section-desc">
                 Organize products you want to follow and explore deals across verified store partners and retail departments.
               </p>
@@ -299,14 +433,17 @@ export function Features() {
 
             <div className="ft-grid-discovery">
               {/* Deal Alerts */}
-              <article className="su-card su-card-hover">
-                <div className="ft-card-header">
-                  <Bell size={22} className="ft-card-icon" strokeWidth={2.2} />
-                  <h3 className="ft-card-title">Deal alerts</h3>
+              <article className="su-card su-card-hover ft-discovery-card">
+                <div>
+                  <div className="ft-card-header">
+                    <Bell size={20} className="ft-card-icon" strokeWidth={2.2} />
+                    <h3 className="ft-card-title">Deal alerts</h3>
+                  </div>
+                  <ExpandableText
+                    id="desc-disc-1"
+                    text="Set target price alerts on products you are watching. When you are signed in, you can configure price targets and view alert statuses in your account profile."
+                  />
                 </div>
-                <p className="ft-card-text">
-                  Set target price alerts on products you are watching. When you are signed in, you can configure price targets and view alert statuses in your account profile.
-                </p>
                 <div className="ft-card-pill-row">
                   <span className="ft-tag-pill">Custom Price Targets</span>
                   <span className="ft-tag-pill">Profile Sync</span>
@@ -314,14 +451,17 @@ export function Features() {
               </article>
 
               {/* Multiple Stores */}
-              <article className="su-card su-card-hover">
-                <div className="ft-card-header">
-                  <Store size={22} className="ft-card-icon" strokeWidth={2.2} />
-                  <h3 className="ft-card-title">Multiple stores</h3>
+              <article className="su-card su-card-hover ft-discovery-card">
+                <div>
+                  <div className="ft-card-header">
+                    <Store size={20} className="ft-card-icon" strokeWidth={2.2} />
+                    <h3 className="ft-card-title">Multiple stores</h3>
+                  </div>
+                  <ExpandableText
+                    id="desc-disc-2"
+                    text="We index deals from enabled e-commerce platforms across India. Here are the active partner stores currently supported:"
+                  />
                 </div>
-                <p className="ft-card-text">
-                  We index deals from enabled e-commerce platforms across India. Here are the active partner stores currently supported:
-                </p>
                 <div className="ft-card-pill-row" aria-label="Supported stores list">
                   {stores.map((s) => (
                     <span key={s.id || s.name} className="ft-tag-pill ft-tag-pill-active">
@@ -332,14 +472,17 @@ export function Features() {
               </article>
 
               {/* Product Discovery */}
-              <article className="su-card su-card-hover">
-                <div className="ft-card-header">
-                  <Layers size={22} className="ft-card-icon" strokeWidth={2.2} />
-                  <h3 className="ft-card-title">Product discovery</h3>
+              <article className="su-card su-card-hover ft-discovery-card">
+                <div>
+                  <div className="ft-card-header">
+                    <Layers size={20} className="ft-card-icon" strokeWidth={2.2} />
+                    <h3 className="ft-card-title">Product discovery</h3>
+                  </div>
+                  <ExpandableText
+                    id="desc-disc-3"
+                    text="Filter deals through standardized shopping categories to quickly browse the departments that matter to you:"
+                  />
                 </div>
-                <p className="ft-card-text">
-                  Filter deals through standardized shopping categories to quickly browse the departments that matter to you:
-                </p>
                 <div className="ft-card-pill-row" aria-label="Product categories list">
                   {categories.map((c) => (
                     <span key={c.id} className="ft-tag-pill">
@@ -357,6 +500,7 @@ export function Features() {
               <h2 id="trust-section-title" className="ft-section-title">
                 Platform Standards &amp; Shopper Trust
               </h2>
+              <div className="ft-section-title-bar" aria-hidden="true" />
               <p className="ft-section-desc">
                 Clear, factual information about how purchasing, pricing, privacy, and support work on KSAM Deal.
               </p>
@@ -364,15 +508,16 @@ export function Features() {
 
             <div className="ft-grid-trust">
               {/* How buying works */}
-              <article className="su-card su-card-hover ft-trust-card">
+              <article className="su-card su-card-hover ft-trust-card su-callout-green">
                 <div>
                   <div className="ft-card-header">
-                    <ExternalLink size={20} className="ft-card-icon" strokeWidth={2.2} />
+                    <ExternalLink size={18} className="ft-card-icon" strokeWidth={2.2} />
                     <h3 className="ft-card-title">Official store buying</h3>
                   </div>
-                  <p className="ft-card-text">
-                    You complete your purchase directly on the merchant's official website. Delivery, product packaging, and payment collection are managed by the seller.
-                  </p>
+                  <ExpandableText
+                    id="desc-trust-1"
+                    text="You complete your purchase directly on the merchant's official website. Delivery, product packaging, and payment collection are managed by the seller."
+                  />
                 </div>
                 <a href={`${BASE_URL}terms.html#how-it-works`} className="ft-trust-link">
                   <span>How buying works guide</span>
@@ -384,15 +529,16 @@ export function Features() {
               <article className="su-card su-card-hover ft-trust-card">
                 <div>
                   <div className="ft-card-header">
-                    <ShoppingBag size={20} className="ft-card-icon" strokeWidth={2.2} />
+                    <ShoppingBag size={18} className="ft-card-icon" strokeWidth={2.2} />
                     <h3 className="ft-card-title">Price &amp; availability</h3>
                   </div>
-                  <p className="ft-card-text">
-                    Retail prices and stock levels can change at any moment on external stores. The final price on the merchant's website at checkout is always authoritative.
-                  </p>
+                  <ExpandableText
+                    id="desc-trust-2"
+                    text="Retail prices and stock levels can change at any moment on external stores. The final price on the merchant's website at checkout is always authoritative."
+                  />
                 </div>
                 <span className="ft-trust-link" style={{ color: "var(--su-text-muted)" }}>
-                  Verified at merchant checkout
+                  <span>Verified at checkout</span>
                 </span>
               </article>
 
@@ -400,12 +546,13 @@ export function Features() {
               <article className="su-card su-card-hover ft-trust-card">
                 <div>
                   <div className="ft-card-header">
-                    <Heart size={20} className="ft-card-icon" strokeWidth={2.2} />
+                    <Heart size={18} className="ft-card-icon" strokeWidth={2.2} />
                     <h3 className="ft-card-title">Wishlist &amp; saved deals</h3>
                   </div>
-                  <p className="ft-card-text">
-                    Save deals to your local and account wishlist to keep track of products you want to buy later across sessions.
-                  </p>
+                  <ExpandableText
+                    id="desc-trust-3"
+                    text="Save deals to your local and account wishlist to keep track of products you want to buy later across sessions."
+                  />
                 </div>
                 <a href={`${BASE_URL}watchwishlist.html`} className="ft-trust-link">
                   <span>Open your wishlist</span>
@@ -417,12 +564,13 @@ export function Features() {
               <article className="su-card su-card-hover ft-trust-card">
                 <div>
                   <div className="ft-card-header">
-                    <UserCheck size={20} className="ft-card-icon" strokeWidth={2.2} />
+                    <UserCheck size={18} className="ft-card-icon" strokeWidth={2.2} />
                     <h3 className="ft-card-title">Account profile &amp; history</h3>
                   </div>
-                  <p className="ft-card-text">
-                    Manage your account details, track membership subscriptions, review price alerts, and adjust notification preferences in your profile hub.
-                  </p>
+                  <ExpandableText
+                    id="desc-trust-4"
+                    text="Manage your account details, track membership subscriptions, review price alerts, and adjust notification preferences in your profile hub."
+                  />
                 </div>
                 <a href={`${BASE_URL}profile.html`} className="ft-trust-link">
                   <span>Go to profile hub</span>
@@ -434,12 +582,13 @@ export function Features() {
               <article className="su-card su-card-hover ft-trust-card">
                 <div>
                   <div className="ft-card-header">
-                    <CreditCard size={20} className="ft-card-icon" strokeWidth={2.2} />
+                    <CreditCard size={18} className="ft-card-icon" strokeWidth={2.2} />
                     <h3 className="ft-card-title">Secure plan payments</h3>
                   </div>
-                  <p className="ft-card-text">
-                    KSAM Deal membership plans are processed through Razorpay with industry-standard encryption. We never store your credit card or sensitive banking credentials.
-                  </p>
+                  <ExpandableText
+                    id="desc-trust-5"
+                    text="Membership payments are processed by Razorpay. KSAM Deal does not store your card or banking details."
+                  />
                 </div>
                 <a href={`${BASE_URL}profile.html#pricing`} className="ft-trust-link">
                   <span>View membership plans</span>
@@ -451,12 +600,13 @@ export function Features() {
               <article className="su-card su-card-hover ft-trust-card">
                 <div>
                   <div className="ft-card-header">
-                    <ShieldCheck size={20} className="ft-card-icon" strokeWidth={2.2} />
+                    <ShieldCheck size={18} className="ft-card-icon" strokeWidth={2.2} />
                     <h3 className="ft-card-title">Privacy &amp; data controls</h3>
                   </div>
-                  <p className="ft-card-text">
-                    We respect your privacy under the Indian DPDP Act 2023. You have full control over your stored profile data and can request account deletion anytime.
-                  </p>
+                  <ExpandableText
+                    id="desc-trust-6"
+                    text="We respect your privacy under the Indian DPDP Act 2023. You have full control over your stored profile data and can request account deletion anytime."
+                  />
                 </div>
                 <a href={`${BASE_URL}privacy-policy.html`} className="ft-trust-link">
                   <span>Read Privacy Policy</span>
@@ -465,15 +615,16 @@ export function Features() {
               </article>
 
               {/* Affiliate Disclosure */}
-              <article className="su-card su-card-hover ft-trust-card">
+              <article className="su-card su-card-hover ft-trust-card su-callout-amber">
                 <div>
                   <div className="ft-card-header">
-                    <FileText size={20} className="ft-card-icon" strokeWidth={2.2} />
+                    <FileText size={18} className="ft-card-icon" strokeWidth={2.2} />
                     <h3 className="ft-card-title">Affiliate transparency</h3>
                   </div>
-                  <p className="ft-card-text">
-                    KSAM Deal is 100% free for shoppers. When you purchase through certain store links, we may earn a referral commission at zero additional cost to you.
-                  </p>
+                  <ExpandableText
+                    id="desc-trust-7"
+                    text="Browsing and searching deals is free. Some plans have a monthly fee. When you buy through some store links, we may earn a commission at no extra cost to you."
+                  />
                 </div>
                 <a href={`${BASE_URL}affiliate-disclosure.html`} className="ft-trust-link">
                   <span>Read Affiliate Disclosure</span>
@@ -485,12 +636,13 @@ export function Features() {
               <article className="su-card su-card-hover ft-trust-card">
                 <div>
                   <div className="ft-card-header">
-                    <HelpCircle size={20} className="ft-card-icon" strokeWidth={2.2} />
+                    <HelpCircle size={18} className="ft-card-icon" strokeWidth={2.2} />
                     <h3 className="ft-card-title">Returns &amp; refunds</h3>
                   </div>
-                  <p className="ft-card-text">
-                    Physical product returns, replacements, and warranties are handled by the selling store. Membership plan refunds on KSAM Deal follow our dedicated refund policy.
-                  </p>
+                  <ExpandableText
+                    id="desc-trust-8"
+                    text="Physical product returns, replacements, and warranties are handled by the selling store. Membership plan refunds on KSAM Deal follow our dedicated refund policy."
+                  />
                 </div>
                 <a href={`${BASE_URL}refund-policy.html`} className="ft-trust-link">
                   <span>Read Refund Policy</span>
@@ -502,14 +654,15 @@ export function Features() {
               <article className="su-card su-card-hover ft-trust-card">
                 <div>
                   <div className="ft-card-header">
-                    <FileText size={20} className="ft-card-icon" strokeWidth={2.2} />
+                    <FileText size={18} className="ft-card-icon" strokeWidth={2.2} />
                     <h3 className="ft-card-title">Support &amp; terms</h3>
                   </div>
-                  <p className="ft-card-text">
-                    Have questions or feedback? Contact our team anytime or review our platform terms for comprehensive details on platform usage.
-                  </p>
+                  <ExpandableText
+                    id="desc-trust-9"
+                    text="Have questions or feedback? Contact our team anytime or review our platform terms for comprehensive details on platform usage."
+                  />
                 </div>
-                <div className="flex gap-4">
+                <div className="ft-trust-links-wrap">
                   <a href={`${BASE_URL}contact-us.html`} className="ft-trust-link">
                     <span>Contact Us</span>
                     <ArrowRight size={14} />
@@ -524,46 +677,103 @@ export function Features() {
           </section>
 
           {/* 5. How Buying Works (3 Short Steps Timeline) */}
-          <section className="ft-section" aria-labelledby="how-buying-works-title">
-            <div className="ft-section-header">
+          <section className="ft-section ft-section-how" aria-labelledby="how-buying-works-title">
+            <div className="ft-section-header ft-how-header">
               <h2 id="how-buying-works-title" className="ft-section-title">
                 How Buying Works
               </h2>
+              <div className="ft-section-title-bar" aria-hidden="true" />
               <p className="ft-section-desc">
                 Three simple steps take you from search to checkout on the official retailer website.
               </p>
             </div>
 
-            <div className="ft-timeline-steps">
-              {/* Step 1 */}
-              <article className="su-card su-card-hover ft-timeline-card">
-                <span className="ft-step-badge" aria-label="Step 1">1</span>
-                <h3 className="ft-card-title mb-2">Search &amp; discover</h3>
-                <p className="ft-card-text">
-                  Enter what you are looking for in the search bar or browse category discounts to find products across top online retailers.
-                </p>
-              </article>
+            <div className="ft-timeline-container">
+              <div className="ft-timeline-steps">
+                {/* Step 1 */}
+                <article className="su-card su-card-hover ft-timeline-card ft-step-1">
+                  <div className="ft-timeline-card-content">
+                    <div className="ft-badge-wrapper">
+                      <span className="ft-step-badge" aria-label="Step 1">1</span>
+                      <div className="ft-step-wire-out" aria-hidden="true" />
+                    </div>
+                    {/* Connector bridge bridging to Step 2 */}
+                    <div className="ft-step-bridge" aria-hidden="true">
+                      <div className="ft-bridge-line" />
+                      <div className="ft-bridge-node">
+                        <svg className="ft-bridge-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                          <polyline points="9 18 15 12 9 6" />
+                        </svg>
+                      </div>
+                    </div>
+                    <h3 className="ft-timeline-step-title">Search &amp; discover</h3>
+                    <ExpandableText
+                      id="desc-step-1"
+                      text="Enter what you are looking for in the search bar or browse category discounts to find products across top online retailers."
+                    />
+                  </div>
+                </article>
 
-              {/* Step 2 */}
-              <article className="su-card su-card-hover ft-timeline-card">
-                <span className="ft-step-badge" aria-label="Step 2">2</span>
-                <h3 className="ft-card-title mb-2">Compare store deals</h3>
-                <p className="ft-card-text">
-                  Check available discounts, price comparisons, and participating store names to select the deal that fits your needs.
-                </p>
-              </article>
+                {/* Step 2 */}
+                <article className="su-card su-card-hover ft-timeline-card ft-step-2">
+                  <div className="ft-timeline-card-content">
+                    <div className="ft-badge-wrapper">
+                      <div className="ft-step-wire-in" aria-hidden="true" />
+                      <span className="ft-step-badge" aria-label="Step 2">2</span>
+                      <div className="ft-step-wire-out" aria-hidden="true" />
+                    </div>
+                    {/* Connector bridge bridging to Step 3 (Desktop horizontal) */}
+                    <div className="ft-step-bridge" aria-hidden="true">
+                      <div className="ft-bridge-line" />
+                      <div className="ft-bridge-node">
+                        <svg className="ft-bridge-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                          <polyline points="9 18 15 12 9 6" />
+                        </svg>
+                      </div>
+                    </div>
+                    {/* Mobile connector routing from Card 2 down to Card 3 */}
+                    <div className="ft-mobile-connector" aria-hidden="true">
+                      <svg className="ft-mobile-wire-svg" viewBox="0 0 100 40" preserveAspectRatio="none">
+                        <path
+                          d="M 100 0 L 100 10 Q 100 16 94 16 L 6 16 Q 0 16 0 22 L 0 40"
+                          fill="none"
+                          stroke="#2F7D1F"
+                          strokeWidth="2"
+                          vectorEffect="non-scaling-stroke"
+                        />
+                      </svg>
+                      <div className="ft-mobile-down-node">
+                        <svg className="ft-down-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+                          <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                      </div>
+                    </div>
+                    <h3 className="ft-timeline-step-title">Compare store deals</h3>
+                    <ExpandableText
+                      id="desc-step-2"
+                      text="Check available discounts, price comparisons, and participating store names to select the deal that fits your needs."
+                    />
+                  </div>
+                </article>
 
-              {/* Step 3 */}
-              <article className="su-card su-card-hover ft-timeline-card">
-                <span className="ft-step-badge" aria-label="Step 3">3</span>
-                <h3 className="ft-card-title mb-2">Buy on official store</h3>
-                <p className="ft-card-text">
-                  Click the deal button to visit the merchant's official site. Your order, delivery, and payment are completed directly with the seller.
-                </p>
-              </article>
+                {/* Step 3 */}
+                <article className="su-card su-card-hover ft-timeline-card ft-step-3">
+                  <div className="ft-timeline-card-content">
+                    <div className="ft-badge-wrapper">
+                      <div className="ft-step-wire-in" aria-hidden="true" />
+                      <span className="ft-step-badge" aria-label="Step 3">3</span>
+                    </div>
+                    <h3 className="ft-timeline-step-title">Buy on official store</h3>
+                    <ExpandableText
+                      id="desc-step-3"
+                      text="Click the deal button to visit the merchant's official site. Your order, delivery, and payment are completed directly with the seller."
+                    />
+                  </div>
+                </article>
+              </div>
             </div>
 
-            <div className="mt-6 text-center">
+            <div className="ft-how-footer-link">
               <a href={`${BASE_URL}terms.html#how-it-works`} className="ft-trust-link" style={{ fontSize: "16px" }}>
                 <span>Read detailed 6-step How It Works guide</span>
                 <ArrowRight size={16} />

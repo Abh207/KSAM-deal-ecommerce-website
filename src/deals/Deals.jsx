@@ -166,7 +166,7 @@ function Deals() {
                 />
             </main>
 
-            <Footer hideNewsletter={true} />
+            <Footer />
 
 
             <Toast

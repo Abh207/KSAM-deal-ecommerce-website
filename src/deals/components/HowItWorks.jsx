@@ -15,16 +15,14 @@ const steps = [
         icon: Search,
         title: "Search",
         text: "Tell KSAM Deal what product you are looking for.",
-        chip: "Instant results",
-        accent: "emerald"
+        chip: "Instant results"
     },
     {
         number: "02",
         icon: GitCompare,
         title: "Compare",
         text: "Explore available prices and discounts across stores.",
-        chip: "Best price",
-        accent: "blue"
+        chip: "Best price"
     },
     {
         number: "03",
@@ -32,7 +30,7 @@ const steps = [
         title: "Visit Store",
         text: "Click the deal and continue on the original store.",
         chip: "Direct link",
-        accent: "teal"
+        isCalloutGreen: true
     },
     {
         number: "04",
@@ -40,23 +38,21 @@ const steps = [
         title: "Price Drop Alerts",
         text: "Set target prices and get notified the moment a deal drops.",
         chip: "Live tracking",
-        accent: "amber"
+        isCalloutAmber: true
     },
     {
         number: "05",
         icon: BadgePercent,
         title: "Store Discounts",
         text: "Curated offers aggregated across top Indian partner stores.",
-        chip: "Supported stores",
-        accent: "emerald"
+        chip: "Supported stores"
     },
     {
         number: "06",
         icon: Heart,
         title: "Smart Wishlist",
         text: "Save favorite products and revisit them anytime in one place.",
-        chip: "Synced history",
-        accent: "indigo"
+        chip: "Synced history"
     }
 ];
 
@@ -109,7 +105,7 @@ function HowItWorks() {
                 <div className="hiw-header">
                     <div className="hiw-pill-badge">
                         <span className="hiw-pill-dot" aria-hidden="true"></span>
-                        HOW IT WORKS
+                        How it works
                     </div>
 
                     <h2 className="hiw-title">
@@ -117,7 +113,7 @@ function HowItWorks() {
                     </h2>
 
                     <p className="hiw-subtitle">
-                        Find, compare, and track deals across India's top retail stores — completely free.
+                        Find, compare, and track deals across India's top retail stores.
                     </p>
                 </div>
 
@@ -126,24 +122,25 @@ function HowItWorks() {
                     <div className="hiw-grid">
                         {steps.map((step, index) => {
                             const Icon = step.icon;
+                            const calloutClass = step.isCalloutGreen
+                                ? "su-callout-green"
+                                : step.isCalloutAmber
+                                ? "su-callout-amber"
+                                : "";
 
                             return (
                                 <div
                                     key={step.number}
-                                    className={`hiw-card hiw-card-${step.accent}`}
+                                    className={`hiw-card ${calloutClass}`}
                                     style={{
                                         "--step-delay": `${index * 60}ms`
                                     }}
                                 >
-                                    {/* Top Row: Tinted Icon Badge & Watermark Step Number */}
+                                    {/* Top Row: Sentence case Step label & faint number */}
                                     <div className="hiw-card-top">
-                                        <div className={`hiw-icon-badge hiw-badge-${step.accent}`}>
-                                            <Icon
-                                                size={22}
-                                                className="hiw-icon-svg"
-                                                strokeWidth={2.2}
-                                            />
-                                        </div>
+                                        <span className="hiw-step-label">
+                                            Step {step.number}
+                                        </span>
 
                                         <span
                                             className="hiw-step-number"
@@ -153,14 +150,16 @@ function HowItWorks() {
                                         </span>
                                     </div>
 
-                                    {/* Card Content */}
+                                    {/* Card Content with Icon beside Heading */}
                                     <div className="hiw-card-content">
-                                        <span className={`hiw-step-label hiw-label-${step.accent}`}>
-                                            STEP {step.number}
-                                        </span>
-
                                         <h3 className="hiw-card-title">
-                                            {step.title}
+                                            <Icon
+                                                size={18}
+                                                className="hiw-card-icon"
+                                                strokeWidth={2.2}
+                                                aria-hidden="true"
+                                            />
+                                            <span>{step.title}</span>
                                         </h3>
 
                                         <p className="hiw-card-desc">
@@ -170,7 +169,7 @@ function HowItWorks() {
 
                                     {/* Bottom Pill Tag */}
                                     <div className="hiw-card-bottom">
-                                        <span className={`hiw-chip hiw-chip-${step.accent}`}>
+                                        <span className={`hiw-chip ${step.isCalloutGreen ? "hiw-chip-active" : ""}`}>
                                             <span
                                                 className="hiw-chip-dot"
                                                 aria-hidden="true"

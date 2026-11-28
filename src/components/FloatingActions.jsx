@@ -7,8 +7,8 @@ export default function FloatingActions() {
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   // SVG circular progress calculation
-  // Radius = 24 -> Circumference = 2 * PI * 24 ≈ 150.796
-  const RADIUS = 24;
+  // Radius = 25 -> Circumference = 2 * PI * 25 ≈ 157.08
+  const RADIUS = 25;
   const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
   const strokeDashoffset = CIRCUMFERENCE - (CIRCUMFERENCE * scrollProgress) / 100;
 

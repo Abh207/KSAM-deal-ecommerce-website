@@ -292,7 +292,7 @@ export function TermsPage() {
                         <CheckCircle2 size={18} />
                       </div>
                       <div className="terms-trust-text">
-                        <strong>100% Free to Use</strong>
+                        <strong>Free Deal Discovery</strong>
                         <p>Zero buyer fees or markups. You always pay the retailer's direct checkout price.</p>
                       </div>
                     </div>

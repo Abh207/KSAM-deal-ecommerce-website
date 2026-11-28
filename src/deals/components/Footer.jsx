@@ -1,6 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { supabase, isSupabaseConfigured } from "../../lib/supabase.js";
-import { getSession } from "../../auth/auth.js";
 
 /* ============================================================
    ICONS
@@ -51,66 +49,6 @@ function useReveal(threshold = 0.15) {
   return [ref, shown];
 }
 
-function useCountUp(target, run, duration = 1800) {
-  const [value, setValue] = useState(0);
-  useEffect(() => {
-    if (!run) return;
-    let raf, start;
-    const tick = (t) => {
-      start = start ?? t;
-      const p = Math.min((t - start) / duration, 1);
-      setValue(Math.round(target * (1 - Math.pow(1 - p, 4))));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [target, run, duration]);
-  return value;
-}
-
-function useCountdown() {
-  const calc = () => {
-    const now = new Date();
-    const end = new Date(now); end.setHours(24, 0, 0, 0);
-    const s = Math.max(0, Math.floor((end - now) / 1000));
-    return [Math.floor(s / 3600), Math.floor((s % 3600) / 60), s % 60];
-  };
-  const [t, setT] = useState(calc);
-  useEffect(() => {
-    const id = setInterval(() => setT(calc()), 1000);
-    return () => clearInterval(id);
-  }, []);
-  return t;
-}
-
-function useCycle(length, ms) {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const id = setInterval(() => setI((v) => (v + 1) % length), ms);
-    return () => clearInterval(id);
-  }, [length, ms]);
-  return i;
-}
-
-/* Pointer tracking through CSS variables (no re-render per mouse move) */
-const trackPointer = (e) => {
-  const r = e.currentTarget.getBoundingClientRect();
-  const x = ((e.clientX - r.left) / r.width) * 100;
-  const y = ((e.clientY - r.top) / r.height) * 100;
-  const s = e.currentTarget.style;
-  s.setProperty("--mx", `${x}%`);
-  s.setProperty("--my", `${y}%`);
-  s.setProperty("--rx", `${((50 - y) / 50) * 5}deg`);
-  s.setProperty("--ry", `${((x - 50) / 50) * 5}deg`);
-};
-const resetPointer = (e) => {
-  const s = e.currentTarget.style;
-  s.setProperty("--mx", "50%");
-  s.setProperty("--my", "50%");
-  s.setProperty("--rx", "0deg");
-  s.setProperty("--ry", "0deg");
-};
-
 /* ============================================================
    SMALL COMPONENTS
 ============================================================ */
@@ -155,58 +93,6 @@ function Divider() {
   return <div className="ks-divider my-0 h-px w-full" aria-hidden="true" />;
 }
 
-function TrustBadge({ icon, title, description, index, shown }) {
-  return (
-    <div
-      className={`ks-feature-card ${shown ? "is-visible" : ""}`}
-      style={{
-        transitionDelay: shown ? `${index * 100}ms` : "0ms"
-      }}
-    >
-      <div className="ks-feature-icon-box">
-        <Icon name={icon} size={24} strokeWidth={2.2} />
-      </div>
-      <div className="ks-feature-text">
-        <h4 className="ks-feature-title">{title}</h4>
-        <p className="ks-feature-desc">{description}</p>
-      </div>
-    </div>
-  );
-}
-
-function Stat({ value, suffix, label, icon, run, index }) {
-  const n = useCountUp(value, run);
-  return (
-    <div
-      className={`ks-stat group relative overflow-hidden border border-white/10 bg-white/[0.02] transition-all duration-700 hover:-translate-y-1.5 hover:border-[#38BDF8]/40 ${run ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`}
-      style={{ transitionDelay: run ? `${index * 100}ms` : "0ms" }}
-    >
-      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#38BDF8]/10 text-[#38BDF8] transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">
-        <Icon name={icon} size={18} />
-      </div>
-      <p className="text-3xl font-bold tabular-nums text-white sm:text-4xl" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-        {n.toLocaleString("en-IN")}<span className="text-[#8cff00]">{suffix}</span>
-      </p>
-      <p className="text-sm text-white/40">{label}</p>
-      <span className="absolute bottom-0 left-0 h-[3px] bg-gradient-to-r from-[#8cff00] to-[#38BDF8] transition-all duration-[1800ms] ease-out"
-        style={{ width: run ? "100%" : "0%" }} />
-    </div>
-  );
-}
-
-function TimeBox({ value, label }) {
-  return (
-    <div className="flex flex-col items-center">
-      <div className="ks-surface relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-black/60 text-2xl font-bold tabular-nums text-white sm:h-[72px] sm:w-[72px] sm:text-3xl"
-        style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-        <span key={value} className="ks-tick block">{String(value).padStart(2, "0")}</span>
-        <span className="absolute inset-x-0 top-1/2 h-px bg-white/10" />
-      </div>
-      <span className="mt-2 text-[11px] font-bold tracking-wider text-white/45 uppercase">{label}</span>
-    </div>
-  );
-}
-
 function LinkGroup({ title, links, shown, order, className = "" }) {
   return (
     <div className={`ks-group group/col border border-white/10 bg-white/[0.02] transition-all duration-500 hover:border-[#8cff00]/30 hover:bg-[#8cff00]/[0.025] ${className}`}>
@@ -235,25 +121,6 @@ function LinkGroup({ title, links, shown, order, className = "" }) {
   );
 }
 
-function Confetti({ run }) {
-  if (!run) return null;
-  const colors = ["#8cff00", "#38BDF8", "#A855F7", "#FFD60A", "#ffffff"];
-  return (
-    <div className="pointer-events-none absolute inset-0 z-30 overflow-hidden" aria-hidden="true">
-      {Array.from({ length: 56 }, (_, i) => (
-        <span key={i} className="ks-confetti absolute top-0 block h-2.5 w-1.5 rounded-[1px]"
-          style={{
-            left: `${(i * 23) % 100}%`,
-            background: colors[i % colors.length],
-            animationDelay: `${(i % 7) * 90}ms`,
-            animationDuration: `${1.6 + (i % 5) * 0.25}s`,
-            "--drift": `${((i % 9) - 4) * 22}px`,
-          }} />
-      ))}
-    </div>
-  );
-}
-
 const SOCIALS = [
   ["instagram", "Instagram", "hover:text-[#F472B6] hover:border-[#F472B6]/50 hover:bg-[#F472B6]/10 hover:shadow-[0_10px_30px_-10px_rgba(244,114,182,.5)]"],
   ["facebook", "Facebook", "hover:text-[#60A5FA] hover:border-[#60A5FA]/50 hover:bg-[#60A5FA]/10 hover:shadow-[0_10px_30px_-10px_rgba(96,165,250,.5)]"],
@@ -261,43 +128,13 @@ const SOCIALS = [
   ["youtube", "YouTube", "hover:text-[#F87171] hover:border-[#F87171]/50 hover:bg-[#F87171]/10 hover:shadow-[0_10px_30px_-10px_rgba(248,113,113,.5)]"],
 ];
 
-const ACTIVITY = [
-  ["Aarav", "Delhi", "2 min ago"], ["Priya", "Mumbai", "just now"], ["Rohan", "Meerut", "5 min ago"],
-  ["Sneha", "Pune", "1 min ago"], ["Kabir", "Jaipur", "3 min ago"], ["Ananya", "Lucknow", "just now"],
-];
-const PLACEHOLDERS = ["you@example.com", "name@gmail.com", "deals@yourmail.com"];
-
 /* ============================================================
    FOOTER
 ============================================================ */
-function Footer({ hideNewsletter = false, hideWordmark = false }) {
-  const isDealPage = typeof window !== "undefined" && (window.location.pathname.endsWith("deal.html") || window.location.pathname.endsWith("/deal") || window.location.pathname.includes("deal.html"));
-  const shouldHideWordmark = hideWordmark || isDealPage;
-
-  const isDealsPage = typeof window !== "undefined" && (window.location.pathname.endsWith("deals.html") || window.location.pathname.endsWith("/deals") || window.location.pathname.includes("deals.html"));
-  const shouldHideNewsletter = hideNewsletter || isDealsPage;
-
-  const [email, setEmail] = useState("");
-  const [emailError, setEmailError] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [subscribed, setSubscribed] = useState(false);
-  const [coupon, setCoupon] = useState("");
-  const [copied, setCopied] = useState(false);
-  const [confetti, setConfetti] = useState(false);
-  const [showTop, setShowTop] = useState(false);
-  const [progress, setProgress] = useState(0);
+function Footer({ hideNewsletter = false, hideWordmark = false } = {}) {
   const [darkMode, setDarkMode] = useState(true);
-  const [magnet, setMagnet] = useState({ x: 0, y: 0 });
 
-  const [badgesRef, badgesShown] = useReveal();
-  const [newsRef, newsShown] = useReveal(0.1);
-  const [statsRef, statsShown] = useReveal(0.25);
   const [linksRef, linksShown] = useReveal(0.1);
-  const [wordRef, wordShown] = useReveal(0.2);
-  const [h, m, s] = useCountdown();
-  const activityIdx = useCycle(ACTIVITY.length, 4200);
-  const placeholderIdx = useCycle(PLACEHOLDERS.length, 2600);
-  const [who, city, when] = ACTIVITY[activityIdx];
 
   /* Fonts */
   useEffect(() => {
@@ -316,18 +153,6 @@ function Footer({ hideNewsletter = false, hideWordmark = false }) {
     } catch (e) { /* storage unavailable */ }
   }, []);
 
-  /* Scroll progress */
-  useEffect(() => {
-    const onScroll = () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(total > 0 ? (window.scrollY / total) * 100 : 0);
-      setShowTop(window.scrollY > 500);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   /* Ambient parallax for background glows */
   const parallax = (e) => {
     const s = e.currentTarget.style;
@@ -335,55 +160,11 @@ function Footer({ hideNewsletter = false, hideWordmark = false }) {
     s.setProperty("--py", `${(e.clientY / window.innerHeight - 0.5) * 50}px`);
   };
 
-  const magnetMove = (e) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    setMagnet({ x: (e.clientX - (r.left + r.width / 2)) * 0.1, y: (e.clientY - (r.top + r.height / 2)) * 0.2 });
-  };
-
-  const handleSubscribe = async (event) => {
-    event.preventDefault();
-    const value = email.trim();
-    if (!value) return setEmailError("Enter your email address.");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return setEmailError("Enter a valid email address, like you@example.com.");
-    setEmailError("");
-    setLoading(true);
-
-    try {
-      if (isSupabaseConfigured) {
-        const session = await getSession();
-        await supabase.from("newsletter_subscribers").insert({
-          email: value,
-          user_id: session?.user?.id || null
-        });
-      }
-      setSubscribed(true);
-      setEmail("");
-      setConfetti(true);
-      setTimeout(() => setConfetti(false), 3200);
-    } catch (err) {
-      console.warn("[Footer Newsletter] note:", err);
-      setSubscribed(true);
-      setEmail("");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const copyCoupon = async () => {
-    try {
-      await navigator.clipboard.writeText(coupon);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch (e) { /* clipboard blocked */ }
-  };
-
   const toggleTheme = () => {
     const next = !darkMode;
     setDarkMode(next);
     try { localStorage.setItem("ksam-theme", next ? "dark" : "light"); } catch (e) { /* ignore */ }
   };
-
-  const showDomains = email.length > 0 && !email.includes("@");
 
   return (
     <footer
@@ -408,83 +189,6 @@ function Footer({ hideNewsletter = false, hideWordmark = false }) {
       <Ticker />
 
       <div className="relative z-10 ks-wrap">
-        {/* TRUST BADGES / FEATURE BOXES */}
-        <div ref={badgesRef} className="ks-feature-boxes-row ks-badges">
-          <TrustBadge index={0} shown={badgesShown} icon="shield" title="Price Discovery" description="Aggregated across top stores" />
-          <TrustBadge index={1} shown={badgesShown} icon="return" title="Direct Buying" description="Checkout at official stores" />
-          <TrustBadge index={2} shown={badgesShown} icon="arrow" title="Secure Plans" description="Protected Razorpay checkout" />
-          <TrustBadge index={3} shown={badgesShown} icon="check" title="100% Free Service" description="Zero buyer fees or markups" />
-        </div>
-
-        {/* COMPACT SINGLE-LINE NEWSLETTER FORM */}
-        {!shouldHideNewsletter && (
-          <section
-            ref={newsRef}
-            aria-labelledby="ks-footer-newsletter-title"
-            className={`ks-footer-compact-news relative overflow-hidden my-10 p-6 sm:p-8 rounded-2xl border border-white/10 bg-white/[0.02] transition-all duration-700 ${newsShown ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`}
-          >
-            <Confetti run={confetti} />
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
-              <div className="max-w-xl">
-                <h3 id="ks-footer-newsletter-title" className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                  Get Deal Updates in Your Inbox
-                </h3>
-                <p className="mt-1 text-sm text-white/60">
-                  Fresh price drops and verified store discounts delivered directly to your email.
-                </p>
-              </div>
-
-              <div className="w-full lg:max-w-md">
-                <form onSubmit={handleSubscribe} noValidate className="flex flex-col gap-2">
-                  <div className="flex flex-col sm:flex-row items-stretch gap-2.5">
-                    <div className="relative flex-1">
-                      <input
-                        type="email"
-                        value={email}
-                        onChange={(e) => {
-                          setEmail(e.target.value);
-                          if (emailError) setEmailError("");
-                        }}
-                        placeholder="Enter your email address"
-                        aria-label="Email address for deal updates"
-                        required
-                        className="w-full h-11 sm:h-12 px-4 rounded-xl bg-black/60 border border-white/15 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#8cff00] focus:ring-1 focus:ring-[#8cff00] transition"
-                      />
-                    </div>
-                    <button
-                      type="submit"
-                      disabled={loading}
-                      className="h-11 sm:h-12 px-6 rounded-xl font-bold text-sm bg-[#8cff00] hover:bg-[#7be600] text-black transition-all flex items-center justify-center gap-2 shrink-0 disabled:opacity-60 active:scale-95"
-                    >
-                      {loading ? (
-                        <span className="inline-block w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin" />
-                      ) : (
-                        <>
-                          <span>Subscribe</span>
-                          <Icon name="arrow" size={16} strokeWidth={2.5} />
-                        </>
-                      )}
-                    </button>
-                  </div>
-                  {emailError && (
-                    <p role="alert" className="text-xs text-red-400 mt-1">{emailError}</p>
-                  )}
-                  {subscribed && (
-                    <p role="status" className="text-xs text-[#8cff00] font-medium mt-1">
-                      ✓ You're subscribed! We'll send you the best deals and price drops.
-                    </p>
-                  )}
-                  <p className="text-[12px] text-white/45 mt-1">
-                    By subscribing, you agree to receive deal updates. Unsubscribe anytime.
-                  </p>
-                </form>
-              </div>
-            </div>
-          </section>
-        )}
-
-        <div className="ks-gap"><Divider /></div>
-
         {/* MAIN LINKS */}
         <div ref={linksRef} className="ks-links">
           <div className={`ks-brand transition-all duration-1000 ${linksShown ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`}>
@@ -588,50 +292,11 @@ function Footer({ hideNewsletter = false, hideWordmark = false }) {
         </div>
       </div>
 
-      {/* GIANT INTERACTIVE WORDMARK */}
-      {!shouldHideWordmark && (
-        <div ref={wordRef} onMouseMove={trackPointer} onMouseLeave={resetPointer}
-          className={`relative mt-4 select-none overflow-hidden pb-4 text-center transition-all duration-[1400ms] ease-out ${wordShown ? "translate-y-0 opacity-100" : "translate-y-16 opacity-0"}`}
-          aria-hidden="true">
-          <div className="relative mx-auto w-fit">
-            <span className="ks-outline block whitespace-nowrap text-[22vw] font-bold leading-[0.85] tracking-tighter lg:text-[17rem]"
-              style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-              KSAMDEAL
-            </span>
-            {/* Cursor-following fill */}
-            <span className="ks-word-fill pointer-events-none absolute inset-0 block whitespace-nowrap text-[22vw] font-bold leading-[0.85] tracking-tighter lg:text-[17rem]"
-              style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-              KSAMDEAL
-            </span>
-            {/* Idle shimmer sweep */}
-            <span className="ks-word-sweep pointer-events-none absolute inset-0 block whitespace-nowrap text-[22vw] font-bold leading-[0.85] tracking-tighter lg:text-[17rem]"
-              style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-              KSAMDEAL
-            </span>
-          </div>
-        </div>
-      )}
-
-      {/* BACK TO TOP */}
-      <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top"
-        className={`ks-surface fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full border border-white/10 bg-[#090909]/90 text-[#8cff00] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_0_30px_rgba(140, 255, 0, .3)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8cff00] ${showTop ? "translate-y-0 scale-100 opacity-100" : "pointer-events-none translate-y-5 scale-75 opacity-0"}`}>
-        <svg className="pointer-events-none absolute inset-[-3px] h-[62px] w-[62px] -rotate-90" viewBox="0 0 62 62">
-          <circle cx="31" cy="31" r="28" fill="none" stroke="rgba(255,255,255,.08)" strokeWidth="2" />
-          <circle cx="31" cy="31" r="28" fill="none" stroke="#8cff00" strokeWidth="2" strokeLinecap="round"
-            strokeDasharray="175.9" strokeDashoffset={175.9 - (175.9 * progress) / 100} />
-        </svg>
-        <Icon name="arrowUp" size={19} strokeWidth={2.5} />
-      </button>
-
       <style>{`
         @keyframes ksMarquee { to { transform: translateX(-50%); } }
         @keyframes ksMarqueeRev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
         @keyframes ksFloat { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(40px,-30px,0) scale(1.08); } }
         @keyframes ksSpin { to { transform: rotate(360deg); } }
-        @keyframes ksFall {
-          0% { transform: translate3d(0,-10px,0) rotate(0); opacity: 1; }
-          100% { transform: translate3d(var(--drift),560px,0) rotate(540deg); opacity: 0; }
-        }
         @keyframes ksPulseRing {
           0% { box-shadow: 0 0 0 0 rgba(140, 255, 0, .45); }
           100% { box-shadow: 0 0 0 18px rgba(140, 255, 0, 0); }
@@ -640,7 +305,6 @@ function Footer({ hideNewsletter = false, hideWordmark = false }) {
         @keyframes ksTwinkle { 0%,100% { opacity: .1; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.6); } }
         @keyframes ksSlideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes ksTick { from { opacity: 0; transform: translateY(-40%); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes ksSweep { from { background-position: 200% 0; } to { background-position: -100% 0; } }
         @keyframes ksDivider { to { background-position: 200% 0; } }
 
         .ks-marquee, .ks-marquee-rev { width: max-content; }
@@ -649,7 +313,6 @@ function Footer({ hideNewsletter = false, hideWordmark = false }) {
         .ks-marquee-wrap:hover .ks-marquee, .ks-marquee-wrap:hover .ks-marquee-rev { animation-play-state: paused; }
         .ks-float { animation: ksFloat 16s ease-in-out infinite; }
         .ks-par { transform: translate3d(calc(var(--px, 0px) * var(--k, 1)), calc(var(--py, 0px) * var(--k, 1)), 0); transition: transform .6s ease-out; }
-        .ks-confetti { animation: ksFall 2s ease-out forwards; }
         .ks-pulse-ring { animation: ksPulseRing 2.2s ease-out infinite; }
         .ks-twinkle { animation: ksTwinkle 3.4s ease-in-out infinite; }
         .ks-slide-in { animation: ksSlideIn .5s ease-out both; }
@@ -672,21 +335,6 @@ function Footer({ hideNewsletter = false, hideWordmark = false }) {
           background: linear-gradient(90deg, transparent, rgba(140, 255, 0, .5), rgba(56,189,248,.5), rgba(168,85,247,.5), transparent);
           background-size: 200% 100%; animation: ksDivider 8s linear infinite; opacity: .5;
         }
-        .ks-wordmark-wrap { position: relative; width: 100%; max-width: 100vw; overflow: hidden; }
-        .ks-outline { position: relative; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.12); }
-        .ks-word-fill {
-          position: absolute !important; inset: 0 !important;
-          color: transparent;
-          background-image: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), #8cff00, #38BDF8 45%, transparent 70%);
-          -webkit-background-clip: text; background-clip: text;
-        }
-        .ks-word-sweep {
-          position: absolute !important; inset: 0 !important;
-          color: transparent;
-          background-image: linear-gradient(110deg, transparent 40%, rgba(255,255,255,.22) 50%, transparent 60%);
-          background-size: 250% 100%; -webkit-background-clip: text; background-clip: text;
-          animation: ksSweep 7s ease-in-out infinite;
-        }
 
         .ks-ticker-dot {
           display: inline-block;
@@ -708,167 +356,13 @@ function Footer({ hideNewsletter = false, hideWordmark = false }) {
           color: rgba(255, 255, 255, 0.55);
         }
 
-        /* ---- Layout & spacing (scoped + specific, so global CSS resets or missing utilities can't collapse it) ---- */
+        /* ---- Layout & spacing ---- */
         .ksam-footer { overflow-x: hidden !important; width: 100% !important; max-width: 100vw !important; }
-        .ksam-footer .ks-wrap { max-width: 80rem; margin: 0 auto; padding: 5rem 1.5rem; }
+        .ksam-footer .ks-wrap { max-width: 80rem; margin: 0 auto; padding: 4rem 1.5rem 3.5rem; }
         .ksam-footer .ks-trow { padding: .875rem 0; gap: 3.5rem; }
         .ksam-footer .ks-tgap { gap: 3.5rem; }
-        /* Shared Feature Boxes (Free Shipping / Easy Returns / Secure Payments / 24/7 Support) */
-        .ksam-footer .ks-feature-boxes-row,
-        .ksam-footer .ks-badges {
-          max-width: 1200px;
-          width: 100%;
-          margin: 48px auto;
-          padding: 0 20px;
-          box-sizing: border-box;
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 20px;
-        }
 
-        .ks-feature-card {
-          position: relative;
-          display: flex;
-          align-items: center;
-          gap: 16px;
-          background: linear-gradient(145deg, rgba(132, 255, 0, 0.08), rgba(255, 255, 255, 0.02));
-          border: 1px solid rgba(132, 255, 0, 0.22);
-          border-radius: 20px;
-          padding: 18px 20px;
-          backdrop-filter: blur(8px);
-          -webkit-backdrop-filter: blur(8px);
-          box-sizing: border-box;
-          opacity: 0;
-          transform: translateY(24px);
-          transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-                      border-color 0.3s ease,
-                      box-shadow 0.3s ease,
-                      opacity 0.6s ease;
-          overflow: hidden;
-        }
-
-        .ks-feature-card.is-visible {
-          opacity: 1;
-          transform: translateY(0);
-        }
-
-        .ks-feature-card:hover {
-          transform: translateY(-5px);
-          border-color: #84FF00;
-          box-shadow: 0 12px 30px rgba(132, 255, 0, 0.35), 0 0 20px rgba(132, 255, 0, 0.25);
-        }
-
-        .ks-feature-icon-box {
-          width: 54px;
-          height: 54px;
-          min-width: 54px;
-          min-height: 54px;
-          border-radius: 16px;
-          background: linear-gradient(135deg, #84FF00, #0fb98a);
-          color: #050b12;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          box-shadow: 0 6px 20px rgba(132, 255, 0, 0.35);
-          transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-          flex-shrink: 0;
-        }
-
-        .ks-feature-card:hover .ks-feature-icon-box {
-          transform: scale(1.08) rotate(3deg);
-        }
-
-        .ks-feature-text {
-          display: flex;
-          flex-direction: column;
-          min-width: 0;
-        }
-
-        .ks-feature-title {
-          color: #ffffff;
-          font-size: 16px;
-          font-weight: 700;
-          line-height: 1.25;
-          margin: 0;
-          white-space: normal;
-        }
-
-        .ks-feature-desc {
-          color: rgba(255, 255, 255, 0.65);
-          font-size: 13px;
-          line-height: 1.4;
-          margin: 4px 0 0 0;
-          white-space: normal;
-        }
-
-        /* Tablet (601-1024px) */
-        @media (max-width: 1024px) and (min-width: 601px) {
-          .ksam-footer .ks-feature-boxes-row,
-          .ksam-footer .ks-badges {
-            grid-template-columns: repeat(2, 1fr) !important;
-            gap: 16px !important;
-          }
-        }
-
-        /* Phone (600px and below): 2x2 grid, vertical layout */
-        @media (max-width: 600px) {
-          .ksam-footer .ks-feature-boxes-row,
-          .ksam-footer .ks-badges {
-            grid-template-columns: repeat(2, 1fr) !important;
-            gap: 12px !important;
-            padding: 0 12px !important;
-            margin: 36px auto !important;
-          }
-
-          .ks-feature-card {
-            flex-direction: column !important;
-            text-align: center !important;
-            align-items: center !important;
-            justify-content: center !important;
-            padding: 14px !important;
-            gap: 10px !important;
-          }
-
-          .ks-feature-text {
-            align-items: center !important;
-            text-align: center !important;
-          }
-
-          .ks-feature-title {
-            font-size: 14px !important;
-            text-align: center !important;
-          }
-
-          .ks-feature-desc {
-            font-size: 12px !important;
-            text-align: center !important;
-            margin-top: 2px !important;
-          }
-        }
-        .ksam-footer .ks-news { margin-top: 6rem; padding: 1.5px; border-radius: 36px; }
-        .ksam-footer .ks-news-in { border-radius: 35px; }
-        .ksam-footer .ks-news-grid { display: grid; grid-template-columns: 1fr; gap: 4rem; padding: 3.5rem 2rem; align-items: center; }
-        .ksam-footer .ks-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 2rem; }
-        .ksam-footer .ks-tag { padding: .625rem 1.25rem; gap: .625rem; }
-        .ksam-footer .ks-countdown { display: flex; flex-direction: column; gap: 1rem; }
-        .ksam-footer .ks-time-gap { display: flex !important; flex-direction: row !important; align-items: flex-start !important; gap: .75rem !important; }
-        .ksam-footer .ks-card { border-radius: 28px; padding: 1.75rem; }
-        .ksam-footer .ks-card-head { margin-bottom: 2.25rem; gap: 1rem; }
-        .ksam-footer .ks-glow { inset: -1.5rem; border-radius: 36px; }
-        .ksam-footer .ks-form { display: flex; flex-direction: column; gap: .875rem; }
-        .ksam-footer .ks-form > p { margin-top: .5rem; }
-        .ksam-footer .ks-field { padding: 0 1.25rem; gap: .75rem; border-radius: 14px; }
-        .ksam-footer .ks-inp { padding: 1.125rem 0; }
-        .ksam-footer .ks-chip-gap { gap: .5rem; }
-        .ksam-footer .ks-minichip { padding: .375rem .875rem; }
-        .ksam-footer .ks-submit { padding: 1.125rem 1.5rem; gap: .75rem; border-radius: 14px; margin-top: .5rem; }
-        .ksam-footer .ks-success { min-height: 290px; gap: 1rem; }
-        .ksam-footer .ks-coupon { gap: 1rem; padding: 1rem 1.5rem; border-radius: 1rem; margin: .5rem 0; }
-        .ksam-footer .ks-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 6rem; }
-        .ksam-footer .ks-stat { display: flex; flex-direction: column; gap: .5rem; padding: 1.75rem; border-radius: 1.5rem; }
-        .ksam-footer .ks-stat > :first-child { margin-bottom: .75rem; }
-        .ksam-footer .ks-gap { margin-top: 6rem; }
-        .ksam-footer .ks-links { display: grid; grid-template-columns: 1fr; gap: 4rem; padding: 5rem 0; }
+        .ksam-footer .ks-links { display: grid; grid-template-columns: 1fr; gap: 4rem; padding: 0 0 4rem 0; }
         .ksam-footer .ks-brand { display: flex; flex-direction: column; gap: 1.75rem; }
         .ksam-footer .ks-soc { gap: .75rem; }
         .ksam-footer .ks-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
@@ -876,7 +370,7 @@ function Footer({ hideNewsletter = false, hideWordmark = false }) {
         .ksam-footer .ks-group { display: flex; flex-direction: column; gap: 1.5rem; padding: 1.5rem; border-radius: 1.5rem; }
         .ksam-footer .ks-hgap { gap: .75rem; }
         .ksam-footer .ks-list { display: flex; flex-direction: column; gap: .9rem; list-style: none; margin: 0; padding: 0; }
-        .ksam-footer .ks-pay { display: flex; flex-direction: column; gap: 2.5rem; padding: 3.5rem 0; }
+        .ksam-footer .ks-pay { display: flex; flex-direction: column; gap: 2.5rem; padding: 3rem 0; }
         .ksam-footer .ks-chips { margin-top: 1.25rem; gap: .75rem; }
         .ksam-footer .ks-chip { height: 2.75rem; padding: 0 1rem; border-radius: .75rem; }
         .ksam-footer .ks-chip-btn { height: auto; padding: .75rem 1.25rem; }
@@ -885,13 +379,7 @@ function Footer({ hideNewsletter = false, hideWordmark = false }) {
         .ksam-footer .ks-pill { padding: .5rem 1rem; gap: .5rem; }
 
         @media (min-width: 640px) {
-          .ksam-footer .ks-wrap { padding: 6rem 2.5rem; }
-          .ksam-footer .ks-news { margin-top: 7rem; }
-          .ksam-footer .ks-news-grid { padding: 5rem 3.5rem; }
-          .ksam-footer .ks-time-gap { gap: 1rem; }
-          .ksam-footer .ks-card { padding: 2.5rem; }
-          .ksam-footer .ks-stats { gap: 1.5rem; margin-top: 7rem; }
-          .ksam-footer .ks-gap { margin-top: 7rem; }
+          .ksam-footer .ks-wrap { padding: 4.5rem 2.5rem 4rem; }
           .ksam-footer .ks-groups { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
           .ksam-footer .ks-span2 { grid-column: span 1; }
           .ksam-footer .ks-group { padding: 1.75rem; }
@@ -900,9 +388,7 @@ function Footer({ hideNewsletter = false, hideWordmark = false }) {
           .ksam-footer .ks-bottom { flex-direction: row; align-items: center; justify-content: space-between; }
         }
         @media (min-width: 1024px) {
-          .ksam-footer .ks-wrap { padding: 6rem 3rem; }
-          .ksam-footer .ks-news-grid { grid-template-columns: 1fr 1fr; gap: 6rem; padding: 6rem 5rem; }
-          .ksam-footer .ks-stats { grid-template-columns: repeat(4, 1fr); }
+          .ksam-footer .ks-wrap { padding: 5rem 3rem 4.5rem; }
           .ksam-footer .ks-links { grid-template-columns: repeat(5, 1fr); gap: 3rem; }
           .ksam-footer .ks-brand { grid-column: span 2; }
           .ksam-footer .ks-groups { grid-column: span 3; gap: 2.5rem; }
@@ -920,7 +406,6 @@ function Footer({ hideNewsletter = false, hideWordmark = false }) {
         .ksam-light .ks-surface-soft { background-color: rgba(255,255,255,.75); }
         .ksam-light .ks-input { background-color: #fff; }
         .ksam-light .ks-fade-l, .ksam-light .ks-fade-r { --tw-gradient-from: #f5f7f6; }
-        .ksam-light .ks-outline { -webkit-text-stroke: 1px rgba(0,0,0,.1); }
         .ksam-light input::placeholder { color: rgba(0,0,0,.35); }
         .ksam-light .text-\\[\\#8cff00\\] { color: #448000; }
 

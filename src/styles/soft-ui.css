@@ -4,29 +4,40 @@
    ========================================================================== */
 
 :root {
-  /* Canvas & Surface Colors */
+  /* Neutrals (about 80% of the page) */
   --su-bg: #E9ECF1;
   --su-surface: #EEF1F6;
   --su-surface-subtle: #E2E6EE;
   --su-surface-card: #EEF1F6;
   
   /* Text & Typography (Strict WCAG AA > 4.5:1 contrast) */
-  --su-text-heading: #111827; /* Dark slate black */
-  --su-text-body: #374151;    /* Deep gray body text */
-  --su-text-muted: #4B5563;   /* Secondary gray */
+  --su-text-heading: #14213D; /* ink, used instead of pure black for headings */
+  --su-text-body: #374151;    /* deep gray body text */
+  --su-text-muted: #5B6472;   /* secondary gray */
   --su-text-white: #FFFFFF;
-  
-  /* Single Accent Color */
-  --su-accent: #2F7D1F;       /* Dark green */
-  --su-accent-hover: #266518;
-  --su-accent-active: #1E5013;
-  --su-accent-soft: rgba(47, 125, 31, 0.12);
   
   /* Borders */
   --su-border-secondary: #C5CBD6;
-  --su-border-subtle: #D8DCE4;
+  --su-border-subtle: #C5CBD6;
   
-  /* Soft Neumorphic Shadows */
+  /* Brand green (about 12%) */
+  --su-accent: #2F7D1F;
+  --su-accent-hover: #276A19;
+  --su-accent-active: #1E5013;
+  --su-tint-green-bg: #E4F0E0;
+  --su-tint-green-border: #BBD8B3;
+  
+  /* ONE secondary colour: warm amber (about 8%) */
+  --su-amber: #B45309;
+  --su-tint-amber-bg: #FBEBD3;
+  --su-tint-amber-border: #EBC999;
+  
+  /* Dark Band (Optional count strip) */
+  --su-band-bg: #14213D;
+  --su-band-text: #FFFFFF;
+  --su-band-number: #9FD58F;
+  
+  /* Neutral Neumorphic Shadows (Strictly neutral: no colored glows) */
   --su-shadow-raised: 8px 8px 16px #C9CED8, -8px -8px 16px #FFFFFF;
   --su-shadow-raised-sm: 4px 4px 8px #C9CED8, -4px -4px 8px #FFFFFF;
   --su-shadow-raised-hover: 10px 10px 20px #C1C6D2, -10px -10px 20px #FFFFFF;
@@ -142,6 +153,21 @@
   font-size: 14px;
   font-weight: 600;
   color: var(--su-text-heading);
+}
+
+/* --------------------------------------------------------------------------
+   Deliberate Coloured Callout Boxes (Restrained Palette)
+   -------------------------------------------------------------------------- */
+.su-callout-green {
+  background-color: var(--su-tint-green-bg) !important;
+  border: 1px solid var(--su-tint-green-border) !important;
+  border-left: 4px solid var(--su-accent) !important;
+}
+
+.su-callout-amber {
+  background-color: var(--su-tint-amber-bg) !important;
+  border: 1px solid var(--su-tint-amber-border) !important;
+  color: var(--su-text-heading) !important;
 }
 
 /* --------------------------------------------------------------------------

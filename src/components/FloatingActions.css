@@ -31,8 +31,8 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  border: 1.5px solid rgba(132, 255, 0, 0.35);
-  background: rgba(10, 15, 12, 0.88);
+  border: none;
+  background: rgba(10, 15, 12, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   color: var(--floating-lime);
@@ -42,12 +42,11 @@
   cursor: pointer;
   padding: 0;
   outline: none;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 14px rgba(132, 255, 0, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   opacity: 0;
   transform: translateY(16px) scale(0.9);
   transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.25s ease,
               box-shadow 0.25s ease;
 }
 
@@ -57,9 +56,8 @@
 }
 
 .ks-scroll-top-btn:hover {
-  border-color: var(--floating-lime);
   transform: translateY(-2px) scale(1.04);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 24px rgba(132, 255, 0, 0.38);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
 }
 
 .ks-scroll-top-btn:active {
@@ -76,7 +74,7 @@
 }
 
 .ks-scroll-ring-bg {
-  stroke: rgba(255, 255, 255, 0.08);
+  stroke: rgba(255, 255, 255, 0.12);
 }
 
 .ks-scroll-ring-fill {
