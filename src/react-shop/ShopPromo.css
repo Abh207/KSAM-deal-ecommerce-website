@@ -1,0 +1,289 @@
+/* =========================================================
+   HOT ELECTRONICS OFFERS & PROMOTIONS CAROUSEL
+   ========================================================= */
+
+.electronics-promo-section {
+    width: 100%;
+    max-width: 1360px;
+    margin: 48px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+    position: relative;
+    outline: none;
+}
+
+.electronics-promo-panel {
+    background: transparent;
+    padding: 20px 0 32px;
+}
+
+.electronics-promo-carousel-wrap {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    touch-action: pan-y;
+}
+
+/* Side Arrows */
+.electronics-promo-carousel-wrap .beauty-reviews-side-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(10, 18, 16, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+.electronics-promo-carousel-wrap .beauty-reviews-side-arrow.prev {
+    left: -12px;
+}
+
+.electronics-promo-carousel-wrap .beauty-reviews-side-arrow.next {
+    right: -12px;
+}
+
+.electronics-promo-carousel-wrap .beauty-reviews-side-arrow:hover {
+    background: #111816;
+    border-color: var(--accent, #84FF00);
+    color: var(--accent, #84FF00);
+    transform: translateY(-50%) scale(1.08);
+    box-shadow: 0 0 16px rgba(132, 255, 0, 0.4);
+}
+
+/* Viewport & Track */
+.electronics-promo-viewport {
+    overflow: hidden;
+    padding: 24px 0 32px;
+    width: 100%;
+    --cards-visible: 3;
+}
+
+.electronics-promo-track {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
+    will-change: transform;
+    width: 100%;
+}
+
+.electronics-promo-slide {
+    flex: 0 0 calc(100% / var(--cards-visible, 3));
+    min-width: calc(100% / var(--cards-visible, 3));
+    padding: 0 12px;
+    box-sizing: border-box;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+    opacity: 0.65;
+}
+
+.electronics-promo-slide.is-active {
+    opacity: 1;
+    transform: scale(1.05);
+    z-index: 3;
+}
+
+/* Card */
+.electronics-promo-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    text-decoration: none;
+    color: #111827;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    height: 100%;
+    min-height: 420px;
+    box-sizing: border-box;
+}
+
+.electronics-promo-card:hover {
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Media Area */
+.electronics-promo-media {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background: #09110e;
+}
+
+.electronics-promo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.electronics-promo-card:hover .electronics-promo-img {
+    transform: scale(1.08);
+}
+
+.electronics-promo-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(10, 18, 15, 0.75) 100%);
+    pointer-events: none;
+}
+
+.electronics-promo-shine {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    transition: background 0.15s ease;
+}
+
+.electronics-promo-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(8px);
+    color: var(--accent, #84FF00);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+.electronics-promo-discount {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #111111;
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+}
+
+/* Info */
+.electronics-promo-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 22px;
+    box-sizing: border-box;
+    justify-content: space-between;
+    background: #ffffff;
+}
+
+.electronics-promo-card-title {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #111827;
+    line-height: 1.3;
+}
+
+.electronics-promo-card-desc {
+    margin: 0 0 20px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #4b5563;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.electronics-promo-btn {
+    align-self: flex-start;
+    padding: 11px 22px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #84FF00, #4d9900);
+    color: #05130e;
+    font-size: 13px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 14px rgba(132, 255, 0, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    pointer-events: none;
+}
+
+.electronics-promo-card:hover .electronics-promo-btn {
+    transform: translateX(4px);
+    box-shadow: 0 6px 20px rgba(132, 255, 0, 0.55);
+}
+
+/* Progress Bar */
+.electronics-promo-progress-bar {
+    width: 100%;
+    max-width: 320px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 4px;
+    margin: 16px auto 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.electronics-promo-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #84FF00, #4d9900);
+    transition: width 0.05s linear;
+    pointer-events: none;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+    .electronics-promo-viewport {
+        --cards-visible: 2;
+    }
+}
+
+@media (max-width: 640px) {
+    .electronics-promo-viewport {
+        --cards-visible: 1;
+        padding: 16px 0 24px;
+    }
+
+    .electronics-promo-card {
+        min-height: 380px;
+    }
+
+    .electronics-promo-media {
+        height: 190px;
+    }
+
+    .electronics-promo-carousel-wrap .beauty-reviews-side-arrow.prev {
+        left: -4px;
+    }
+
+    .electronics-promo-carousel-wrap .beauty-reviews-side-arrow.next {
+        right: -4px;
+    }
+}

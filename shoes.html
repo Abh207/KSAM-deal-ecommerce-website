@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shoes &amp; Footwear Deals Online | KSAM Deal</title>
+    <meta name="description" content="Explore discounted sneakers, running shoes and formal footwear. Compare deals across stores and buy on KSAM Deal.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://abh207.github.io/KSAM-deal-ecommerce-website/shoes.html">
+    <meta name="theme-color" content="#050a02">
+
+    <!-- Favicon & Touch Icons -->
+    <link rel="icon" href="%BASE_URL%favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="48x48" href="%BASE_URL%assets/images/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="%BASE_URL%assets/images/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="%BASE_URL%assets/images/favicon-192x192.png">
+    <link rel="apple-touch-icon" href="%BASE_URL%assets/images/apple-touch-icon.png">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:site_name" content="KSAM Deal">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://abh207.github.io/KSAM-deal-ecommerce-website/shoes.html">
+    <meta property="og:title" content="Shoes &amp; Footwear Deals Online | KSAM Deal">
+    <meta property="og:description" content="Explore discounted sneakers, running shoes and formal footwear. Compare deals across stores and buy on KSAM Deal.">
+    <meta property="og:image" content="https://abh207.github.io/KSAM-deal-ecommerce-website/assets/images/logo-512.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://abh207.github.io/KSAM-deal-ecommerce-website/shoes.html">
+    <meta name="twitter:title" content="Shoes &amp; Footwear Deals Online | KSAM Deal">
+    <meta name="twitter:description" content="Explore discounted sneakers, running shoes and formal footwear. Compare deals across stores and buy on KSAM Deal.">
+    <meta name="twitter:image" content="https://abh207.github.io/KSAM-deal-ecommerce-website/assets/images/logo-512.png">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+<body style="background: transparent; margin: 0; overflow-x: hidden;">
+
+    <!-- Background Video for the whole page except the hero (Part 2) -->
+    <div class="bg-video-wrap" aria-hidden="true">
+        <video id="page-bg-video" class="bg-video" autoplay muted loop playsinline preload="auto">
+            <source src="./assets/videos/shoes-bg.mp4" type="video/mp4">
+        </video>
+        <div class="bg-video-overlay"></div>
+    </div>
+
+    <div id="shoes-root"></div>
+
+    <script>
+    console.log("SHOES HTML IS RUNNING");
+    // Background video lifecycle & performance
+    (function() {
+        var video = document.getElementById("page-bg-video");
+        var wrap = document.querySelector(".bg-video-wrap");
+        if (!video || !wrap) return;
+
+        var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var saveData = navigator.connection && navigator.connection.saveData;
+
+        if (prefersReducedMotion || saveData) {
+            video.pause();
+            wrap.classList.add("bg-fallback");
+            return;
+        }
+
+        video.addEventListener("error", function() {
+            wrap.classList.add("bg-fallback");
+        });
+
+        document.addEventListener("visibilitychange", function() {
+            if (document.visibilityState === "hidden") {
+                video.pause();
+            } else {
+                video.play().catch(function() {});
+            }
+        });
+
+        var playPromise = video.play();
+        if (playPromise !== undefined) {
+            playPromise.catch(function() {
+                var startPlay = function() {
+                    video.play().catch(function() {});
+                };
+                window.addEventListener("pointerdown", startPlay, { once: true });
+                window.addEventListener("keydown", startPlay, { once: true });
+            });
+        }
+    })();
+    </script>
+
+    <script
+        type="module"
+        src="./src/react-shoes/ShoesMain.jsx"
+    ></script>
+
+</body>
+</html>

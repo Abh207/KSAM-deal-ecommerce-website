@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KSAM Deal | Compare Discounted Products &amp; Shop Best Deals Online</title>
+    <meta name="description" content="KSAM Deal helps you find discounted products from multiple e-commerce stores, compare prices, and buy directly on KSAM Deal. Shop smarter and save more.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://abh207.github.io/KSAM-deal-ecommerce-website/">
+    <meta name="theme-color" content="#050a02">
+
+    <!-- Favicon & Touch Icons -->
+    <link rel="icon" href="%BASE_URL%favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="48x48" href="%BASE_URL%assets/images/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="%BASE_URL%assets/images/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="%BASE_URL%assets/images/favicon-192x192.png">
+    <link rel="apple-touch-icon" href="%BASE_URL%assets/images/apple-touch-icon.png">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:site_name" content="KSAM Deal">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://abh207.github.io/KSAM-deal-ecommerce-website/">
+    <meta property="og:title" content="KSAM Deal | Compare Discounted Products &amp; Shop Best Deals Online">
+    <meta property="og:description" content="KSAM Deal helps you find discounted products from multiple e-commerce stores, compare prices, and buy directly on KSAM Deal. Shop smarter and save more.">
+    <meta property="og:image" content="https://abh207.github.io/KSAM-deal-ecommerce-website/assets/images/logo-512.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://abh207.github.io/KSAM-deal-ecommerce-website/">
+    <meta name="twitter:title" content="KSAM Deal | Compare Discounted Products &amp; Shop Best Deals Online">
+    <meta name="twitter:description" content="KSAM Deal helps you find discounted products from multiple e-commerce stores, compare prices, and buy directly on KSAM Deal. Shop smarter and save more.">
+    <meta name="twitter:image" content="https://abh207.github.io/KSAM-deal-ecommerce-website/assets/images/logo-512.png">
+
+    <!-- Google Fonts Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Hero Poster Preload for Instant First Paint -->
+    <link rel="preload" as="image" href="%BASE_URL%videos/hero/hero_bg_new_poster.webp" fetchpriority="high">
+
+    <!-- One-time Service Worker cleanup to unregister obsolete/wrong-scope workers -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function(registrations) {
+          for (var reg of registrations) {
+            reg.unregister();
+          }
+        }).catch(function() {});
+      }
+    </script>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "KSAM Deal",
+      "alternateName": ["KSAM", "KSAM Deal Online"],
+      "url": "https://abh207.github.io/KSAM-deal-ecommerce-website/",
+      "description": "KSAM Deal helps you find discounted products from multiple e-commerce stores, compare prices, and buy directly on KSAM Deal. Shop smarter and save more."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "KSAM Deal",
+      "url": "https://abh207.github.io/KSAM-deal-ecommerce-website/",
+      "logo": "https://abh207.github.io/KSAM-deal-ecommerce-website/assets/images/logo-512.png",
+      "description": "E-commerce website to search discounted products from multiple stores and buy on KSAM Deal."
+    }
+    </script>
+</head>
+
+<body>
+    <noscript>
+        <div style="padding: 40px 20px; text-align: center; font-family: sans-serif; color: #111;">
+            <h2>JavaScript Required</h2>
+            <p>Please enable JavaScript in your browser to explore KSAM Deal.</p>
+        </div>
+    </noscript>
+    <div id="deals-root"></div>
+    <script>
+      window.addEventListener('error', function() {
+        var r = document.getElementById('deals-root');
+        if (r && (!r.children || r.children.length === 0)) {
+          var e = document.getElementById('ksam-err-msg');
+          if (!e) {
+            e = document.createElement('div');
+            e.id = 'ksam-err-msg';
+            e.style.cssText = 'padding:40px 20px;text-align:center;font-family:sans-serif;color:#111;max-width:600px;margin:40px auto;';
+            e.innerHTML = '<h2 style="color:#ef4444;font-size:20px;margin-bottom:12px;">Failed to load KSAM Deal</h2><p style="color:#4b5563;margin-bottom:16px;">We encountered an issue loading this page. Please refresh or check your internet connection.</p><button onclick="window.location.reload()" style="background:#8cff00;color:#050a02;border:none;padding:10px 20px;border-radius:8px;font-weight:bold;cursor:pointer;">Refresh Page</button>';
+            document.body.appendChild(e);
+          }
+        }
+      });
+    </script>
+    <script type="module" src="/src/deals-main.jsx"></script>
+</body>
+
+</html>

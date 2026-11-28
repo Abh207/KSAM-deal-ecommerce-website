@@ -1,0 +1,247 @@
+/* ==========================================================================
+   KSAM DEAL - NEUMORPHIC SOFT GREY DESIGN SYSTEM
+   Shared tokens & utilities for features.html and How It Works
+   ========================================================================== */
+
+:root {
+  /* Canvas & Surface Colors */
+  --su-bg: #E9ECF1;
+  --su-surface: #EEF1F6;
+  --su-surface-subtle: #E2E6EE;
+  --su-surface-card: #EEF1F6;
+  
+  /* Text & Typography (Strict WCAG AA > 4.5:1 contrast) */
+  --su-text-heading: #111827; /* Dark slate black */
+  --su-text-body: #374151;    /* Deep gray body text */
+  --su-text-muted: #4B5563;   /* Secondary gray */
+  --su-text-white: #FFFFFF;
+  
+  /* Single Accent Color */
+  --su-accent: #2F7D1F;       /* Dark green */
+  --su-accent-hover: #266518;
+  --su-accent-active: #1E5013;
+  --su-accent-soft: rgba(47, 125, 31, 0.12);
+  
+  /* Borders */
+  --su-border-secondary: #C5CBD6;
+  --su-border-subtle: #D8DCE4;
+  
+  /* Soft Neumorphic Shadows */
+  --su-shadow-raised: 8px 8px 16px #C9CED8, -8px -8px 16px #FFFFFF;
+  --su-shadow-raised-sm: 4px 4px 8px #C9CED8, -4px -4px 8px #FFFFFF;
+  --su-shadow-raised-hover: 10px 10px 20px #C1C6D2, -10px -10px 20px #FFFFFF;
+  --su-shadow-pressed: inset 4px 4px 8px #C9CED8, inset -4px -4px 8px #FFFFFF;
+  --su-shadow-pressed-sm: inset 2px 2px 4px #C9CED8, inset -2px -2px 4px #FFFFFF;
+  
+  /* Radii */
+  --su-radius-card: 16px;
+  --su-radius-btn: 12px;
+  --su-radius-input: 12px;
+  --su-radius-pill: 9999px;
+  
+  /* Focus Indicator */
+  --su-focus-ring: 2px solid #2F7D1F;
+}
+
+/* Base Page Context */
+.soft-ui-page {
+  background-color: var(--su-bg);
+  color: var(--su-text-body);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+  font-size: 16px;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+.soft-ui-page *,
+.soft-ui-page *::before,
+.soft-ui-page *::after {
+  box-sizing: border-box;
+}
+
+/* Headings */
+.soft-ui-page h1,
+.soft-ui-page h2,
+.soft-ui-page h3,
+.soft-ui-page h4,
+.soft-ui-page h5,
+.soft-ui-page h6 {
+  color: var(--su-text-heading);
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.soft-ui-page p {
+  color: var(--su-text-body);
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* Links */
+.soft-ui-page a {
+  color: var(--su-accent);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.18s ease;
+}
+
+.soft-ui-page a:hover {
+  text-decoration: underline;
+  color: var(--su-accent-hover);
+}
+
+/* Focus Visibility */
+.soft-ui-page :focus-visible {
+  outline: 2px solid var(--su-accent) !important;
+  outline-offset: 3px !important;
+}
+
+/* --------------------------------------------------------------------------
+   Neumorphic Cards
+   -------------------------------------------------------------------------- */
+.su-card {
+  background: var(--su-surface);
+  border-radius: var(--su-radius-card);
+  box-shadow: var(--su-shadow-raised);
+  padding: clamp(20px, 3vw, 32px);
+  position: relative;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+
+.su-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--su-shadow-raised-hover);
+}
+
+.su-card-sm {
+  background: var(--su-surface);
+  border-radius: var(--su-radius-card);
+  box-shadow: var(--su-shadow-raised-sm);
+  padding: 18px 22px;
+}
+
+/* Inset / Pressed Surface */
+.su-inset-panel {
+  background: var(--su-surface);
+  border-radius: var(--su-radius-card);
+  box-shadow: var(--su-shadow-pressed);
+  padding: clamp(18px, 2.5vw, 28px);
+}
+
+.su-inset-pill {
+  background: var(--su-surface);
+  border-radius: var(--su-radius-pill);
+  box-shadow: var(--su-shadow-pressed-sm);
+  padding: 6px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--su-text-heading);
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+.su-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--su-accent);
+  color: var(--su-text-white) !important;
+  font-size: 16px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 12px 24px;
+  border-radius: var(--su-radius-btn);
+  border: none;
+  box-shadow: var(--su-shadow-raised-sm);
+  cursor: pointer;
+  text-decoration: none !important;
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.su-btn-primary:hover {
+  background-color: var(--su-accent-hover);
+  transform: translateY(-1px);
+}
+
+.su-btn-primary:active {
+  background-color: var(--su-accent-active);
+  transform: translateY(1px);
+}
+
+.su-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--su-surface);
+  color: var(--su-text-heading) !important;
+  font-size: 16px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 12px 24px;
+  border-radius: var(--su-radius-btn);
+  border: 1px solid var(--su-border-secondary);
+  box-shadow: var(--su-shadow-raised-sm);
+  cursor: pointer;
+  text-decoration: none !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.su-btn-secondary:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--su-shadow-raised);
+  border-color: #A3AAB8;
+}
+
+.su-btn-secondary:active {
+  box-shadow: var(--su-shadow-pressed-sm);
+  transform: translateY(1px);
+}
+
+/* --------------------------------------------------------------------------
+   Inputs
+   -------------------------------------------------------------------------- */
+.su-input {
+  width: 100%;
+  min-height: 44px;
+  background: var(--su-surface);
+  color: var(--su-text-heading);
+  border-radius: var(--su-radius-input);
+  box-shadow: var(--su-shadow-pressed);
+  border: 1px solid transparent;
+  padding: 10px 16px;
+  font-size: 16px;
+  font-family: inherit;
+  transition: border-color 0.18s ease;
+}
+
+.su-input:focus {
+  outline: none;
+  border-color: var(--su-accent);
+}
+
+.su-input::placeholder {
+  color: #6B7280;
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility & Reduced Motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .soft-ui-page *,
+  .soft-ui-page *::before,
+  .soft-ui-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

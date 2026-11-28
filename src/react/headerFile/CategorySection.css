@@ -1,0 +1,1203 @@
+/* ═══════════════════════════════════════════════════════════
+   CategorySection.css – design.png exact rebuild
+   ─────────────────────────────────────────────────────────
+   Scoped to shop.html via .cs-* prefix.
+   Tokens at top for easy color / spacing changes.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Design Tokens ────────────────────────────────────── */
+:root {
+  --accent-lime:       #84FF00;
+  --accent-lime-rgb:   132, 255, 0;
+  --cs-bg-from:        #030b0b;
+  --cs-bg-to:          #061513;
+  --cs-border:         rgba(var(--accent-lime-rgb, 132, 255, 0), 0.35);
+  --cs-glow:           rgba(var(--accent-lime-rgb, 132, 255, 0), 0.25);
+  --cs-accent:         var(--accent-lime, #84FF00);
+  --cs-accent-bright:  var(--accent-lime, #84FF00);
+  --cs-accent-cyan:    #22d3ee;
+  --cs-text:           #ffffff;
+  --cs-text-sub:       #e5e7eb;
+  --cs-text-muted:     #cbd5e1;
+  --cs-glass-bg:       rgba(255, 255, 255, 0.03);
+  --cs-radius-frame:   32px;
+  --cs-radius-panel:   24px;
+  --cs-radius-thumb:   18px;
+  --cs-transition:     0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --cs-carousel-speed: 50; /* 40-60px per second */
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   SECTION WRAPPER
+   ═══════════════════════════════════════════════════════════ */
+.cs-section {
+  width: 100%;
+  max-width: 1400px;
+  margin: 60px auto 48px;
+  padding: 0 24px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+@media (max-width: 767px) {
+  .cs-section {
+    margin: 40px auto 28px;
+    padding: 0 16px;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   HEADER (title · subtitle · View All pill)
+   ═══════════════════════════════════════════════════════════ */
+.cs-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.cs-header-text {
+  max-width: 600px;
+}
+
+.cs-title {
+  margin: 0 0 8px;
+  font-size: clamp(28px, 4.5vw, 56px);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--cs-text);
+  letter-spacing: -0.5px;
+}
+
+.cs-title-accent {
+  background: linear-gradient(135deg, var(--cs-accent-bright), var(--cs-accent-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #84FF00; /* solid fallback */
+}
+
+/* Fallback for browsers without -webkit-text-fill-color */
+@supports not (-webkit-text-fill-color: transparent) {
+  .cs-title-accent {
+    color: #84FF00;
+  }
+}
+
+.cs-subtitle {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--cs-text-sub);
+}
+
+/* Header "View All" pill */
+.cs-header-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
+  border: 1px solid var(--cs-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cs-accent);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--cs-transition);
+  white-space: nowrap;
+}
+
+.cs-header-pill span {
+  transition: transform var(--cs-transition);
+}
+
+.cs-header-pill:hover {
+  background: var(--cs-accent);
+  color: #030b0b;
+  border-color: var(--cs-accent);
+  box-shadow: 0 0 20px var(--cs-glow);
+}
+
+.cs-header-pill:hover span {
+  transform: translateX(4px);
+}
+
+.cs-header-pill:focus-visible {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .cs-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .cs-header-pill {
+    margin-top: 4px;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   DARK EMERALD FRAME
+   ═══════════════════════════════════════════════════════════ */
+.cs-frame {
+  background: linear-gradient(160deg, var(--cs-bg-from), var(--cs-bg-to));
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-frame);
+  box-shadow: 0 0 40px var(--cs-glow);
+  padding: 28px;
+  display: flex;
+  gap: 24px;
+  min-height: calc(420px - 1.5rem);
+  overflow: hidden;
+  position: relative;
+}
+
+@media (max-width: 1024px) {
+  .cs-frame {
+    padding: 20px;
+    gap: 18px;
+    min-height: calc(380px - 1.5rem);
+  }
+}
+
+@media (max-width: 767px) {
+  .cs-frame {
+    flex-direction: column;
+    padding: 18px 14px;
+    gap: 16px;
+    min-height: auto;
+    border-radius: 24px;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   LEFT PANEL – Glass vertical list (desktop / tablet)
+   ═══════════════════════════════════════════════════════════ */
+.cs-list-panel {
+  flex: 0 0 24%;
+  max-width: 260px;
+  background: var(--cs-glass-bg);
+  border-radius: var(--cs-radius-panel);
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  /* Thin styled scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(132, 255, 0, 0.3) transparent;
+}
+
+.cs-list-panel::-webkit-scrollbar {
+  width: 4px;
+}
+.cs-list-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cs-list-panel::-webkit-scrollbar-thumb {
+  background: rgba(132, 255, 0, 0.3);
+  border-radius: 999px;
+}
+
+/* Bottom fade mask if list is long */
+.cs-list-panel::after {
+  content: "";
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 32px;
+  background: linear-gradient(transparent, var(--cs-bg-from));
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+  .cs-list-panel {
+    flex: 0 0 30%;
+    max-width: 220px;
+  }
+}
+
+@media (max-width: 767px) {
+  .cs-list-panel {
+    display: none;
+  }
+}
+
+/* ── Individual list item ── */
+.cs-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--cs-text);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--cs-transition);
+  white-space: nowrap;
+  text-align: left;
+  width: 100%;
+  outline: none;
+}
+
+.cs-list-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: var(--cs-text-muted);
+  transition: color var(--cs-transition);
+}
+
+.cs-list-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cs-list-chevron {
+  flex-shrink: 0;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: all var(--cs-transition);
+  color: var(--cs-accent-bright);
+}
+
+/* Hover (laptop only) */
+@media (hover: hover) and (pointer: fine) {
+  .cs-list-item:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--cs-accent-bright);
+  }
+  .cs-list-item:hover .cs-list-chevron {
+    opacity: 0.5;
+    transform: translateX(0);
+  }
+}
+
+/* Active row – glowing lime pill */
+.cs-list-item.active {
+  background: linear-gradient(135deg, rgba(var(--accent-lime-rgb, 132, 255, 0), 0.35), rgba(var(--accent-lime-rgb, 132, 255, 0), 0.10));
+  border-color: var(--cs-accent);
+  color: var(--cs-accent-bright);
+  font-weight: 700;
+  box-shadow: 0 0 18px rgba(var(--accent-lime-rgb, 132, 255, 0), 0.3);
+  animation: csGlowPulse 3s ease-in-out infinite;
+}
+
+.cs-list-item.active .cs-list-icon {
+  color: var(--cs-accent-bright);
+}
+
+.cs-list-item.active .cs-list-chevron {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Focus-visible ring */
+.cs-list-item:focus-visible {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: 2px;
+}
+
+/* Glow pulse animation */
+@keyframes csGlowPulse {
+  0%, 100% { box-shadow: 0 0 18px rgba(var(--accent-lime-rgb, 132, 255, 0), 0.3); }
+  50%      { box-shadow: 0 0 26px rgba(var(--accent-lime-rgb, 132, 255, 0), 0.45); }
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   MOBILE CHIP ROW (hidden on desktop)
+   ═══════════════════════════════════════════════════════════ */
+.cs-chip-row {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .cs-chip-row {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 2px 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .cs-chip-row::-webkit-scrollbar { display: none; }
+}
+
+.cs-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--cs-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--cs-transition);
+  white-space: nowrap;
+  outline: none;
+  min-width: max-content;
+}
+
+.cs-chip-icon {
+  display: flex;
+  align-items: center;
+  width: 18px;
+  height: 18px;
+  color: var(--cs-text-muted);
+}
+
+.cs-chip-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.cs-chip.active {
+  background: linear-gradient(135deg, rgba(var(--accent-lime-rgb, 132, 255, 0), 0.35), rgba(var(--accent-lime-rgb, 132, 255, 0), 0.10));
+  border-color: var(--cs-accent);
+  color: var(--cs-accent-bright);
+  font-weight: 700;
+  box-shadow: 0 0 16px rgba(var(--accent-lime-rgb, 132, 255, 0), 0.3);
+}
+
+.cs-chip:focus-visible {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: 2px;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   RIGHT PANEL – detail (banner + thumbnails)
+   ═══════════════════════════════════════════════════════════ */
+.cs-detail-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+
+/* ── Crossfade transitions (0.4s crossfade) ── */
+.cs-fade-in {
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+.cs-fade-out {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   FEATURED BANNER (Full-Bleed Media Background)
+   ═══════════════════════════════════════════════════════════ */
+.cs-banner {
+  position: relative;
+  border-radius: var(--cs-radius-panel);
+  overflow: hidden;
+  height: calc(clamp(340px, 30vw, 440px) - 1.5rem);
+  display: flex;
+  align-items: stretch;
+  background: #030c0a; /* Sampled dark corner color so uncovered areas are invisible */
+}
+
+@media (max-width: 1023px) {
+  .cs-banner {
+    height: calc(300px - 1.5rem);
+  }
+}
+
+@media (max-width: 767px) {
+  .cs-banner {
+    height: calc(260px - 1.5rem);
+  }
+}
+
+/* ── LAYER 0: Background Media (Video or Image) ── */
+.cs-banner-bg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cs-banner-video,
+.cs-banner-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+/* Soft 4-sided edge blend for contain fit */
+.cs-banner-video[style*="contain"],
+.cs-banner-bg-img[style*="contain"] {
+  -webkit-mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 60%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 60%, transparent 100%);
+}
+
+/* Empty state icon placeholder */
+.cs-banner-empty {
+  background: linear-gradient(135deg, #030c0a, #07251f, #030c0a);
+}
+
+.cs-banner-icon-placeholder {
+  position: absolute;
+  right: 15%;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.15;
+}
+
+.cs-banner-big-icon {
+  font-size: 120px;
+  line-height: 1;
+  filter: grayscale(0.5);
+}
+
+@media (max-width: 767px) {
+  .cs-banner-big-icon {
+    font-size: 72px;
+  }
+}
+
+/* ── LAYER 1: Scrims for Readability (Dual Gradient) ── */
+.cs-banner-scrim-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  /* Left-to-right gradient + subtle bottom fade */
+  background:
+    linear-gradient(90deg, rgba(3, 12, 10, 0.92) 0%, rgba(3, 12, 10, 0.75) 35%, rgba(3, 12, 10, 0.20) 70%, transparent 100%),
+    linear-gradient(to top, rgba(3, 12, 10, 0.65) 0%, rgba(3, 12, 10, 0.15) 25%, transparent 45%);
+}
+
+@media (max-width: 767px) {
+  .cs-banner-scrim-layer {
+    background:
+      linear-gradient(90deg, rgba(3, 12, 10, 0.90) 0%, rgba(3, 12, 10, 0.82) 55%, rgba(3, 12, 10, 0.65) 100%),
+      linear-gradient(to top, rgba(3, 12, 10, 0.70) 0%, transparent 40%);
+  }
+}
+
+/* ── Electronics Category Banner Specific Overlay & Video Fit ── */
+.cs-banner[data-category="electronics"],
+.cs-banner-electronics {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.cs-banner[data-category="electronics"] .cs-banner-scrim-layer,
+.cs-banner-electronics .cs-banner-scrim-layer {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 10, 8, 0.78) 0%,
+    rgba(0, 10, 8, 0.40) 45%,
+    rgba(0, 10, 8, 0.10) 100%
+  );
+}
+
+.cs-banner[data-category="electronics"] .cs-banner-video,
+.cs-banner-electronics .cs-banner-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .cs-banner[data-category="electronics"] .cs-banner-scrim-layer,
+  .cs-banner-electronics .cs-banner-scrim-layer {
+    background: linear-gradient(
+      90deg,
+      rgba(0, 10, 8, 0.82) 0%,
+      rgba(0, 10, 8, 0.50) 50%,
+      rgba(0, 10, 8, 0.18) 100%
+    );
+  }
+}
+
+/* ── Speakers Category Banner Specific Overlay & Video Fit (Task 2) ── */
+.cs-banner[data-category="speakers"],
+.cs-banner-speakers {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.cs-banner[data-category="speakers"] .cs-banner-scrim-layer,
+.cs-banner-speakers .cs-banner-scrim-layer {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(0, 0, 0, 0.45) 45%,
+    rgba(0, 0, 0, 0.10) 80%,
+    transparent 100%
+  );
+}
+
+.cs-banner[data-category="speakers"] .cs-banner-video,
+.cs-banner-speakers .cs-banner-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 80% 50%;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .cs-banner[data-category="speakers"] .cs-banner-scrim-layer,
+  .cs-banner-speakers .cs-banner-scrim-layer {
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.60) 55%,
+      rgba(0, 0, 0, 0.20) 100%
+    );
+  }
+}
+
+/* ── LAYER 2: Text Content & Actions ── */
+.cs-banner-content,
+.cs-banner-overlay {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 36px 44px;
+  max-width: 46%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1023px) {
+  .cs-banner-content,
+  .cs-banner-overlay {
+    padding: 28px 32px;
+    max-width: 52%;
+  }
+}
+
+@media (max-width: 767px) {
+  .cs-banner-content,
+  .cs-banner-overlay {
+    padding: 20px 20px;
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+.cs-banner-title {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 3.5vw, 44px);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+}
+
+.cs-banner-count {
+  margin: 0 0 16px;
+  font-size: 15px;
+  color: var(--cs-accent-bright);
+  font-weight: 600;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.cs-banner-count strong {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.cs-coming-soon {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cs-accent);
+  border: 1px solid rgba(132, 255, 0, 0.3);
+  border-radius: 999px;
+  background: rgba(132, 255, 0, 0.08);
+  vertical-align: middle;
+}
+
+.cs-banner-empty-msg {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--cs-text-sub);
+  opacity: 0.7;
+  font-style: italic;
+}
+
+/* "View All" button on banner */
+.cs-banner-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 28px;
+  margin-top: 6px;
+  border: 1.5px solid var(--cs-accent);
+  border-radius: 999px;
+  background: transparent !important;
+  color: var(--cs-accent);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all var(--cs-transition);
+  box-shadow: 0 0 16px rgba(132, 255, 0, 0.2);
+  width: fit-content;
+  outline: none;
+}
+
+.cs-banner-btn span {
+  color: var(--cs-accent);
+  transition: transform var(--cs-transition);
+}
+
+.cs-banner-btn:hover {
+  transform: translateY(-2px);
+  background: transparent !important;
+  border-color: var(--cs-accent-bright);
+  color: var(--cs-accent-bright);
+  box-shadow: 0 0 26px rgba(132, 255, 0, 0.45), inset 0 0 10px rgba(132, 255, 0, 0.15);
+}
+
+.cs-banner-btn:hover span {
+  color: var(--cs-accent-bright);
+  transform: translateX(4px);
+}
+
+.cs-banner-btn:focus-visible {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: 3px;
+}
+
+/* Disabled state */
+.cs-banner-btn-disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+@media (max-width: 767px) {
+  .cs-banner-btn {
+    height: 48px;
+    padding: 0 20px;
+    font-size: 14px;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   THUMBNAIL CAROUSEL & PRODUCT CARDS
+   ═══════════════════════════════════════════════════════════ */
+.cs-thumb-wrap {
+  --card-w: 205px;
+  --img-h: 125px;
+  --card-gap: 12px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cs-thumb-row {
+  display: flex;
+  gap: var(--card-gap, 12px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: none;
+  scroll-padding: 0 4px;
+  scroll-behavior: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 6px 4px 10px 4px;
+  flex: 1;
+  /* Hide native scrollbar */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.cs-thumb-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Vertical Product Card (Compact Reference Style) ── */
+.cs-product-card {
+  flex: 0 0 var(--card-w, 205px);
+  width: var(--card-w, 205px);
+  height: auto;
+  background: linear-gradient(165deg, #0d2b23 0%, #0a1f1a 100%);
+  border: 1px solid rgba(132, 255, 0, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.45), 0 0 10px rgba(132, 255, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  cursor: pointer;
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cs-product-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(132, 255, 0, 0.5);
+  box-shadow: 0 12px 24px -4px rgba(0, 0, 0, 0.6), 0 0 18px rgba(132, 255, 0, 0.2);
+}
+
+.cs-product-card:focus-visible {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: 2px;
+}
+
+/* ── Image Area (Top) ── */
+.cs-card-img-wrap {
+  width: 100%;
+  height: var(--img-h, 125px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  position: relative;
+  overflow: visible;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.cs-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.45));
+  transition: transform 0.3s ease;
+  display: block;
+}
+
+.cs-product-card:hover .cs-card-img {
+  transform: scale(1.06);
+}
+
+.cs-card-img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(132, 255, 0, 0.08), rgba(6, 26, 20, 0.5));
+  border-radius: 12px;
+  color: var(--cs-accent);
+  opacity: 0.75;
+}
+
+.cs-card-placeholder-icon svg {
+  width: 36px;
+  height: 36px;
+}
+
+/* ── Content / Text Area (Bottom) ── */
+.cs-card-content {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 2px 2px 2px;
+  gap: 5px;
+}
+
+.cs-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cs-card-title {
+  margin: 0;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cs-card-subtext {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #94a3b8;
+  line-height: 1.2;
+}
+
+/* ── Card Footer: Explore Now + Circular Action Button ── */
+.cs-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  padding-top: 2px;
+}
+
+.cs-card-explore {
+  font-size: 13px;
+  font-weight: 600;
+  color: #84FF00;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.25s ease;
+}
+
+.cs-card-explore-arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.cs-product-card:hover .cs-card-explore-arrow {
+  transform: translateX(3px);
+}
+
+.cs-card-arrow-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--accent-lime-rgb, 132, 255, 0), 0.35);
+  background: #112805;
+  color: var(--accent-lime, #84FF00);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.cs-card-arrow-btn svg {
+  stroke: currentColor;
+}
+
+.cs-card-arrow-btn:hover,
+.cs-product-card:hover .cs-card-arrow-btn {
+  background: var(--accent-lime, #84FF00);
+  color: #030b0b;
+  border-color: var(--accent-lime, #84FF00);
+  box-shadow: 0 0 14px rgba(var(--accent-lime-rgb, 132, 255, 0), 0.6);
+}
+
+.cs-card-arrow-btn:focus-visible {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: 2px;
+}
+
+/* ── Responsive Scaling ── */
+@media (max-width: 1280px) {
+  .cs-thumb-wrap {
+    --card-w: 195px;
+    --img-h: 120px;
+    --card-gap: 10px;
+  }
+  .cs-card-title {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .cs-thumb-wrap {
+    --card-w: 185px;
+    --img-h: 115px;
+    --card-gap: 10px;
+  }
+  .cs-product-card {
+    padding: 10px;
+  }
+  .cs-card-title {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 767px) {
+  .cs-thumb-wrap {
+    --card-w: 78vw;
+    --img-h: 120px;
+    --card-gap: 12px;
+  }
+  .cs-thumb-row {
+    padding: 6px 2px 10px 2px;
+  }
+  .cs-product-card {
+    border-radius: 14px;
+    padding: 10px;
+  }
+  .cs-card-title {
+    font-size: 14px;
+  }
+  .cs-card-subtext {
+    font-size: 12px;
+  }
+  .cs-card-explore {
+    font-size: 12px;
+  }
+  .cs-card-arrow-btn {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* Thumbnail arrow buttons */
+.cs-thumb-arrow {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent-lime, #84FF00);
+  background: rgba(11, 15, 20, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--accent-lime, #84FF00);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--cs-transition);
+  z-index: 2;
+  box-shadow: 0 0 14px rgba(var(--accent-lime-rgb, 132, 255, 0), 0.35);
+}
+
+.cs-thumb-arrow svg {
+  stroke: currentColor;
+}
+
+.cs-thumb-arrow:hover:not(:disabled) {
+  background: var(--accent-lime, #84FF00);
+  color: #030b0b;
+  border-color: var(--accent-lime, #84FF00);
+  box-shadow: 0 0 24px rgba(var(--accent-lime-rgb, 132, 255, 0), 0.7);
+  transform: scale(1.08);
+}
+
+.cs-thumb-arrow:disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.cs-thumb-arrow:focus-visible {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .cs-thumb-arrow {
+    display: none;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   ANIMATIONS & MOTION
+   ═══════════════════════════════════════════════════════════ */
+
+/* Subtle fade-up on section load */
+.cs-section {
+  animation: csFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes csFadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .cs-section {
+    animation: none !important;
+  }
+  .cs-fade-in,
+  .cs-fade-out {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .cs-list-item.active {
+    animation: none !important;
+  }
+  .cs-list-item,
+  .cs-chip,
+  .cs-product-card,
+  .cs-card-img,
+  .cs-card-arrow-btn,
+  .cs-card-explore-arrow,
+  .cs-banner-btn,
+  .cs-header-pill,
+  .cs-thumb-arrow {
+    transition: none !important;
+  }
+}
+/* ═══════════════════════════════════════════════════════════
+   MOBILE CATEGORY GRID (Compact 2-3 columns, all 10 visible)
+   ═══════════════════════════════════════════════════════════ */
+.cs-mobile-grid {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .cs-list-panel {
+    display: none !important;
+  }
+  .cs-chip-row {
+    display: none !important;
+  }
+
+  .cs-frame {
+    flex-direction: column !important;
+    padding: 12px !important;
+    gap: 12px !important;
+  }
+
+  .cs-mobile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 8px;
+    box-sizing: border-box;
+  }
+
+  @media (min-width: 480px) and (max-width: 767px) {
+    .cs-mobile-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+  }
+
+  .cs-mobile-cat-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 12px;
+    color: #ffffff;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    box-sizing: border-box;
+    outline: none;
+    min-height: 44px;
+    min-width: 0;
+  }
+
+  .cs-mobile-cat-card:hover {
+    background: rgba(140, 255, 0, 0.08);
+    border-color: rgba(140, 255, 0, 0.35);
+  }
+
+  .cs-mobile-cat-card.is-active {
+    background: linear-gradient(135deg, rgba(140, 255, 0, 0.22), rgba(132, 255, 0, 0.12));
+    border-color: #8cff00;
+    box-shadow: 0 0 16px rgba(140, 255, 0, 0.35);
+  }
+
+  .cs-mobile-cat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    color: #94a3b8;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .cs-mobile-cat-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .cs-mobile-cat-card.is-active .cs-mobile-cat-icon {
+    color: #8cff00;
+    transform: scale(1.1);
+  }
+
+  .cs-mobile-cat-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #f1f5f9;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+  }
+
+  .cs-mobile-cat-card.is-active .cs-mobile-cat-name {
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .cs-mobile-active-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #8cff00;
+    box-shadow: 0 0 8px #8cff00;
+    flex-shrink: 0;
+  }
+}

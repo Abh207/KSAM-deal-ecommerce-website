@@ -1,0 +1,152 @@
+{
+  "section": {
+    "title": "Early deals are live",
+    "intervalMs": 2000
+  },
+  "festival": {
+    "prefix": "Shop early deals now",
+    "name": "Great Indian Festival",
+    "startsLabel": "Starts 8th Oct"
+  },
+  "bankOffer": {
+    "logos": ["SBI Debit Card", "SBI card"],
+    "headline": "10% Instant Discount*",
+    "details": "on Debit/Credit Card & Credit Card EMI"
+  },
+  "cards": [
+    {
+      "id": "headphones",
+      "theme": "orange",
+      "eyebrow": "",
+      "title": "Starting ₹399",
+      "subtitle": "Deals on headphones",
+      "brands": ["realme", "OnePlus", "& more"],
+      "art": "earbuds",
+      "image": { "src": "images/deals/headphones-deal.webp", "alt": "Deals on wireless headphones and earbuds" },
+      "frame": true,
+      "href": "",
+      "sponsored": false,
+      "footnote": "*T&C apply"
+    },
+    {
+      "id": "ethnicwear",
+      "theme": "red",
+      "title": "Min. 50% off",
+      "subtitle": "Elegant ethnicwear",
+      "brands": ["MYX"],
+      "art": "kurta",
+      "image": { "src": "images/deals/ethnicwear-deal.webp", "alt": "Elegant ethnicwear and traditional apparel" },
+      "frame": true,
+      "href": "",
+      "sponsored": false,
+      "footnote": "*T&C apply"
+    },
+    {
+      "id": "zenbook",
+      "theme": "orange",
+      "eyebrow": "Experience Premium",
+      "title": "ASUS Zenbook Ceraluminum Design^",
+      "subtitle": "",
+      "brands": ["ASUS"],
+      "art": "laptop",
+      "image": { "src": "images/deals/laptop-zenbook-deal.webp", "alt": "ASUS Zenbook ultra-thin premium laptop" },
+      "frame": true,
+      "festivalStartsFirst": true,
+      "href": "",
+      "sponsored": true,
+      "footnote": "^May vary by models\n*T&C apply"
+    },
+    {
+      "id": "kitchen",
+      "theme": "green",
+      "title": "Up to 50% off",
+      "subtitle": "Early deals on home & kitchen appliances",
+      "brands": ["Shark", "NINJA", "HAVELLS"],
+      "art": "blender",
+      "image": { "src": "images/deals/kitchen-appliances-deal.webp", "alt": "Early deals on home and kitchen appliances" },
+      "frame": true,
+      "href": "",
+      "sponsored": false,
+      "footnote": "*T&C apply"
+    },
+    {
+      "id": "home-essentials",
+      "theme": "mint",
+      "eyebrow": "Get sale prices now",
+      "title": "Starting ₹199 Home essentials",
+      "subtitle": "",
+      "brands": ["Scotch-Brite", "plantex"],
+      "art": "mop",
+      "image": { "src": "images/deals/home-essentials-deal.webp", "alt": "Home essentials and cleaning tools" },
+      "frame": true,
+      "href": "",
+      "sponsored": false,
+      "footnote": "*T&C apply"
+    },
+    {
+      "id": "pc-accessories",
+      "theme": "orange",
+      "title": "Up to 80% off",
+      "subtitle": "Deals on PC accessories\nBuild your workspace",
+      "brands": [],
+      "art": "workspace",
+      "image": { "src": "images/deals/pc-accessories-deal.webp", "alt": "PC accessories and workspace setup" },
+      "frame": true,
+      "href": "",
+      "sponsored": false,
+      "footnote": "*T&C Apply"
+    },
+    {
+      "id": "floral-dress",
+      "theme": "rose",
+      "title": "Min. 40% off",
+      "subtitle": "Festive floral maxi dresses",
+      "brands": ["Women's fashion"],
+      "art": null,
+      "image": { "src": "products/clothes/fbg1.png", "alt": "Woman in a floral maxi dress" },
+      "frame": true,
+      "href": "",
+      "sponsored": false,
+      "footnote": "*T&C apply"
+    },
+    {
+      "id": "denim-jacket",
+      "theme": "indigo",
+      "title": "Up to 60% off",
+      "subtitle": "Denim jackets & cargos",
+      "brands": ["Men's fashion"],
+      "art": null,
+      "image": { "src": "products/clothes/fbg2.png", "alt": "Man in a denim jacket" },
+      "frame": true,
+      "href": "",
+      "sponsored": false,
+      "footnote": "*T&C apply"
+    },
+    {
+      "id": "brown-jacket",
+      "theme": "espresso",
+      "title": "Starting ₹799",
+      "subtitle": "Winter-ready overshirts",
+      "brands": ["Men's fashion"],
+      "art": null,
+      "image": { "src": "products/clothes/fbg3.png", "alt": "Man in a brown corduroy overshirt" },
+      "frame": true,
+      "href": "",
+      "sponsored": false,
+      "footnote": "*T&C apply"
+    },
+    {
+      "id": "striped-sweater",
+      "theme": "espresso",
+      "title": "Min. 30% off",
+      "subtitle": "Cosy knits & wide-leg jeans",
+      "brands": ["Women's fashion"],
+      "art": null,
+      "image": { "src": "products/clothes/fbg4.png", "alt": "Woman in a striped knit sweater" },
+      "frame": true,
+      "href": "",
+      "sponsored": false,
+      "footnote": "*T&C apply"
+    }
+  ]
+}

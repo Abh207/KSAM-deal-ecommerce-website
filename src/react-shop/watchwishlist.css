@@ -1,0 +1,1457 @@
+/* ==========================================================================
+   KSAM DEAL - WISHLIST PAGE STYLES (watchwishlist.css)
+   Color System: Black background, Lime Accent (#84FF00), White Cards (#FFFFFF)
+   Clean, modern, high-contrast e-commerce styling.
+   ========================================================================== */
+
+:root {
+  --accent-lime: #84FF00;
+  --accent-lime-hover: #A8F56B;
+  --color-dark-green: #0B5A12;
+  --color-light-green-bg: #F0FFF0;
+  --color-light-green-border: #B8F2B8;
+  --color-card-bg: #FFFFFF;
+  --color-media-bg: #F8FAFC;
+  --color-slate: #64748B;
+  --color-text-dark: #0A0A0A;
+  --color-text-muted: #6B7280;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+  color: #ffffff;
+}
+
+.ksam-wishlist-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: transparent;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ksam-wishlist-main {
+  flex: 1;
+  padding-top: 86px;
+  padding-bottom: 80px;
+  position: relative;
+  background: transparent;
+}
+
+/* ==========================================================================
+   PART A: HEADER BANNER CARD
+   ========================================================================== */
+.ksam-wishlist-banner-wrapper {
+  max-width: 1280px;
+  margin: 28px auto 0;
+  padding: 0 24px;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.ksam-wishlist-banner-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f1f5f2 100%);
+  border-radius: 28px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  padding: 36px 40px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.ksam-wishlist-banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.ksam-wishlist-banner-text {
+  flex: 1;
+  max-width: 580px;
+  text-align: left;
+}
+
+.ksam-wishlist-banner-title {
+  margin: 0 0 12px;
+  font-size: clamp(34px, 4.2vw, 54px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #0b0f0e;
+}
+
+.ksam-wishlist-title-highlight {
+  background: linear-gradient(90deg, #0B5A12, #84FF00);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.ksam-wishlist-banner-subtitle {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #475569;
+  font-weight: 500;
+}
+
+.ksam-wishlist-banner-illustration {
+  width: 45%;
+  max-width: 480px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.ksam-wishlist-hero-ill-wrap {
+  width: 100%;
+  height: 200px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.ksam-wishlist-hero-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  object-position: right bottom;
+  overflow: visible;
+}
+
+/* ==========================================================================
+   TASK 2: FILTER BAR & AUTO-MOVING CHIPS ON MOBILE (<=768px)
+   ========================================================================== */
+.ksam-wishlist-filter-bar {
+  margin-top: 28px;
+  background: #ffffff;
+  border-radius: 999px;
+  padding: 6px 10px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  border: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.ksam-wishlist-chips-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  position: relative;
+}
+
+.ksam-wishlist-chips-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.ksam-wishlist-chips-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+}
+
+.ksam-wishlist-chips-set {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px;
+}
+
+.ksam-wishlist-chips-clone {
+  display: none; /* Only visible on mobile <=768px for the marquee */
+}
+
+.ksam-wishlist-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: transparent;
+  border: none;
+  color: #111111;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  outline: none;
+  font-family: inherit;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ksam-wishlist-chip:hover:not(.is-active) {
+  background: #f0fdf4;
+  color: #0B5A12;
+}
+
+.ksam-wishlist-chip.is-active {
+  background: #84FF00;
+  color: #052e16;
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(132, 255, 0, 0.45);
+}
+
+.ksam-wishlist-chip-count {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eef2f0;
+  color: #111111;
+  transition: all 0.2s ease;
+}
+
+.ksam-wishlist-chip.is-active .ksam-wishlist-chip-count {
+  background: #0B5A12;
+  color: #ffffff;
+}
+
+/* Fixed / Pinned Clear All Button at the Right End */
+.ksam-wishlist-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  color: #111111;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  white-space: nowrap;
+  font-family: inherit;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+}
+
+.ksam-wishlist-clear-btn:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+  transform: translateY(-1px);
+}
+
+.ksam-wishlist-trash-icon {
+  color: #111111;
+}
+
+/* Mobile & Tablet Auto-Move Marquee (<= 768px) */
+@media (max-width: 768px) {
+  .ksam-wishlist-filter-bar {
+    border-radius: 20px;
+    padding: 6px 8px;
+    gap: 8px;
+  }
+
+  .ksam-wishlist-chips-viewport {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black 12px, black calc(100% - 12px), transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 12px, black calc(100% - 12px), transparent);
+  }
+
+  .ksam-wishlist-chips-clone {
+    display: inline-flex;
+  }
+
+  .ksam-wishlist-chips-track {
+    animation: chipsMarqueeLtoR var(--chips-speed, 22s) linear infinite;
+  }
+
+  /* Pause on touch or hover, resume on release */
+  .ksam-wishlist-chips-viewport:hover .ksam-wishlist-chips-track,
+  .ksam-wishlist-chips-viewport:active .ksam-wishlist-chips-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes chipsMarqueeLtoR {
+    0% {
+      transform: translateX(-50%);
+    }
+    100% {
+      transform: translateX(0%);
+    }
+  }
+
+  .ksam-wishlist-chip {
+    padding: 7px 14px;
+    font-size: 13.5px;
+  }
+
+  .ksam-wishlist-clear-btn {
+    padding: 7px 12px;
+    font-size: 12.5px;
+  }
+}
+
+/* ==========================================================================
+   TASK 3: NEW WISHLIST PRODUCT CARD DESIGN (White card, image 5)
+   ========================================================================== */
+.ksam-wishlist-container {
+  max-width: 1280px;
+  margin: 40px auto 0;
+  padding: 0 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.kx-wishlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+/* Card Root: White card, radius 20px, soft shadow (reduced ~25-30%) */
+.kx-wish-card {
+  position: relative;
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  user-select: none;
+}
+
+/* Hover: Lift 6px, light-green glow border */
+.kx-wish-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12), 0 0 0 2px #84FF00;
+  border-color: #84FF00;
+}
+
+.kx-wish-card.is-removing {
+  opacity: 0 !important;
+  transform: scale(0.88) !important;
+  transition: all 0.28s ease !important;
+  pointer-events: none;
+}
+
+/* 1. Top Image Area (#F8FAFC, height ~170px desktop, centered image contain) */
+.kx-wish-media {
+  position: relative;
+  background: #F8FAFC;
+  border-radius: 16px;
+  height: 170px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Top-Left Chip: Black pill with white text "50% OFF" */
+.kx-wish-discount-chip {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #000000;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  z-index: 3;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Top-Right: Round dark-grey translucent heart button (32px) */
+.kx-wish-heart-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(20, 20, 20, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+  padding: 0;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.kx-wish-heart-btn:hover {
+  transform: scale(1.1);
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.kx-wish-img-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kx-wish-img-wrap img {
+  width: 100%;
+  height: 100%;
+  max-height: 150px;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.3s ease;
+  display: block;
+}
+
+.kx-wish-card:hover .kx-wish-img-wrap img {
+  transform: scale(1.05);
+}
+
+/* 2. Text Block */
+.kx-wish-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding-top: 10px;
+  min-height: 0;
+}
+
+.kx-wish-category {
+  font-size: 10px;
+  font-weight: 700;
+  color: #0B5A12;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 2px;
+  display: block;
+}
+
+.kx-wish-card .kx-wish-title,
+.kx-wish-title {
+  margin: 0 0 2px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0A0A0A !important;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+  min-height: 2.5em;
+}
+
+.kx-wish-brand {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748B;
+  margin-bottom: 4px;
+}
+
+.kx-wish-desc {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #6B7280;
+  margin: 0 0 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.8em;
+}
+
+.kx-wish-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.kx-wish-price {
+  font-size: 18px;
+  font-weight: 900;
+  color: #0A0A0A;
+  line-height: 1;
+}
+
+.kx-wish-oldprice {
+  font-size: 12px;
+  font-weight: 500;
+  color: #9CA3AF;
+  text-decoration: line-through;
+  line-height: 1;
+}
+
+.kx-wish-stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #16A34A;
+  margin-bottom: 10px;
+}
+
+.kx-wish-stock-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #16A34A;
+}
+
+/* 3. Bottom Row: Square black cart button + wide light-green button */
+.kx-wish-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  width: 100%;
+}
+
+.kx-wish-cart-btn {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 10px;
+  background: #000000;
+  color: #ffffff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.kx-wish-cart-btn:hover {
+  background: #222222;
+  transform: translateY(-2px);
+}
+
+.kx-wish-cart-btn:active {
+  transform: scale(0.95);
+}
+
+.kx-wish-cart-btn.is-added {
+  background: #0B5A12;
+}
+
+.kx-wish-view-btn {
+  flex: 1;
+  min-height: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #F0FFF0;
+  border: 1px solid #B8F2B8;
+  color: #0B5A12;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  padding: 0 10px;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  font-family: inherit;
+}
+
+.kx-wish-view-btn:hover {
+  background: #E2FBE2;
+  border-color: #84FF00;
+  transform: translateY(-2px);
+}
+
+.kx-wish-view-btn:active {
+  transform: scale(0.98);
+}
+
+.kx-wish-view-arrow {
+  font-size: 15px;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.kx-wish-view-btn:hover .kx-wish-view-arrow {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   TASK 4: AUTO-MOVING PRODUCTS ROW ("You may also like")
+   ========================================================================== */
+.kx-rec-section {
+  padding: clamp(32px, 5vw, 60px) 0 clamp(48px, 6vw, 80px);
+  width: 100%;
+  position: relative;
+}
+
+.kx-rec-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 56px;
+  box-sizing: border-box;
+}
+
+.kx-rec-header {
+  max-width: 100%;
+  width: 100%;
+  margin: 0 0 clamp(20px, 3vw, 32px);
+  padding: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.kx-rec-header.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.kx-rec-header-text-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.kx-rec-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: rgba(132, 255, 0, 0.1);
+  border: 1px solid rgba(132, 255, 0, 0.4);
+  color: #84FF00;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.kx-rec-pill-icon {
+  color: #84FF00;
+  flex-shrink: 0;
+}
+
+.kx-rec-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #84FF00;
+  box-shadow: 0 0 8px #84FF00;
+  animation: recDotBlink 1.5s ease-in-out infinite;
+}
+
+@keyframes recDotBlink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(0.7);
+  }
+}
+
+.kx-rec-title {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.kx-rec-title-gradient {
+  background: linear-gradient(135deg, #FFFFFF 20%, #84FF00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.kx-rec-subtitle {
+  margin: 0;
+  font-size: 1rem;
+  color: #A3A3A3;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.kx-rec-accent-line {
+  position: relative;
+  width: 120px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: rgba(132, 255, 0, 0.2);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.kx-rec-line-sweep {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  background: linear-gradient(90deg, transparent, #84FF00, transparent);
+  animation: recLineSweep 4s ease-in-out infinite;
+}
+
+@keyframes recLineSweep {
+  0% {
+    transform: translateX(-60px);
+  }
+  50%, 100% {
+    transform: translateX(120px);
+  }
+}
+
+.kx-rec-arrow-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.kx-rec-nav-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #0B1A0B;
+  border: 1px solid rgba(132, 255, 0, 0.5);
+  color: var(--accent-lime, #84FF00);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.kx-rec-nav-btn:hover {
+  background: var(--accent-lime, #84FF00);
+  color: #0B1A0B;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(132, 255, 0, 0.35);
+}
+
+.kx-rec-nav-btn:active {
+  transform: scale(0.96);
+}
+
+.kx-rec-nav-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(132, 255, 0, 0.6);
+}
+
+.kx-rec-marquee-viewport {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  position: relative;
+  padding: 6px 0 16px;
+  box-sizing: border-box;
+}
+
+.kx-rec-marquee-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.kx-rec-marquee-shift-wrapper {
+  display: flex;
+  width: max-content;
+}
+
+.kx-rec-marquee-track {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  animation: recMarqueeLtoR var(--rec-speed, 82s) linear infinite;
+}
+
+.kx-rec-marquee-track.is-manual-paused,
+.kx-rec-marquee-viewport:hover .kx-rec-marquee-track,
+.kx-rec-marquee-viewport:active .kx-rec-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes recMarqueeLtoR {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.kx-rec-marquee-group {
+  display: flex;
+  align-items: stretch;
+  gap: 15px;
+  padding: 0;
+}
+
+.kx-rec-card-wrap {
+  width: 216px;
+  min-width: 216px;
+  max-width: 216px;
+  flex-shrink: 0;
+  display: flex;
+}
+
+/* Scoped Compact Proportions for Carousel Cards */
+.kx-rec-card-wrap .kx-wish-card {
+  padding: 10px;
+  border-radius: 18px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.kx-rec-card-wrap .kx-wish-media {
+  height: 145px;
+  border-radius: 14px;
+  padding: 8px;
+}
+
+.kx-rec-card-wrap .kx-wish-img-wrap img {
+  max-height: 120px;
+}
+
+.kx-rec-card-wrap .kx-wish-discount-chip {
+  top: 8px;
+  left: 8px;
+  font-size: 9.5px;
+  padding: 3px 7px;
+}
+
+.kx-rec-card-wrap .kx-wish-heart-btn {
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+}
+
+.kx-rec-card-wrap .kx-wish-heart-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.kx-rec-card-wrap .kx-wish-body {
+  padding-top: 8px;
+}
+
+.kx-rec-card-wrap .kx-wish-category {
+  font-size: 9.5px;
+  margin-bottom: 2px;
+}
+
+.kx-rec-card-wrap .kx-wish-title {
+  font-size: 13.5px !important;
+  line-height: 1.25;
+  margin-bottom: 2px;
+  min-height: 2.5em;
+  -webkit-line-clamp: 2;
+}
+
+.kx-rec-card-wrap .kx-wish-brand {
+  font-size: 11px;
+  margin-bottom: 3px;
+}
+
+.kx-rec-card-wrap .kx-wish-desc {
+  font-size: 11px;
+  line-height: 1.35;
+  margin-bottom: 5px;
+  -webkit-line-clamp: 2;
+}
+
+.kx-rec-card-wrap .kx-wish-price-row {
+  margin-bottom: 3px;
+  gap: 6px;
+}
+
+.kx-rec-card-wrap .kx-wish-price {
+  font-size: 16px;
+}
+
+.kx-rec-card-wrap .kx-wish-oldprice {
+  font-size: 11px;
+}
+
+.kx-rec-card-wrap .kx-wish-stock {
+  font-size: 10px;
+  margin-bottom: 7px;
+}
+
+.kx-rec-card-wrap .kx-wish-actions {
+  gap: 6px;
+  margin-top: auto;
+}
+
+.kx-rec-card-wrap .kx-wish-cart-btn {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 8px;
+}
+
+.kx-rec-card-wrap .kx-wish-cart-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.kx-rec-card-wrap .kx-wish-view-btn {
+  min-height: 36px;
+  height: 36px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  padding: 0 8px;
+  gap: 4px;
+}
+
+.kx-rec-card-wrap .kx-wish-view-arrow {
+  font-size: 13px;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (Desktop, Tablet, Mobile)
+   ========================================================================== */
+
+/* Tablet: 769px to 1024px (3 columns grid) */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .kx-wishlist-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .ksam-wishlist-banner-top {
+    gap: 20px;
+  }
+
+  .ksam-wishlist-banner-illustration {
+    width: 40%;
+  }
+
+  .kx-rec-container {
+    padding: 0 32px;
+  }
+
+  .kx-rec-card-wrap {
+    width: 195px;
+    min-width: 195px;
+    max-width: 195px;
+  }
+
+  .kx-rec-marquee-group {
+    gap: 14px;
+  }
+}
+
+/* Mobile & Tablet: <= 768px (2 columns grid, compact cards) */
+@media (max-width: 768px) {
+  .ksam-wishlist-main {
+    padding-top: 76px;
+    padding-bottom: 50px;
+  }
+
+  .ksam-wishlist-banner-wrapper {
+    margin-top: 16px;
+    padding: 0 16px;
+  }
+
+  .ksam-wishlist-banner-card {
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+
+  .ksam-wishlist-banner-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .ksam-wishlist-banner-illustration {
+    width: 100%;
+    max-width: 100%;
+    justify-content: center;
+  }
+
+  .ksam-wishlist-hero-ill-wrap {
+    height: 160px;
+    justify-content: center;
+  }
+
+  .ksam-wishlist-banner-title {
+    font-size: 30px;
+  }
+
+  .ksam-wishlist-banner-subtitle {
+    font-size: 14.5px;
+  }
+
+  .ksam-wishlist-container {
+    margin-top: 24px;
+    padding: 0 16px;
+  }
+
+  /* 2 columns mobile grid, 12px gap, 0 horizontal overflow */
+  .kx-wishlist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .kx-wish-card {
+    padding: 10px !important;
+    border-radius: 16px !important;
+  }
+
+  .kx-wish-media {
+    height: 130px !important;
+    border-radius: 14px !important;
+    padding: 8px !important;
+  }
+
+  .kx-wish-img-wrap img {
+    max-height: 114px !important;
+  }
+
+  .kx-wish-title {
+    font-size: 14px !important;
+    min-height: 2.4em !important;
+  }
+
+  /* Hide description on mobile to save height */
+  .kx-wish-desc {
+    display: none !important;
+  }
+
+  .kx-wish-price {
+    font-size: 15px !important;
+  }
+
+  .kx-wish-cart-btn {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    border-radius: 8px !important;
+  }
+
+  .kx-wish-view-btn {
+    min-height: 38px !important;
+    height: 38px !important;
+    border-radius: 8px !important;
+    font-size: 12px !important;
+    padding: 0 8px !important;
+  }
+
+  /* "You may also like" row on mobile: ~160-170px cards with 16px section breathing padding */
+  .kx-rec-container {
+    padding: 0 24px;
+  }
+
+  .kx-rec-header {
+    padding: 0;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Arrow controls hidden on mobile */
+  .kx-rec-arrow-controls {
+    display: none !important;
+  }
+
+  .kx-rec-card-wrap {
+    width: 170px !important;
+    min-width: 170px !important;
+    max-width: 170px !important;
+  }
+
+  .kx-rec-marquee-group {
+    gap: 12px !important;
+  }
+
+  .kx-rec-card-wrap .kx-wish-card {
+    padding: 8px !important;
+    border-radius: 14px !important;
+  }
+
+  .kx-rec-card-wrap .kx-wish-media {
+    height: 115px !important;
+    border-radius: 10px !important;
+    padding: 6px !important;
+  }
+
+  .kx-rec-card-wrap .kx-wish-img-wrap img {
+    max-height: 95px !important;
+  }
+
+  .kx-rec-card-wrap .kx-wish-title {
+    font-size: 12px !important;
+    min-height: 28px !important;
+  }
+
+  .kx-rec-card-wrap .kx-wish-brand {
+    font-size: 10px !important;
+  }
+
+  .kx-rec-card-wrap .kx-wish-desc {
+    display: none !important;
+  }
+
+  .kx-rec-card-wrap .kx-wish-price {
+    font-size: 13.5px !important;
+  }
+
+  .kx-rec-card-wrap .kx-wish-oldprice {
+    font-size: 10px !important;
+  }
+
+  .kx-rec-card-wrap .kx-wish-stock {
+    font-size: 9.5px !important;
+  }
+
+  .kx-rec-card-wrap .kx-wish-cart-btn {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    border-radius: 6px !important;
+  }
+
+  .kx-rec-card-wrap .kx-wish-cart-btn svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
+
+  .kx-rec-card-wrap .kx-wish-view-btn {
+    min-height: 32px !important;
+    height: 32px !important;
+    border-radius: 6px !important;
+    font-size: 10.5px !important;
+    padding: 0 6px !important;
+  }
+
+  .kx-rec-card-wrap .kx-wish-view-arrow {
+    font-size: 11px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .kx-rec-container {
+    padding: 0 16px;
+  }
+
+  .kx-rec-card-wrap {
+    width: 165px !important;
+    min-width: 165px !important;
+    max-width: 165px !important;
+  }
+}
+
+/* Prefers Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .ksam-wishlist-chips-track,
+  .kx-rec-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .ksam-wishlist-chips-clone,
+  .kx-rec-marquee-clone {
+    display: none !important;
+  }
+
+  .ksam-wishlist-chips-viewport,
+  .kx-rec-marquee-viewport {
+    overflow-x: auto !important;
+  }
+
+  .kx-wish-card,
+  .kx-wish-card:hover,
+  .kx-wish-img-wrap img {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .kx-rec-header {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .kx-rec-line-sweep,
+  .kx-rec-dot {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   EMPTY STATES & MODALS
+   ========================================================================== */
+.ksam-wishlist-empty {
+  text-align: center;
+  padding: 80px 20px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.ksam-wishlist-empty-icon-wrap {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+}
+
+.ksam-wishlist-empty h2 {
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0 0 12px;
+  color: #ffffff;
+}
+
+.ksam-wishlist-empty p {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 28px;
+}
+
+.ksam-wishlist-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: #84FF00;
+  color: #000000;
+  font-weight: 800;
+  font-size: 14px;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(132, 255, 0, 0.35);
+  transition: all 0.2s ease;
+}
+
+.ksam-wishlist-cta-btn:hover {
+  background: #A8F56B;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(132, 255, 0, 0.45);
+}
+
+.ksam-wishlist-empty-filter {
+  text-align: center;
+  padding: 60px 20px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.ksam-wishlist-reset-btn {
+  margin-top: 14px;
+  background: #ffffff;
+  color: #000000;
+  border: none;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* Modal */
+.ksam-wishlist-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.ksam-wishlist-modal {
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 32px 28px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+}
+
+.ksam-wishlist-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.ksam-wishlist-modal-close:hover {
+  color: #ffffff;
+}
+
+.ksam-wishlist-modal-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+
+.ksam-wishlist-modal h3 {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 8px;
+  color: #ffffff;
+}
+
+.ksam-wishlist-modal p {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 24px;
+}
+
+.ksam-wishlist-modal-btns {
+  display: flex;
+  gap: 12px;
+}
+
+.ksam-wishlist-modal-cancel {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ksam-wishlist-modal-cancel:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ksam-wishlist-modal-confirm {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: none;
+  color: #000000;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.2);
+  transition: all 0.2s ease;
+}
+
+.ksam-wishlist-modal-confirm:hover {
+  background: #f1f5f9;
+}
+
+/* Floating Scroll to Top */
+.ksam-wishlist-scrolltop-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  z-index: 99;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: all 0.25s ease;
+}
+
+.ksam-wishlist-scrolltop-btn.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.ksam-wishlist-scrolltop-btn:hover {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .ksam-wishlist-scrolltop-btn {
+    bottom: 18px;
+    right: 18px;
+    width: 40px;
+    height: 40px;
+  }
+}

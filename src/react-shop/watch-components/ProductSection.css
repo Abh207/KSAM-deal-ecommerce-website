@@ -1,0 +1,124 @@
+/* =========================================
+   WATCH PRODUCT SECTION
+   ========================================= */
+
+.watch-product-section {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 60px 5% 80px;
+    background: transparent;
+}
+
+/* Heading Block directly over background video */
+.watch-product-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 35px;
+    gap: 16px;
+}
+
+.watch-product-heading span {
+    display: block;
+    color: #d6ad5a;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.watch-product-heading h1 {
+    margin-top: 6px;
+    color: #ffffff;
+    font-size: clamp(26px, 3.5vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Translucent dark pill badge with light border */
+.watch-result-count-pill {
+    padding: 7px 16px;
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Product grid - no outer border or frame */
+.watch-product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    width: 100%;
+    border: none;
+    box-shadow: none;
+}
+
+/* Tablet (1000px down to 768px) */
+@media (max-width: 1050px) and (min-width: 769px) {
+    .watch-product-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+}
+
+/* Small Tablet (768px down to 641px) */
+@media (max-width: 768px) and (min-width: 641px) {
+    .watch-product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .watch-product-section {
+        padding: 50px 20px 60px;
+    }
+}
+
+/* PART 7: Mobile (max-width 640px down to 320px) -> Exactly 2 cards per row */
+@media (max-width: 640px) {
+    .watch-product-section {
+        padding: 40px 12px 50px;
+    }
+
+    .watch-product-heading {
+        align-items: center;
+        margin-bottom: 22px;
+    }
+
+    .watch-product-heading h1 {
+        font-size: 24px;
+    }
+
+    .watch-product-heading span {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .watch-result-count-pill {
+        font-size: 11px;
+        padding: 5px 12px;
+    }
+
+    .watch-product-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+
+@media (max-width: 360px) {
+    .watch-product-section {
+        padding: 30px 8px 40px;
+    }
+
+    .watch-product-grid {
+        gap: 10px;
+    }
+}

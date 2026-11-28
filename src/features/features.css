@@ -1,0 +1,863 @@
+/* ==========================================================================
+   KSAM DEAL - FEATURES PAGE STYLES (Soft-UI Neumorphic Grey)
+   ========================================================================== */
+
+@import "../styles/soft-ui.css";
+
+.ft-page-wrapper {
+  background-color: var(--su-bg);
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  color: var(--su-text-body);
+}
+
+.ft-main-content {
+  padding-top: clamp(84px, 10vw, 108px);
+  padding-bottom: clamp(60px, 8vw, 96px);
+}
+
+.ft-container {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   Section Spacing & Headings
+   -------------------------------------------------------------------------- */
+.ft-section {
+  margin-bottom: clamp(48px, 7vw, 76px);
+}
+
+.ft-section-header {
+  margin-bottom: 24px;
+}
+
+.ft-section-title {
+  font-size: clamp(24px, 3.2vw, 32px);
+  font-weight: 800;
+  color: var(--su-text-heading);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+
+.ft-section-desc {
+  font-size: 16px;
+  color: var(--su-text-muted);
+  max-width: 680px;
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   1. Page Header (Intro: Two Column Layout)
+   -------------------------------------------------------------------------- */
+.ft-intro-card {
+  background: var(--su-surface);
+  border-radius: var(--su-radius-card);
+  box-shadow: var(--su-shadow-raised);
+  padding: clamp(36px, 5.5vw, 60px);
+  margin-bottom: clamp(44px, 6vw, 68px);
+}
+
+.ft-intro-grid {
+  display: grid;
+  grid-template-columns: 1.22fr 0.78fr;
+  gap: clamp(36px, 6vw, 68px);
+  align-items: center;
+}
+
+.ft-title-main {
+  font-size: clamp(32px, 4.5vw, 44px);
+  font-weight: 800;
+  color: var(--su-text-heading);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-bottom: 22px;
+}
+
+.ft-intro-sub {
+  font-size: clamp(16px, 2vw, 18px);
+  color: var(--su-text-body);
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.ft-intro-facts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ft-intro-fact-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 16px;
+  color: var(--su-text-body);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.ft-intro-fact-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--su-accent);
+  box-shadow: 0 0 8px rgba(47, 125, 31, 0.4);
+  flex-shrink: 0;
+}
+
+/* Geometric Minimalist Illustration */
+.ft-illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 240px;
+  padding: clamp(16px, 3vw, 32px);
+}
+
+.ft-shape-outer {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: var(--su-surface);
+  box-shadow: var(--su-shadow-raised);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+}
+
+.ft-shape-middle {
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  background: var(--su-surface);
+  box-shadow: var(--su-shadow-pressed);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ft-shape-inner {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--su-surface);
+  box-shadow: var(--su-shadow-raised-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--su-accent);
+}
+
+/* --------------------------------------------------------------------------
+   Real Numbers Inset Strip
+   -------------------------------------------------------------------------- */
+.ft-numbers-strip {
+  background: var(--su-surface);
+  border-radius: var(--su-radius-card);
+  box-shadow: var(--su-shadow-pressed);
+  padding: clamp(20px, 3vw, 28px);
+  margin-bottom: clamp(48px, 7vw, 76px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.ft-number-item {
+  text-align: center;
+  padding: 8px 12px;
+}
+
+.ft-number-val {
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-weight: 800;
+  color: var(--su-accent);
+  line-height: 1.1;
+  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  margin-bottom: 4px;
+}
+
+.ft-number-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--su-text-heading);
+  margin-bottom: 2px;
+}
+
+.ft-number-sub {
+  font-size: 13.5px;
+  color: var(--su-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   2. What KSAM Deal Does (Varied Layout Grid)
+   -------------------------------------------------------------------------- */
+.ft-section-what {
+  margin-top: clamp(60px, 8vw, 88px);
+  margin-bottom: clamp(64px, 8.5vw, 96px);
+}
+
+.ft-section-what .ft-section-header {
+  margin-bottom: clamp(28px, 4vw, 42px);
+}
+
+.ft-grid-what {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(28px, 3.5vw, 36px);
+}
+
+.ft-grid-what .su-card {
+  padding: clamp(30px, 4vw, 44px);
+}
+
+.ft-card-span-full {
+  grid-column: span 12;
+}
+
+.ft-card-span-6 {
+  grid-column: span 6;
+}
+
+.ft-card-span-4 {
+  grid-column: span 4;
+}
+
+.ft-card-span-8 {
+  grid-column: span 8;
+}
+
+.ft-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.ft-card-icon {
+  color: var(--su-accent);
+  flex-shrink: 0;
+}
+
+.ft-card-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--su-text-heading);
+}
+
+.ft-card-text {
+  font-size: 16px;
+  color: var(--su-text-body);
+  line-height: 1.75;
+  margin-bottom: 22px;
+}
+
+.ft-card-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.ft-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--su-surface);
+  border-radius: var(--su-radius-pill);
+  box-shadow: var(--su-shadow-pressed-sm);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--su-text-heading);
+}
+
+.ft-tag-pill-active {
+  color: var(--su-accent);
+}
+
+/* --------------------------------------------------------------------------
+   3. Deal Alerts, Multiple Stores, Category Discovery
+   -------------------------------------------------------------------------- */
+.ft-grid-discovery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Standard E-Commerce Features / Trust Grid
+   -------------------------------------------------------------------------- */
+.ft-grid-trust {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.ft-trust-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.ft-trust-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 14px;
+  color: var(--su-accent);
+}
+
+/* --------------------------------------------------------------------------
+   5. How Buying Works (3 Short Steps Timeline)
+   -------------------------------------------------------------------------- */
+.ft-timeline-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  position: relative;
+}
+
+.ft-timeline-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.ft-step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--su-surface);
+  box-shadow: var(--su-shadow-pressed-sm);
+  color: var(--su-accent);
+  font-weight: 800;
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   6. FAQ Accordion (Clean Keyboard-Accessible Buttons)
+   -------------------------------------------------------------------------- */
+.ft-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.ft-faq-item {
+  background: var(--su-surface);
+  border-radius: var(--su-radius-card);
+  box-shadow: var(--su-shadow-raised-sm);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.ft-faq-item.is-open {
+  box-shadow: var(--su-shadow-raised);
+}
+
+.ft-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  min-height: 44px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--su-text-heading);
+  transition: color 0.15s ease;
+}
+
+.ft-faq-trigger:hover {
+  color: var(--su-accent);
+}
+
+.ft-faq-icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--su-accent);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.ft-faq-icon.is-rotated {
+  transform: rotate(45deg);
+}
+
+.ft-faq-panel {
+  padding: 0 24px 22px 24px;
+  color: var(--su-text-body);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* --------------------------------------------------------------------------
+   Welcome Offer Section (Neumorphic Soft-Gray Redesign)
+   -------------------------------------------------------------------------- */
+.ft-welcome-section {
+  margin-top: clamp(60px, 8vw, 88px);
+  margin-bottom: clamp(60px, 8vw, 88px);
+}
+
+.ft-welcome-card {
+  background: #f2f5f9;
+  border-radius: 24px;
+  box-shadow: 12px 12px 28px #C9CED8, -12px -12px 28px #FFFFFF;
+  padding: clamp(36px, 5.5vw, 56px);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(32px, 5vw, 56px);
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+/* Left Column: Details & Working Countdown */
+.ft-welcome-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.ft-welcome-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 6px 14px;
+  background: #EEF1F6;
+  border-radius: var(--su-radius-pill);
+  box-shadow: var(--su-shadow-pressed-sm);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--su-text-heading);
+  margin-bottom: 20px;
+}
+
+.ft-welcome-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #2F7D1F;
+  box-shadow: 0 0 8px rgba(47, 125, 31, 0.45);
+}
+
+.ft-welcome-headline {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  margin-bottom: 16px;
+}
+
+.ft-welcome-subtext {
+  font-size: 16px;
+  color: #374151;
+  line-height: 1.7;
+  max-width: 520px;
+  margin-bottom: 32px;
+}
+
+/* Countdown wrap & tiles */
+.ft-countdown-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ft-countdown-label {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #4B5563;
+}
+
+.ft-countdown-tiles {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ft-countdown-tile {
+  background: #EEF1F6;
+  border-radius: 14px;
+  box-shadow: inset 3px 3px 6px #C9CED8, inset -3px -3px 6px #FFFFFF;
+  border: 1px solid rgba(197, 203, 214, 0.35);
+  padding: 12px 18px;
+  min-width: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ft-tile-num {
+  font-size: 28px;
+  font-weight: 800;
+  color: #111827;
+  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ft-tile-unit {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #6B7280;
+  margin-top: 4px;
+}
+
+.ft-countdown-sep {
+  font-size: 26px;
+  font-weight: 700;
+  color: #9CA3AF;
+  user-select: none;
+}
+
+/* Right-side Inner Card */
+.ft-welcome-form-card {
+  background: #f8fafc;
+  border-radius: 20px;
+  box-shadow: 8px 8px 22px #C9CED8, -8px -8px 22px #FFFFFF;
+  padding: clamp(28px, 4vw, 38px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.ft-form-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.ft-form-pretitle {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #2F7D1F;
+  margin-bottom: 4px;
+}
+
+.ft-form-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.ft-form-pct-badge {
+  background: #8cff00;
+  color: #0c2b04;
+  font-size: 15px;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: var(--su-radius-pill);
+  box-shadow: 0 4px 10px rgba(140, 255, 0, 0.4);
+  flex-shrink: 0;
+  letter-spacing: -0.01em;
+}
+
+.ft-welcome-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ft-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ft-input-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.ft-welcome-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  background: #EEF1F6;
+  border: 1px solid rgba(197, 203, 214, 0.45);
+  border-radius: 12px;
+  box-shadow: inset 3px 3px 6px #C9CED8, inset -3px -3px 6px #FFFFFF;
+  font-size: 15px;
+  color: #111827;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.ft-welcome-input:focus {
+  border-color: #2F7D1F;
+  box-shadow: inset 3px 3px 6px #C9CED8, inset -3px -3px 6px #FFFFFF, 0 0 0 2px rgba(47, 125, 31, 0.2);
+}
+
+.ft-welcome-input::placeholder {
+  color: #9CA3AF;
+}
+
+.ft-input-error {
+  font-size: 13px;
+  color: #DC2626;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.ft-welcome-btn {
+  width: 100%;
+  height: 48px;
+  background: #2F7D1F;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  box-shadow: 0 4px 12px rgba(47, 125, 31, 0.25);
+  user-select: none;
+}
+
+.ft-welcome-btn:hover {
+  background: #266518;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(47, 125, 31, 0.35);
+}
+
+.ft-welcome-btn:active {
+  background: #1E5013;
+  transform: translateY(1px) scale(0.99);
+  box-shadow: 0 2px 6px rgba(47, 125, 31, 0.2);
+}
+
+.ft-welcome-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.ft-form-note {
+  font-size: 13px;
+  color: #6B7280;
+  text-align: center;
+  margin-top: 2px;
+}
+
+/* Success State in Right Card */
+.ft-welcome-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12px 6px;
+  gap: 12px;
+}
+
+.ft-success-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #2F7D1F;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(47, 125, 31, 0.3);
+}
+
+.ft-success-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.ft-code-box {
+  padding: 10px 24px;
+  background: #EEF1F6;
+  border-radius: 12px;
+  box-shadow: inset 3px 3px 6px #C9CED8, inset -3px -3px 6px #FFFFFF;
+  border: 1px dashed #2F7D1F;
+}
+
+.ft-code-box code {
+  font-size: 20px;
+  font-weight: 800;
+  color: #2F7D1F;
+  letter-spacing: 0.1em;
+  font-family: 'Space Grotesk', monospace;
+}
+
+.ft-success-note {
+  font-size: 13.5px;
+  color: #4B5563;
+  line-height: 1.55;
+  max-width: 320px;
+}
+
+/* --------------------------------------------------------------------------
+   7. Closing Section
+   -------------------------------------------------------------------------- */
+.ft-closing-box {
+  background: var(--su-surface);
+  border-radius: var(--su-radius-card);
+  box-shadow: var(--su-shadow-raised);
+  padding: clamp(28px, 4vw, 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.ft-closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints: 1024px, 768px, 600px, 375px, 360px
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .ft-grid-discovery,
+  .ft-grid-trust,
+  .ft-timeline-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ft-card-span-4 {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 860px) {
+  .ft-welcome-card {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: clamp(28px, 4.5vw, 36px);
+  }
+}
+
+@media (max-width: 768px) {
+  .ft-intro-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ft-illustration {
+    display: none;
+  }
+
+  .ft-numbers-strip {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .ft-card-span-6,
+  .ft-card-span-4,
+  .ft-card-span-8 {
+    grid-column: span 12;
+  }
+
+  .ft-grid-discovery,
+  .ft-grid-trust,
+  .ft-timeline-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .ft-closing-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .ft-closing-actions .su-btn-secondary,
+  .ft-closing-actions .su-btn-primary {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .ft-container {
+    padding: 0 16px;
+  }
+
+  .ft-intro-card {
+    padding: 24px 18px;
+  }
+
+  .ft-faq-trigger {
+    padding: 16px 18px;
+    font-size: 16px;
+  }
+
+  .ft-faq-panel {
+    padding: 0 18px 18px 18px;
+  }
+
+  .ft-countdown-tiles {
+    gap: 8px;
+  }
+
+  .ft-countdown-tile {
+    min-width: 60px;
+    padding: 10px 12px;
+  }
+
+  .ft-tile-num {
+    font-size: 22px;
+  }
+
+  .ft-welcome-card {
+    padding: 22px 16px;
+  }
+
+  .ft-welcome-form-card {
+    padding: 22px 16px;
+  }
+}

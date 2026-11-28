@@ -1,0 +1,274 @@
+/* =========================================================
+   HOW IT WORKS & WEBSITE FEATURES SECTION
+   Soft-UI Neumorphic Grey Theme (#E9ECF1 / #EEF1F6)
+   ========================================================= */
+
+@import "../../styles/soft-ui.css";
+
+.hiw-section {
+    position: relative;
+    width: 100%;
+    z-index: 5;
+    padding-block: clamp(52px, 7vw, 88px);
+    background-color: var(--su-bg);
+    border-top: 1px solid var(--su-border-subtle);
+    border-bottom: 1px solid var(--su-border-subtle);
+    scroll-margin-top: 96px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.hiw-container {
+    width: min(1200px, calc(100% - 2rem));
+    margin-inline: auto;
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   HEADER BLOCK
+   ========================================================= */
+
+.hiw-header {
+    text-align: center;
+    margin-bottom: clamp(36px, 5vw, 56px);
+    position: relative;
+    z-index: 2;
+}
+
+.hiw-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: var(--su-radius-pill);
+    background: var(--su-surface);
+    box-shadow: var(--su-shadow-pressed-sm);
+    color: var(--su-accent);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    line-height: 1;
+}
+
+.hiw-pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--su-accent);
+}
+
+.hiw-title {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--su-text-heading);
+    letter-spacing: -0.025em;
+}
+
+.hiw-subtitle {
+    margin: 12px auto 0;
+    color: var(--su-text-muted);
+    font-size: clamp(16px, 1.8vw, 18px);
+    font-weight: 450;
+    max-width: 620px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   6 BOX FEATURE GRID
+   ========================================================= */
+
+.hiw-grid-wrapper {
+    position: relative;
+    z-index: 2;
+}
+
+.hiw-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Card Design */
+.hiw-card {
+    background: var(--su-surface);
+    border-radius: var(--su-radius-card);
+    min-height: 280px;
+    padding: 30px 26px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--su-shadow-raised);
+    box-sizing: border-box;
+    transition:
+        transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.2s ease;
+    cursor: default;
+
+    /* Scroll reveal initial state */
+    opacity: 0;
+    transform: translateY(16px);
+}
+
+.hiw-section.is-revealed .hiw-card {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+        opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1) var(--step-delay, 0ms),
+        transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) var(--step-delay, 0ms),
+        box-shadow 0.2s ease;
+}
+
+.hiw-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--su-shadow-raised-hover);
+}
+
+/* Top Row: Icon badge + Watermark number */
+.hiw-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+}
+
+.hiw-icon-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--su-radius-btn);
+    background: var(--su-surface);
+    box-shadow: var(--su-shadow-pressed-sm);
+    color: var(--su-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 3;
+    flex-shrink: 0;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hiw-card:hover .hiw-icon-badge {
+    transform: scale(1.05);
+}
+
+.hiw-icon-svg {
+    display: block;
+    stroke: currentColor;
+}
+
+.hiw-step-number {
+    font-size: 2.8rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #C5CBD6;
+    pointer-events: none;
+    font-family: "Space Grotesk", "Plus Jakarta Sans", monospace, sans-serif;
+    user-select: none;
+}
+
+/* Card Content */
+.hiw-card-content {
+    margin-top: 18px;
+    position: relative;
+    z-index: 2;
+}
+
+.hiw-step-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+    line-height: 1;
+    color: var(--su-accent);
+}
+
+.hiw-card-title {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--su-text-heading);
+}
+
+.hiw-card-desc {
+    margin: 0;
+    color: var(--su-text-body);
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+/* Bottom Pill Chip */
+.hiw-card-bottom {
+    margin-top: 22px;
+    position: relative;
+    z-index: 2;
+}
+
+.hiw-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: var(--su-radius-pill);
+    background: var(--su-surface);
+    box-shadow: var(--su-shadow-pressed-sm);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--su-accent);
+    line-height: 1;
+}
+
+.hiw-chip-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--su-accent);
+}
+
+/* Responsive Rules */
+@media (max-width: 1024px) {
+    .hiw-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 640px) {
+    .hiw-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .hiw-card {
+        min-height: auto;
+        padding: 24px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hiw-section *,
+    .hiw-section *::before,
+    .hiw-section *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        transform: none !important;
+    }
+    .hiw-card {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

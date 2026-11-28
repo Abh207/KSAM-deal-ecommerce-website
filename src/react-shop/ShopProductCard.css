@@ -1,0 +1,488 @@
+/* =========================================================
+   ELECTRONICS PRODUCT CARD (MATCHING BEAUTY PAGE DESIGN)
+   ========================================================= */
+
+:root {
+    --accent-lime: #84FF00;
+    --accent: var(--accent-lime, #84FF00);
+    --accent-dark: #387a00;
+    --accent-soft: rgba(132, 255, 0, 0.15);
+    --accent-glow: rgba(132, 255, 0, 0.45);
+}
+
+@keyframes electronicsCardFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.97) translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.beauty-product-card.electronics-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    border: none;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    animation: electronicsCardFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.beauty-product-card.electronics-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.15);
+}
+
+/* Image Container */
+.beauty-product-image-container.electronics-image-container {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    background: #f8f8f8;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.beauty-product-image.electronics-product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.beauty-product-card.electronics-card:hover .beauty-product-image.electronics-product-image {
+    transform: scale(1.06);
+}
+
+.beauty-product-image-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+/* Discount Badge (Top-left: Black pill) */
+.beauty-discount-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #111111;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    z-index: 2;
+}
+
+/* Wishlist Heart Button (Top-right: Round dark translucent) */
+.beauty-card-wishlist-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 5;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    outline: none;
+}
+
+.beauty-card-wishlist-btn:hover {
+    transform: scale(1.08);
+    border-color: #ffffff;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
+}
+
+.beauty-card-wishlist-btn.is-active {
+    color: var(--accent, #84FF00) !important;
+    border-color: var(--accent, #84FF00) !important;
+    box-shadow: 0 0 16px var(--accent-glow, rgba(132, 255, 0, 0.45)) !important;
+}
+
+/* Content Area */
+.beauty-product-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 16px 18px 18px;
+    box-sizing: border-box;
+    background: #ffffff;
+}
+
+/* Category */
+.beauty-product-category {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--accent-dark, #4d9900);
+}
+
+/* Name */
+.beauty-product-name {
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: #111827;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.beauty-product-name-link {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.2s ease;
+}
+
+.beauty-product-name-link:hover {
+    color: var(--accent-dark, #4d9900);
+}
+
+/* Brand */
+.beauty-product-brand {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #6b7280;
+}
+
+/* Description (2 lines max) */
+.beauty-product-description {
+    margin: 0 0 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #4b5563;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 38px;
+}
+
+/* Price */
+.beauty-product-price {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+}
+
+.beauty-current-price {
+    font-size: 22px;
+    font-weight: 800;
+    color: #111827;
+}
+
+.beauty-original-price {
+    font-size: 14px;
+    color: #9ca3af;
+    text-decoration: line-through;
+    font-weight: 600;
+}
+
+/* Stock */
+.beauty-stock {
+    margin: 0 0 16px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #448000;
+}
+
+/* Actions Row */
+.beauty-product-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    width: 100%;
+}
+
+/* Cart Button (Black rounded-square about 48px) */
+.beauty-quick-cart-btn {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border: none;
+    border-radius: 14px;
+    background: #111827;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    outline: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.beauty-quick-cart-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: var(--accent-dark, #4d9900);
+    box-shadow: 0 6px 18px rgba(15, 157, 118, 0.35);
+}
+
+.beauty-quick-cart-btn.is-added {
+    background: var(--accent-dark, #4d9900);
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(15, 157, 118, 0.45);
+    transform: scale(1.05);
+}
+
+.beauty-quick-cart-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+    background: #9ca3af;
+}
+
+/* =========================================================
+   PART 2 - "VIEW PRODUCT" BUTTON: HOVER ONLY ON BUTTON ITSELF
+   ========================================================= */
+
+.beauty-view-product-btn {
+    flex: 1;
+    height: 48px;
+    padding: 0 16px;
+    border-radius: 14px;
+    background: #effdf4;
+    color: #3f7800 !important;
+    border: 1px solid rgba(140, 255, 0, 0.35);
+    font-size: 13.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+    white-space: nowrap;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.beauty-view-btn-arrow {
+    color: #3f7800 !important;
+    transition: transform 0.25s ease, color 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Hover state ONLY on the button itself (wrapped in @media (hover: hover)) */
+@media (hover: hover) {
+    .beauty-view-product-btn:hover {
+        background: #448000 !important;
+        color: #ffffff !important;
+        border-color: #448000 !important;
+        box-shadow: 0 6px 16px rgba(140, 255, 0, 0.35);
+    }
+
+    .beauty-view-product-btn:hover .beauty-view-btn-arrow {
+        color: #ffffff !important;
+        transform: translateX(4px);
+    }
+}
+
+/* Keyboard focus (:focus-visible) shows hover style + visible focus ring */
+.beauty-view-product-btn:focus-visible {
+    background: #448000 !important;
+    color: #ffffff !important;
+    border-color: #448000 !important;
+    box-shadow: 0 6px 16px rgba(140, 255, 0, 0.35);
+    outline: 2px solid #448000;
+    outline-offset: 2px;
+}
+
+.beauty-view-product-btn:focus-visible .beauty-view-btn-arrow {
+    color: #ffffff !important;
+    transform: translateX(4px);
+}
+
+/* Touch devices (hover: none): pressed state on tap (:active) */
+@media (hover: none) {
+    .beauty-view-product-btn:active {
+        background: #448000 !important;
+        color: #ffffff !important;
+        border-color: #448000 !important;
+        box-shadow: 0 6px 16px rgba(140, 255, 0, 0.35);
+    }
+
+    .beauty-view-product-btn:active .beauty-view-btn-arrow {
+        color: #ffffff !important;
+        transform: translateX(4px);
+    }
+}
+
+/* =========================================================
+   PART 6 - MOBILE (MAX-WIDTH 640PX: 2 CARDS PER ROW DOWN TO 320PX)
+   ========================================================= */
+
+@media (max-width: 640px) {
+    .beauty-product-card.electronics-card {
+        border-radius: 16px;
+    }
+
+    .beauty-product-image-container.electronics-image-container {
+        aspect-ratio: 1 / 1;
+        height: auto;
+        min-height: 120px;
+        max-height: 190px;
+        padding: 10px;
+        border-top-left-radius: 16px;
+        border-top-right-radius: 16px;
+    }
+
+    .beauty-discount-badge {
+        top: 8px;
+        left: 8px;
+        padding: 4px 8px;
+        font-size: 0.65rem;
+        border-radius: 12px;
+    }
+
+    .beauty-card-wishlist-btn {
+        top: 8px !important;
+        right: 8px !important;
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        font-size: 13px !important;
+    }
+
+    .beauty-product-content {
+        padding: 12px;
+        min-width: 0;
+    }
+
+    .beauty-product-category {
+        font-size: 0.65rem;
+        margin: 0 0 3px;
+        letter-spacing: 0.8px;
+    }
+
+    .beauty-product-name {
+        font-size: 0.95rem;
+        line-height: 1.25;
+        margin: 0 0 3px;
+    }
+
+    .beauty-product-brand {
+        font-size: 0.8rem;
+        margin: 0 0 6px;
+    }
+
+    .beauty-product-description {
+        font-size: 0.78rem;
+        line-height: 1.35;
+        margin: 0 0 8px;
+        min-height: unset;
+    }
+
+    .beauty-product-price {
+        gap: 6px;
+        margin-bottom: 4px;
+    }
+
+    .beauty-current-price {
+        font-size: 1.05rem;
+    }
+
+    .beauty-original-price {
+        font-size: 0.78rem;
+    }
+
+    .beauty-stock {
+        font-size: 0.75rem;
+        margin: 0 0 10px;
+    }
+
+    .beauty-product-actions {
+        gap: 6px;
+    }
+
+    .beauty-quick-cart-btn {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        border-radius: 10px;
+    }
+
+    .beauty-quick-cart-btn svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .beauty-view-product-btn {
+        height: 40px;
+        padding: 0 8px;
+        border-radius: 10px;
+        font-size: 12px;
+        gap: 4px;
+    }
+}
+
+/* View Button Text Toggle */
+@media (min-width: 401px) {
+    .beauty-view-btn-short {
+        display: none !important;
+    }
+    .beauty-view-btn-full {
+        display: inline !important;
+    }
+}
+
+@media (max-width: 400px) {
+    .beauty-view-btn-full {
+        display: none !important;
+    }
+    .beauty-view-btn-short {
+        display: inline !important;
+    }
+}
+
+/* Hide description under 360px if card gets too tall */
+@media (max-width: 360px) {
+    .beauty-product-description {
+        display: none !important;
+    }
+}

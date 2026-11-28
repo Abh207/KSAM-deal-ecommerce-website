@@ -1,0 +1,436 @@
+@keyframes beautyCardFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.96) translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.beauty-product-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #eeeeee;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    animation: beautyCardFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.beauty-product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.14);
+}
+
+/* Product Image */
+
+.beauty-product-image-container {
+    position: relative;
+    width: 100%;
+    height: calc(280px - 6rem);
+    overflow: hidden;
+    background: #f8f8f8;
+}
+
+.beauty-product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.beauty-product-card:hover .beauty-product-image {
+    transform: scale(1.06);
+}
+
+/* Discount */
+
+.beauty-discount-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #111111;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* Content */
+
+.beauty-product-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 16px 18px 18px;
+}
+
+.beauty-product-category {
+    margin: 0 0 7px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent-dark, #448000);
+}
+
+.beauty-product-name {
+    margin: 0 0 6px;
+    font-size: 20px;
+    line-height: 1.3;
+    color: #222222;
+}
+
+.beauty-product-brand {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #777777;
+}
+
+.beauty-product-description {
+    margin: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #666666;
+}
+
+/* Wishlist button active state */
+.beauty-card-wishlist-btn.is-active {
+    color: var(--accent, #8cff00) !important;
+    border-color: var(--accent, #8cff00) !important;
+    box-shadow: 0 0 16px var(--accent-glow, rgba(140, 255, 0, )) !important;
+}
+
+/* Price */
+
+.beauty-product-price {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.beauty-current-price {
+    font-size: 22px;
+    font-weight: 800;
+    color: #111111;
+}
+
+.beauty-original-price {
+    font-size: 14px;
+    color: #999999;
+    text-decoration: line-through;
+}
+
+/* Stock */
+
+.beauty-stock {
+    margin: 0 0 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #5c7a61;
+}
+
+/* Bottom Actions */
+
+.beauty-product-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+}
+
+/* Product Links */
+.beauty-product-image-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.beauty-product-name-link {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.2s ease;
+}
+
+.beauty-product-name-link:hover {
+    color: #448000;
+}
+
+/* Actions Row: [Square Cart Button] [View Product Button] */
+.beauty-product-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+/* Small Square Icon-Only Cart Button (~48x48px, radius 10-12px) */
+.beauty-quick-cart-btn {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    border: 1px solid #111111;
+    border-radius: 12px;
+    background: #111111;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    outline: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.beauty-quick-cart-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: #448000;
+    border-color: #448000;
+    box-shadow: 0 6px 18px rgba(140, 255, 0, 0.35);
+}
+
+.beauty-quick-cart-btn.is-added {
+    background: #448000;
+    border-color: #448000;
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(140, 255, 0, 0.45);
+    transform: scale(1.04);
+}
+
+.beauty-quick-cart-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+    background: #888888;
+    border-color: #888888;
+}
+
+/* "View Product →" Button (matches product.html "You may also like" style) */
+.beauty-view-product-btn {
+    flex: 1;
+    height: 46px;
+    padding: 0 16px;
+    border-radius: 12px;
+    background: #f0fdf4;
+    color: #3f7800;
+    border: 1px solid rgba(140, 255, 0, 0.35);
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.beauty-view-product-btn:hover {
+    background: #8cff00;
+    color: #050a02;
+    border-color: #8cff00;
+    box-shadow: 0 4px 12px rgba(140, 255, 0, 0.3);
+    transform: translateY(-2px);
+}
+
+.beauty-view-product-btn:hover .beauty-view-btn-arrow {
+    transform: translateX(4px);
+}
+
+.beauty-view-btn-arrow {
+    transition: transform 0.2s ease;
+    display: inline-block;
+}
+
+/* Tablet */
+@media (max-width: 768px) and (min-width: 641px) {
+    .beauty-product-image-container {
+        height: calc(240px - 6rem);
+    }
+
+    .beauty-product-content {
+        padding: 16px;
+    }
+
+    .beauty-product-name {
+        font-size: 18px;
+    }
+
+    .beauty-current-price {
+        font-size: 20px;
+    }
+}
+
+/* Part 4: Mobile View (640px down to 320px) - 2 cards per row scaled styling */
+@media (max-width: 640px) {
+    .beauty-product-card {
+        border-radius: 16px;
+        min-width: 0;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .beauty-product-image-container {
+        height: auto;
+        aspect-ratio: 1 / 1;
+        position: relative;
+    }
+
+    .beauty-product-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .beauty-discount-badge {
+        top: 8px;
+        left: 8px;
+        padding: 3px 8px;
+        font-size: 0.65rem;
+        border-radius: 12px;
+        letter-spacing: 0.2px;
+    }
+
+    .beauty-card-wishlist-btn {
+        top: 8px !important;
+        right: 8px !important;
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        font-size: 13px !important;
+    }
+
+    .beauty-product-content {
+        padding: 10px 10px 12px;
+        min-width: 0;
+    }
+
+    .beauty-product-category {
+        font-size: 0.65rem;
+        margin: 0 0 3px;
+        letter-spacing: 0.6px;
+    }
+
+    .beauty-product-name {
+        font-size: 0.95rem;
+        line-height: 1.25;
+        margin: 0 0 3px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        word-break: break-word;
+    }
+
+    .beauty-product-brand {
+        font-size: 0.78rem;
+        margin: 0 0 6px;
+    }
+
+    .beauty-product-description {
+        font-size: 0.78rem;
+        line-height: 1.35;
+        margin: 0 0 8px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        min-height: unset;
+    }
+
+    .beauty-product-price {
+        gap: 6px;
+        margin-bottom: 4px;
+        flex-wrap: wrap;
+    }
+
+    .beauty-current-price {
+        font-size: 1.05rem;
+    }
+
+    .beauty-original-price {
+        font-size: 0.78rem;
+    }
+
+    .beauty-stock {
+        font-size: 0.75rem;
+        margin: 0 0 10px;
+    }
+
+    .beauty-product-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: auto;
+        width: 100%;
+    }
+
+    .beauty-quick-cart-btn {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        border-radius: 10px;
+        padding: 0;
+    }
+
+    .beauty-quick-cart-btn svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .beauty-view-product-btn {
+        flex: 1;
+        min-width: 0;
+        height: 38px;
+        padding: 0 8px;
+        border-radius: 10px;
+        font-size: 12px;
+        gap: 4px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .beauty-view-btn-arrow {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+/* Toggle full vs short View button text */
+@media (min-width: 401px) {
+    .beauty-view-btn-short {
+        display: none !important;
+    }
+    .beauty-view-btn-full {
+        display: inline !important;
+    }
+}
+
+@media (max-width: 400px) {
+    .beauty-view-btn-full {
+        display: none !important;
+    }
+    .beauty-view-btn-short {
+        display: inline !important;
+    }
+}
+
+@media (max-width: 360px) {
+    .beauty-product-description {
+        display: none;
+    }
+}

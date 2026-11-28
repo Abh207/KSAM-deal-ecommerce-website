@@ -1,0 +1,885 @@
+/* ==========================================================================
+   KSAM DEAL - DESIGN TOKEN SYSTEM
+   Scoped strictly under .kx-page to guarantee zero regression on protected pages.
+   ========================================================================== */
+
+/* Dark Theme Tokens (Default) */
+.kx-page,
+.kx-page[data-theme="dark"] {
+  /* Color Palette */
+  --kx-base: #050505;
+  --kx-surface-1: #101114;
+  --kx-surface-2: #16181F;
+  --kx-surface-3: #1C1F27;
+  --kx-surface-input: #0B0D10;
+  --kx-surface-glass: rgba(16, 17, 20, 0.88);
+  
+  --kx-border: rgba(148, 163, 184, 0.14);
+  --kx-border-subtle: rgba(148, 163, 184, 0.08);
+  --kx-border-hover: rgba(140, 255, 0, 0.35);
+  
+  /* Text Hierarchy */
+  --kx-text: #F8FAFC;
+  --kx-text-heading: #F8FAFC;
+  --kx-text-secondary: #E2E8F0;
+  --kx-text-body: #CBD5E1;
+  --kx-text-muted: #94A3B8;
+  --kx-text-dim: #64748B;
+  --kx-text-label: #A8B5C7;
+  --kx-text-placeholder: #64748B;
+  --kx-text-disabled: #475569;
+  --kx-text-important: #E6FFF6;
+  --kx-text-inverse: #050505;
+  
+  /* Primary & Accent System */
+  --kx-accent: #8cff00;
+  --kx-accent-highlight: #22D3EE;
+  --kx-accent-glow: rgba(140, 255, 0, 0.28);
+  --kx-accent-soft: rgba(140, 255, 0, 0.10);
+  --kx-accent-border: rgba(140, 255, 0, 0.22);
+  --kx-accent-text: #050505;
+  
+  /* Palette Tokens */
+  --kx-emerald: #8cff00;
+  --kx-cyan: #22D3EE;
+  --kx-blue: #3B82F6;
+  --kx-purple: #A855F7;
+  --kx-magenta: #EC4899;
+  --kx-yellow: #FACC15;
+  --kx-red: #EF4444;
+  --kx-red-soft: rgba(239, 68, 68, 0.12);
+
+  /* Shadows (Multi-layered Depth) */
+  --kx-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --kx-shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --kx-shadow-lg: 0 16px 40px -8px rgba(0, 0, 0, 0.65), 0 4px 12px rgba(0, 0, 0, 0.45);
+  --kx-shadow-glow: 0 0 32px -4px var(--kx-accent-glow);
+
+  /* Glassmorphism */
+  --kx-backdrop-blur: blur(16px);
+  --kx-glass-border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+/* Light Theme Tokens (WCAG AA Compliant for Redesigned Standalone Pages) */
+.kx-page[data-theme="light"],
+[data-theme="light"] .kx-page:not(.ks-profile-page) {
+  /* Surfaces & Base */
+  --kx-base: #F8FAFC;
+  --kx-surface-1: #FFFFFF;
+  --kx-surface-2: #F1F5F9;
+  --kx-surface-3: #E2E8F0;
+  --kx-surface-input: #FFFFFF;
+  --kx-surface-glass: rgba(255, 255, 255, 0.88);
+
+  --kx-border: rgba(15, 23, 42, 0.12);
+  --kx-border-subtle: rgba(15, 23, 42, 0.06);
+  --kx-border-hover: rgba(5, 150, 105, 0.4);
+
+  /* Text Hierarchy (All > 4.5:1 against #F8FAFC / #FFFFFF) */
+  --kx-text: #0F172A;
+  --kx-text-heading: #0F172A;
+  --kx-text-secondary: #1E293B;
+  --kx-text-body: #334155;
+  --kx-text-muted: #64748B;
+  --kx-text-dim: #94A3B8;
+  --kx-text-label: #475569;
+  --kx-text-placeholder: #94A3B8;
+  --kx-text-disabled: #CBD5E1;
+  --kx-text-important: #3f7800;
+  --kx-text-inverse: #FFFFFF;
+
+  /* Primary Accent (High Contrast Emerald on Light) */
+  --kx-accent: #448000;
+  --kx-accent-highlight: #8cff00;
+  --kx-accent-glow: rgba(5, 150, 105, 0.22);
+  --kx-accent-soft: rgba(5, 150, 105, 0.08);
+  --kx-accent-border: rgba(5, 150, 105, 0.28);
+  --kx-accent-text: #FFFFFF;
+
+  /* Secondary Semantic Accents (High Contrast) */
+  --kx-cyan: #0284C7;
+  --kx-cyan-soft: rgba(2, 132, 199, 0.10);
+  --kx-purple: #7C3AED;
+  --kx-purple-soft: rgba(124, 58, 237, 0.10);
+  --kx-yellow: #B45309;
+  --kx-yellow-soft: rgba(180, 83, 9, 0.12);
+  --kx-red: #DC2626;
+  --kx-red-soft: rgba(220, 38, 38, 0.10);
+
+  /* Shadows (Subtle, Soft Depth) */
+  --kx-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --kx-shadow-md: 0 4px 16px -2px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --kx-shadow-lg: 0 12px 32px -4px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.06);
+  --kx-shadow-glow: 0 0 28px -4px var(--kx-accent-glow);
+
+  /* Glassmorphism */
+  --kx-backdrop-blur: blur(16px);
+  --kx-glass-border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+
+/* Strict Dark Requirement: Profile Page always adheres to dark theme */
+.kx-page.ks-profile-page,
+.kx-page.ks-profile-page[data-theme="light"],
+[data-theme="light"] .ks-profile-page {
+  --kx-base: #05070B;
+  --kx-surface-1: #0D1420;
+  --kx-surface-2: #111827;
+  --kx-surface-3: #0A0F17;
+  --kx-surface-input: #080D15;
+  --kx-surface-glass: rgba(13, 20, 32, 0.85);
+
+  --kx-border: rgba(148, 163, 184, 0.14);
+  --kx-border-subtle: rgba(148, 163, 184, 0.08);
+  --kx-border-hover: rgba(132, 255, 0, 0.35);
+
+  --kx-text: #F1F5F9;
+  --kx-text-heading: #F1F5F9;
+  --kx-text-secondary: #DCE6F2;
+  --kx-text-body: #C0CAD8;
+  --kx-text-muted: #98A6BA;
+  --kx-text-label: #A8B5C7;
+  --kx-text-dim: #748399;
+  --kx-text-placeholder: #748399;
+  --kx-text-disabled: #657185;
+  --kx-text-important: #E5FFF5;
+  --kx-text-inverse: #05070B;
+
+  --accent-lime: #84FF00;
+  --kx-accent: var(--accent-lime, #84FF00);
+  --kx-accent-highlight: #9dff1a;
+  --kx-accent-glow: rgba(132, 255, 0, 0.35);
+  --kx-accent-soft: rgba(132, 255, 0, 0.12);
+  --kx-accent-border: rgba(132, 255, 0, 0.28);
+  --kx-accent-text: #05070B;
+
+  --kx-cyan: #26D9F8;
+  --kx-purple: #8B7CFF;
+  --kx-yellow: #FFD60A;
+  --kx-red: #EF4444;
+
+  --kx-backdrop-blur: blur(16px);
+  --kx-glass-border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+/* User Accent Overrides (Mapped cleanly to --kx-accent tokens) */
+.kx-page[data-accent="blue"] {
+  --kx-accent: #38bdf8;
+  --kx-accent-highlight: #7dd3fc;
+  --kx-accent-glow: rgba(56, 189, 248, 0.32);
+  --kx-accent-soft: rgba(56, 189, 248, 0.10);
+  --kx-accent-border: rgba(56, 189, 248, 0.35);
+  --kx-accent-text: #07090b;
+}
+
+.kx-page[data-theme="light"][data-accent="blue"] {
+  --kx-accent: #0284c7;
+  --kx-accent-highlight: #0369a1;
+  --kx-accent-glow: rgba(2, 132, 199, 0.25);
+  --kx-accent-soft: rgba(2, 132, 199, 0.08);
+  --kx-accent-border: rgba(2, 132, 199, 0.35);
+  --kx-accent-text: #ffffff;
+}
+
+.kx-page[data-accent="yellow"] {
+  --kx-accent: #ffd60a;
+  --kx-accent-highlight: #fef08a;
+  --kx-accent-glow: rgba(255, 214, 10, 0.32);
+  --kx-accent-soft: rgba(255, 214, 10, 0.12);
+  --kx-accent-border: rgba(255, 214, 10, 0.4);
+  --kx-accent-text: #07090b;
+}
+
+.kx-page[data-theme="light"][data-accent="yellow"] {
+  --kx-accent: #ca8a04;
+  --kx-accent-highlight: #a16207;
+  --kx-accent-glow: rgba(202, 138, 4, 0.25);
+  --kx-accent-soft: rgba(202, 138, 4, 0.10);
+  --kx-accent-border: rgba(202, 138, 4, 0.35);
+  --kx-accent-text: #ffffff;
+}
+
+/* Base Dimensions, Timing & Radii */
+.kx-page {
+  /* Durations & Easings */
+  --kx-dur-fast: 160ms;
+  --kx-dur-base: 280ms;
+  --kx-dur-slow: 600ms;
+  --kx-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --kx-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Radius Scale */
+  --kx-r-sm: 8px;
+  --kx-r-md: 12px;
+  --kx-r-lg: 20px;
+  --kx-r-xl: 28px;
+  --kx-r-full: 9999px;
+
+  /* Typography Fluid Scale */
+  --kx-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --kx-font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --kx-text-display: clamp(36px, 5.5vw, 76px);
+  --kx-text-h1: clamp(28px, 4vw, 52px);
+  --kx-text-h2: clamp(22px, 3vw, 36px);
+  --kx-text-h3: clamp(18px, 2.2vw, 24px);
+  --kx-text-body: 15.5px;
+  --kx-text-sm: 13px;
+  --kx-text-xs: 11px;
+
+  /* Global Page Settings */
+  background-color: var(--kx-base);
+  color: var(--kx-text);
+  font-family: var(--kx-font-sans);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color var(--kx-dur-base) ease, color var(--kx-dur-base) ease;
+  overflow-x: hidden;
+  scroll-padding-top: 88px;
+}
+
+/* Sticky navbar never covers content & anchors (72px navbar + 16px buffer = 88px) */
+.kx-page [id],
+.kx-page section[id],
+.kx-page h1,
+.kx-page h2,
+.kx-page h3,
+.kx-page h4 {
+  scroll-margin-top: 88px;
+}
+
+/* Typography refinements (letter-spacing -0.01em to 0 for headings, 0 for body) */
+.kx-page h1,
+.kx-page h2,
+.kx-page h3,
+.kx-page h4 {
+  letter-spacing: -0.01em;
+}
+
+.kx-page p,
+.kx-page li,
+.kx-page span,
+.kx-page a,
+.kx-page input,
+.kx-page select,
+.kx-page textarea {
+  letter-spacing: 0;
+}
+
+/* Legal text readability (line-height 1.7, max length ~70 characters) */
+.kx-page .kx-legal-text,
+.kx-page article p,
+.kx-page .kx-reading-col p {
+  line-height: 1.7;
+  max-width: 70ch;
+}
+
+
+/* ==========================================================================
+   BUTTON SYSTEM (.kx-btn, .kx-btn--*)
+   ========================================================================== */
+.kx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--kx-font-sans);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  outline: none;
+  border-radius: var(--kx-r-md);
+  transition: all var(--kx-dur-fast) var(--kx-ease-out);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.kx-btn:focus-visible {
+  box-shadow: 0 0 0 2px var(--kx-base), 0 0 0 4px var(--kx-accent);
+}
+
+.kx-btn:active {
+  transform: scale(0.98);
+}
+
+.kx-btn:disabled,
+.kx-btn.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Button Sizes */
+.kx-btn--sm {
+  height: 36px;
+  padding: 0 14px;
+  font-size: var(--kx-text-xs);
+  border-radius: var(--kx-r-sm);
+}
+
+.kx-btn--md {
+  height: 44px;
+  padding: 0 20px;
+  font-size: var(--kx-text-sm);
+  border-radius: var(--kx-r-md);
+}
+
+.kx-btn--lg {
+  height: 52px;
+  padding: 0 28px;
+  font-size: var(--kx-text-body);
+  border-radius: var(--kx-r-lg);
+}
+
+.kx-btn--icon {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: var(--kx-r-md);
+}
+
+.kx-btn--icon.kx-btn--sm {
+  width: 36px;
+  height: 36px;
+}
+
+/* Button Variants */
+.kx-btn--primary {
+  background: linear-gradient(135deg, var(--kx-accent) 0%, var(--kx-accent-highlight) 100%);
+  color: var(--kx-accent-text);
+  box-shadow: 0 4px 20px -2px var(--kx-accent-glow);
+}
+
+.kx-btn--primary:hover {
+  box-shadow: 0 6px 28px 0px var(--kx-accent-glow);
+  transform: translateY(-1.5px);
+}
+
+.kx-btn--secondary {
+  background: var(--kx-surface-2);
+  color: var(--kx-text);
+  border-color: var(--kx-border);
+}
+
+.kx-btn--secondary:hover {
+  background: var(--kx-surface-3);
+  border-color: var(--kx-border-hover);
+  transform: translateY(-1px);
+}
+
+.kx-btn--outline {
+  background: transparent;
+  color: var(--kx-text);
+  border-color: var(--kx-border);
+}
+
+.kx-btn--outline:hover {
+  border-color: var(--kx-accent);
+  color: var(--kx-accent);
+  background: var(--kx-accent-soft);
+}
+
+.kx-btn--ghost {
+  background: transparent;
+  color: var(--kx-text-muted);
+}
+
+.kx-btn--ghost:hover {
+  color: var(--kx-text);
+  background: var(--kx-surface-2);
+}
+
+.kx-btn--danger {
+  background: var(--kx-red-soft);
+  color: var(--kx-red);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.kx-btn--danger:hover {
+  background: var(--kx-red);
+  color: #ffffff;
+  box-shadow: 0 4px 20px rgba(239, 68, 68, 0.35);
+}
+
+/* ==========================================================================
+   INPUTS & FORM CONTROLS (.kx-input, .kx-input-group)
+   ========================================================================== */
+.kx-input-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.kx-input,
+.kx-select,
+.kx-textarea {
+  width: 100%;
+  height: 52px;
+  background: var(--kx-surface-1);
+  border: 1px solid var(--kx-border);
+  border-radius: var(--kx-r-md);
+  color: var(--kx-text);
+  font-size: var(--kx-text-body);
+  font-family: var(--kx-font-sans);
+  padding: 16px 16px 4px 16px;
+  outline: none;
+  transition: all var(--kx-dur-fast) var(--kx-ease-out);
+  box-sizing: border-box;
+}
+
+.kx-textarea {
+  height: auto;
+  min-height: 120px;
+  padding: 18px 16px;
+  resize: vertical;
+}
+
+.kx-input:focus,
+.kx-select:focus,
+.kx-textarea:focus {
+  border-color: var(--kx-accent);
+  box-shadow: 0 0 0 3px var(--kx-accent-glow);
+  background: var(--kx-surface-2);
+}
+
+.kx-input:read-only {
+  background: var(--kx-surface-2);
+  color: var(--kx-text-dim);
+  cursor: not-allowed;
+  border-color: var(--kx-border-subtle);
+}
+
+/* Floating Label Behavior */
+.kx-label {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  font-size: var(--kx-text-body);
+  color: var(--kx-text-muted);
+  pointer-events: none;
+  transition: all var(--kx-dur-fast) var(--kx-ease-out);
+  transform-origin: left top;
+}
+
+.kx-input:focus ~ .kx-label,
+.kx-input:not(:placeholder-shown) ~ .kx-label,
+.kx-select:focus ~ .kx-label,
+.kx-select:valid ~ .kx-label {
+  transform: translateY(-9px) scale(0.75);
+  color: var(--kx-accent);
+  font-weight: 700;
+}
+
+/* Error and Status feedback */
+.kx-input-group.has-error .kx-input {
+  border-color: var(--kx-red);
+  box-shadow: 0 0 0 3px var(--kx-red-soft);
+}
+
+.kx-input-group.has-error .kx-label {
+  color: var(--kx-red);
+}
+
+.kx-input-feedback {
+  margin-top: 6px;
+  font-size: var(--kx-text-xs);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kx-input-feedback.is-error {
+  color: var(--kx-red);
+}
+
+.kx-input-feedback.is-success {
+  color: var(--kx-accent);
+}
+
+/* ==========================================================================
+   CARDS, SURFACES & CONTAINERS
+   ========================================================================== */
+.kx-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.kx-container-narrow {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.kx-card {
+  background: var(--kx-surface-1);
+  border: 1px solid var(--kx-border);
+  border-radius: var(--kx-r-lg);
+  padding: 32px;
+  box-shadow: var(--kx-shadow-md);
+  transition: all var(--kx-dur-base) var(--kx-ease-out);
+  position: relative;
+}
+
+.kx-card--hoverable:hover {
+  border-color: var(--kx-border-hover);
+  transform: translateY(-4px);
+  box-shadow: var(--kx-shadow-lg);
+}
+
+.kx-card--glass {
+  background: var(--kx-surface-glass);
+  backdrop-filter: var(--kx-backdrop-blur);
+  -webkit-backdrop-filter: var(--kx-backdrop-blur);
+  border: var(--kx-glass-border);
+}
+
+.kx-eyebrow {
+  font-family: var(--kx-font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--kx-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   SCOPED AUTH PAGES REDESIGN (login.html and signUp.html under .kx-page)
+   ========================================================================== */
+.kx-page.signUpBody,
+.kx-page .SignUpMainTag {
+  background: var(--kx-base) !important;
+  color: var(--kx-text);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.kx-page .signUPmain {
+  padding: 40px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.kx-page .contcontainerMain {
+  background: var(--kx-surface-1) !important;
+  border: 1px solid var(--kx-border) !important;
+  border-radius: 28px !important;
+  box-shadow: var(--kx-shadow-lg), 0 0 50px rgba(0, 0, 0, 0.5) !important;
+  overflow: hidden;
+  max-width: 980px;
+  width: 100%;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.kx-page .signUpform {
+  background: transparent !important;
+  color: var(--kx-text);
+}
+
+.kx-page .signupHead {
+  color: var(--kx-text) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+}
+
+.kx-page .signUpPara {
+  color: var(--kx-text-muted) !important;
+}
+
+.kx-page .signForm label {
+  color: var(--kx-text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.kx-page .signForm input[type="text"],
+.kx-page .signForm input[type="email"],
+.kx-page .signForm input[type="password"],
+.kx-page .signForm input[type="tel"] {
+  background: var(--kx-surface-2) !important;
+  border: 1px solid var(--kx-border) !important;
+  color: var(--kx-text) !important;
+  border-radius: 12px !important;
+  padding: 12px 16px !important;
+  font-size: 14px !important;
+  outline: none !important;
+  transition: all 200ms ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.kx-page .signForm input[type="text"]:focus,
+.kx-page .signForm input[type="email"]:focus,
+.kx-page .signForm input[type="password"]:focus {
+  border-color: var(--kx-accent) !important;
+  box-shadow: 0 0 20px var(--kx-accent-glow) !important;
+}
+
+.kx-page #signButton {
+  background: linear-gradient(135deg, var(--kx-accent) 0%, var(--kx-accent-highlight) 100%) !important;
+  color: #07090b !important;
+  font-weight: 800 !important;
+  font-size: 14px !important;
+  border-radius: 12px !important;
+  padding: 14px 20px !important;
+  border: none !important;
+  cursor: pointer;
+  transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 20px var(--kx-accent-glow) !important;
+  width: 100%;
+}
+
+.kx-page #signButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px var(--kx-accent-glow) !important;
+}
+
+.kx-page .appGoogle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.kx-page .appGoogle .apple,
+.kx-page .appGoogle .googl {
+  background: var(--kx-surface-2) !important;
+  border: 1px solid var(--kx-border) !important;
+  border-radius: 12px !important;
+  padding: 10px 14px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 200ms ease;
+  cursor: pointer;
+}
+
+.kx-page .appGoogle .apple:hover,
+.kx-page .appGoogle .googl:hover {
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  background: var(--kx-surface-3) !important;
+}
+
+.kx-page .appGoogle a {
+  color: var(--kx-text) !important;
+  font-size: 12px !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.kx-page .forgotPassword a {
+  color: var(--kx-text-muted) !important;
+  font-size: 12px !important;
+  transition: color 200ms ease;
+}
+
+.kx-page .forgotPassword a:hover {
+  color: var(--kx-accent) !important;
+}
+
+.kx-page .signUplastContfirstTest {
+  color: var(--kx-text-muted) !important;
+}
+
+.kx-page .signUplastContfirstTest a {
+  color: var(--kx-accent) !important;
+  font-weight: 700;
+}
+
+.kx-page .signUpterm a {
+  color: var(--kx-text-dim) !important;
+}
+
+.kx-page .signUpterm a:hover {
+  color: var(--kx-text) !important;
+}
+
+.kx-page .signUpimg {
+  background: var(--kx-surface-2) !important;
+  border-left: 1px solid var(--kx-border);
+  overflow: hidden;
+}
+
+.kx-page .signUpimg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+  filter: contrast(1.05);
+}
+
+/* =============================================================================
+   PHONE OTP & AUTH TABS ADDITIONS
+============================================================================= */
+
+/* Phone Input with Country Code Selector */
+.kx-phone-group {
+  display: flex !important;
+  gap: 8px !important;
+  align-items: stretch !important;
+}
+
+.kx-country-select {
+  flex: 0 0 95px !important;
+  background: var(--kx-surface-2) !important;
+  border: 1px solid var(--kx-border) !important;
+  color: var(--kx-text) !important;
+  border-radius: 12px !important;
+  padding: 0 10px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  outline: none !important;
+  cursor: pointer !important;
+  transition: all 200ms ease;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2214%22%20height%3D%2214%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238cff00%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+}
+
+.kx-country-select:focus {
+  border-color: var(--kx-accent) !important;
+  box-shadow: 0 0 16px var(--kx-accent-glow) !important;
+}
+
+.kx-phone-group input[type="tel"] {
+  flex: 1 !important;
+}
+
+/* OTP 6-Digit Inputs Grid */
+.kx-otp-boxes {
+  display: grid !important;
+  grid-template-columns: repeat(6, 1fr) !important;
+  gap: 8px !important;
+  margin: 18px 0 !important;
+}
+
+@media (max-width: 480px) {
+  .kx-otp-boxes {
+    gap: 6px !important;
+  }
+}
+
+.kx-otp-digit {
+  width: 100% !important;
+  height: 52px !important;
+  text-align: center !important;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  border-radius: 12px !important;
+  background: var(--kx-surface-2) !important;
+  border: 1px solid var(--kx-border) !important;
+  color: var(--kx-text) !important;
+  outline: none !important;
+  padding: 0 !important;
+  transition: all 180ms ease !important;
+  box-sizing: border-box !important;
+}
+
+.kx-otp-digit:focus {
+  border-color: var(--kx-accent) !important;
+  background: var(--kx-surface-3) !important;
+  box-shadow: 0 0 18px var(--kx-accent-glow) !important;
+  transform: translateY(-1px);
+}
+
+.kx-otp-digit.filled {
+  border-color: rgba(140, 255, 0, 0.4) !important;
+  color: var(--kx-accent) !important;
+}
+
+/* Resend OTP Bar */
+.kx-resend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--kx-text-muted);
+}
+
+.kx-resend-btn {
+  background: transparent;
+  border: none;
+  color: var(--kx-accent);
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 200ms;
+}
+
+.kx-resend-btn:disabled {
+  color: var(--kx-text-dim);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.kx-change-number {
+  color: var(--kx-cyan);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 150ms;
+}
+
+.kx-change-number:hover {
+  text-decoration: underline;
+  color: var(--kx-accent);
+}
+
+/* Auth Mode Tabs (Password vs OTP Login) */
+.kx-auth-tabs {
+  display: flex;
+  gap: 6px;
+  background: var(--kx-surface-2);
+  padding: 4px;
+  border-radius: 14px;
+  border: 1px solid var(--kx-border);
+  margin-bottom: 20px;
+}
+
+.kx-auth-tab-btn {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--kx-text-muted);
+  cursor: pointer;
+  transition: all 200ms ease;
+  text-align: center;
+}
+
+.kx-auth-tab-btn.active {
+  background: var(--kx-surface-3);
+  color: var(--kx-accent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+

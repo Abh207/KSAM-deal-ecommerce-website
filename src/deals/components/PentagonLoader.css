@@ -1,0 +1,160 @@
+/* ==========================================================================
+   PENTAGON LOADER STYLES
+   Solid colours only: #84FF00 on dark #050505 / #262B30. Zero gradients, zero glow.
+   GPU-composited CSS transforms & stroke-dashoffset for 60fps performance.
+   ========================================================================== */
+
+.pentagon-loader-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  text-align: center;
+  box-sizing: border-box;
+  padding: 32px 16px;
+  position: relative;
+  z-index: 10;
+}
+
+.pentagon-loader-wrap.is-initial {
+  min-height: 360px;
+}
+
+.pentagon-loader-wrap.is-batch {
+  min-height: 200px;
+}
+
+/* SVG Shape Container: 64px on desktop, 52px on mobile */
+.pentagon-svg-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.pentagon-svg {
+  width: 64px;
+  height: 64px;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .pentagon-svg {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+/* 1. Faint track pentagon (#84FF00 at 20% opacity) */
+.pentagon-track {
+  fill: none;
+  stroke: #84FF00;
+  stroke-opacity: 0.20;
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+
+/* 2. Bright #84FF00 stroke segment chasing around outline */
+.pentagon-chase {
+  fill: none;
+  stroke: #84FF00;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 25 75;
+  stroke-dashoffset: 0;
+  animation: pentagonChaseAnimation 1.2s linear infinite;
+}
+
+@keyframes pentagonChaseAnimation {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+/* 3. Smaller inner pentagon (solid #84FF00 at 35% opacity) counter-rotating */
+.pentagon-inner-shape {
+  fill: #84FF00;
+  fill-opacity: 0.35;
+  stroke: none;
+  transform-origin: 50px 50px;
+  animation: pentagonCounterRotate 3.6s linear infinite;
+}
+
+@keyframes pentagonCounterRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+/* 4. Gentle scale pulse of the centre */
+.pentagon-center-pulse {
+  fill: #84FF00;
+  transform-origin: 50px 50px;
+  animation: pentagonCenterPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pentagonCenterPulse {
+  0%, 100% {
+    transform: scale(0.8);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+}
+
+/* Metadata Text & Progress Line */
+.pentagon-loader-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.pentagon-loader-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+}
+
+.pentagon-loader-progress {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #84FF00;
+  letter-spacing: 0.02em;
+}
+
+/* prefers-reduced-motion: replace rotation & chase with a slow opacity pulse */
+@media (prefers-reduced-motion: reduce) {
+  .pentagon-chase {
+    animation: none;
+    stroke-dashoffset: 0;
+    stroke-opacity: 0.8;
+  }
+
+  .pentagon-inner-shape,
+  .pentagon-center-pulse {
+    animation: pentagonReducedMotionPulse 2.4s ease-in-out infinite !important;
+  }
+}
+
+@keyframes pentagonReducedMotionPulse {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
