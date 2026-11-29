@@ -679,6 +679,7 @@ export default function SearchPage() {
         {!loading && hasMore && (
           <div
             ref={sentinelRef}
+            className="search-sentinel"
             style={{ width: "100%", height: "2px", opacity: 0, pointerEvents: "none" }}
             aria-hidden="true"
           />
