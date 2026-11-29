@@ -86,32 +86,6 @@
   height: 7px;
   border-radius: 50%;
   background-color: var(--fd-accent);
-  box-shadow: 0 0 10px var(--fd-accent);
-}
-
-.fd-live-dot::after {
-  content: '';
-  position: absolute;
-  inset: -3px;
-  border-radius: 50%;
-  border: 1.5px solid var(--fd-accent);
-  opacity: 0.75;
-  animation: fdLivePulse 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
-}
-
-@keyframes fdLivePulse {
-  0% {
-    transform: scale(0.8);
-    opacity: 0.9;
-  }
-  70% {
-    transform: scale(2.2);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(2.2);
-    opacity: 0;
-  }
 }
 
 /* Heading: ~40px on laptop, white and yellow */

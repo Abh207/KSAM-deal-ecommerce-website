@@ -10,7 +10,6 @@ import PromoCarousel from "./components/PromoCarousel.jsx";
 import FeaturedDeals from "./components/FeaturedDeals.jsx";
 import Footer from "./components/Footer.jsx";
 import Toast from "./components/Toast.jsx";
-import CursorGlow from "./components/CursorGlow.jsx";
 import ScrollProgress from "./components/ScrollProgress.jsx";
 import { saveDealsNavigationState, getDealsNavigationState } from "./services/productService.js";
 import { cartStore } from "./store/cartStore.js";
@@ -151,8 +150,6 @@ function Deals() {
             )}
 
             <ScrollProgress />
-
-            <CursorGlow />
 
             <Navbar />
 

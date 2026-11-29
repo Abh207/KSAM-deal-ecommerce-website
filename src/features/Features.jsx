@@ -61,18 +61,6 @@ const FAQ_ITEMS = [
   }
 ];
 
-function getWelcomeCountdown() {
-  const now = new Date();
-  const midnight = new Date(now);
-  midnight.setHours(24, 0, 0, 0);
-  const diff = Math.max(0, Math.floor((midnight - now) / 1000));
-  return {
-    hours: Math.floor(diff / 3600),
-    minutes: Math.floor((diff % 3600) / 60),
-    seconds: diff % 60
-  };
-}
-
 /* Accessible expandable text block for compact mobile cards */
 function ExpandableText({ text, id }) {
   const [expanded, setExpanded] = useState(false);
@@ -146,19 +134,11 @@ export function Features() {
 
   const [whatCardsRef, whatCardsRevealed] = useCardReveal();
 
-  // Welcome Offer states & working countdown timer
-  const [countdown, setCountdown] = useState(getWelcomeCountdown);
+  // Welcome Offer states
   const [welcomeEmail, setWelcomeEmail] = useState("");
   const [welcomeError, setWelcomeError] = useState("");
   const [welcomeLoading, setWelcomeLoading] = useState(false);
   const [welcomeSubmitted, setWelcomeSubmitted] = useState(false);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCountdown(getWelcomeCountdown());
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
 
   const handleWelcomeSubmit = async (e) => {
     e.preventDefault();
@@ -340,7 +320,6 @@ export function Features() {
               <h2 id="what-ks-does-title" className="ft-section-title">
                 What KSAM Deal Does
               </h2>
-              <div className="ft-section-title-bar" aria-hidden="true" />
               <p className="ft-section-desc">
                 Core discovery capabilities that help you compare and find deals without jumping across dozens of retailer apps.
               </p>
@@ -425,7 +404,6 @@ export function Features() {
               <h2 id="discovery-features-title" className="ft-section-title">
                 Deal Tracking &amp; Store Discovery
               </h2>
-              <div className="ft-section-title-bar" aria-hidden="true" />
               <p className="ft-section-desc">
                 Organize products you want to follow and explore deals across verified store partners and retail departments.
               </p>
@@ -486,7 +464,7 @@ export function Features() {
                 <div className="ft-card-pill-row" aria-label="Product categories list">
                   {categories.map((c) => (
                     <span key={c.id} className="ft-tag-pill">
-                      {c.icon} {c.label}
+                      {c.label}
                     </span>
                   ))}
                 </div>
@@ -500,7 +478,6 @@ export function Features() {
               <h2 id="trust-section-title" className="ft-section-title">
                 Platform Standards &amp; Shopper Trust
               </h2>
-              <div className="ft-section-title-bar" aria-hidden="true" />
               <p className="ft-section-desc">
                 Clear, factual information about how purchasing, pricing, privacy, and support work on KSAM Deal.
               </p>
@@ -682,7 +659,6 @@ export function Features() {
               <h2 id="how-buying-works-title" className="ft-section-title">
                 How Buying Works
               </h2>
-              <div className="ft-section-title-bar" aria-hidden="true" />
               <p className="ft-section-desc">
                 Three simple steps take you from search to checkout on the official retailer website.
               </p>
@@ -835,11 +811,11 @@ export function Features() {
           {/* Welcome Offer Section (Neumorphic Soft-Gray Redesign) */}
           <section className="ft-section ft-welcome-section" aria-labelledby="welcome-offer-heading">
             <div className="ft-welcome-card">
-              {/* Left Column: Offer Details & Working Countdown */}
+              {/* Left Column: Offer Details */}
               <div className="ft-welcome-left">
                 <div className="ft-welcome-badge">
                   <span className="ft-welcome-badge-dot" aria-hidden="true" />
-                  <span>Member perk · Today only</span>
+                  <span>Member perk</span>
                 </div>
 
                 <h2 id="welcome-offer-heading" className="ft-welcome-headline">
@@ -849,35 +825,6 @@ export function Features() {
                 <p className="ft-welcome-subtext">
                   Join KSAM Deal for new offers and price drops before everyone else. Your code arrives the moment you join.
                 </p>
-
-                {/* Working countdown timer with 3 separate tiles (HH : MM : SS) */}
-                <div className="ft-countdown-wrap">
-                  <div className="ft-countdown-label">
-                    Today's welcome offer ends in
-                  </div>
-                  <div className="ft-countdown-tiles" aria-label="Today's welcome offer countdown timer">
-                    <div className="ft-countdown-tile">
-                      <span className="ft-tile-num">
-                        {String(countdown.hours).padStart(2, "0")}
-                      </span>
-                      <span className="ft-tile-unit">HOURS</span>
-                    </div>
-                    <span className="ft-countdown-sep" aria-hidden="true">:</span>
-                    <div className="ft-countdown-tile">
-                      <span className="ft-tile-num">
-                        {String(countdown.minutes).padStart(2, "0")}
-                      </span>
-                      <span className="ft-tile-unit">MINS</span>
-                    </div>
-                    <span className="ft-countdown-sep" aria-hidden="true">:</span>
-                    <div className="ft-countdown-tile">
-                      <span className="ft-tile-num">
-                        {String(countdown.seconds).padStart(2, "0")}
-                      </span>
-                      <span className="ft-tile-unit">SECS</span>
-                    </div>
-                  </div>
-                </div>
               </div>
 
               {/* Right-side Inner Card */}

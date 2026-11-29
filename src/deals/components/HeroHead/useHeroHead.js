@@ -49,7 +49,6 @@ export function useHeroHead({ paused = false } = {}) {
   const headlineRef = useRef(null);
 
   const [heroData, setHeroData] = useState(INLINE_DATA.hero);
-  const [countdown, setCountdown] = useState("00:00:00");
   const [videoFailed, setVideoFailed] = useState(false);
   const [isMobile, setIsMobile] = useState(
     typeof window !== "undefined" ? window.innerWidth <= 767 : false
@@ -104,127 +103,7 @@ export function useHeroHead({ paused = false } = {}) {
     };
   }, []);
 
-  // 2. Midnight Countdown
-  useEffect(() => {
-    function updateCountdown() {
-      const now = new Date();
-      const midnight = new Date(
-        now.getFullYear(),
-        now.getMonth(),
-        now.getDate() + 1,
-        0,
-        0,
-        0
-      );
-      const diffMs = midnight.getTime() - now.getTime();
-      if (diffMs <= 0) {
-        setCountdown("00:00:00");
-        return;
-      }
-      const hrs = String(Math.floor(diffMs / 3600000)).padStart(2, "0");
-      const mins = String(Math.floor((diffMs % 3600000) / 60000)).padStart(2, "0");
-      const secs = String(Math.floor((diffMs % 60000) / 1000)).padStart(2, "0");
-      setCountdown(`${hrs}:${mins}:${secs}`);
-    }
-
-    updateCountdown();
-    const timer = setInterval(updateCountdown, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  // 3. Slot Machine Scramble
-  useEffect(() => {
-    const wordEl = rotatingWordRef.current;
-    if (!wordEl) return;
-
-    const words = heroData.words && heroData.words.length ? heroData.words : INLINE_DATA.hero.words;
-    let wordIdx = 0;
-    const scrambleLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz".split("");
-
-    let scrambleInterval = null;
-    let safetyTimer = null;
-    let rollTimer = null;
-    let mainInterval = null;
-
-    function scrambleTo(targetText) {
-      if (scrambleInterval) clearInterval(scrambleInterval);
-      if (safetyTimer) clearTimeout(safetyTimer);
-
-      let step = 0;
-      const totalSteps = 8;
-      const stepDuration = 45;
-
-      scrambleInterval = setInterval(() => {
-        step++;
-        if (step >= totalSteps) {
-          clearInterval(scrambleInterval);
-          scrambleInterval = null;
-          if (wordEl) wordEl.textContent = targetText;
-        } else if (wordEl) {
-          let scrambled = "";
-          for (let i = 0; i < targetText.length; i++) {
-            if (targetText[i] === " ") {
-              scrambled += " ";
-            } else if (i < (step / totalSteps) * targetText.length) {
-              scrambled += targetText[i];
-            } else {
-              scrambled += scrambleLetters[Math.floor(Math.random() * scrambleLetters.length)];
-            }
-          }
-          wordEl.textContent = scrambled;
-        }
-      }, stepDuration);
-
-      safetyTimer = setTimeout(() => {
-        if (scrambleInterval) {
-          clearInterval(scrambleInterval);
-          scrambleInterval = null;
-        }
-        if (wordEl) wordEl.textContent = targetText;
-      }, 400);
-    }
-
-    const onVisibilityChange = () => {
-      if (document.hidden) {
-        if (scrambleInterval) clearInterval(scrambleInterval);
-        if (safetyTimer) clearTimeout(safetyTimer);
-        if (wordEl) wordEl.textContent = words[wordIdx];
-      }
-    };
-    document.addEventListener("visibilitychange", onVisibilityChange);
-
-    mainInterval = setInterval(() => {
-      if (document.hidden) return;
-      wordIdx = (wordIdx + 1) % words.length;
-      const nextWord = words[wordIdx];
-
-      if (wordEl) {
-        wordEl.style.transform = "translateY(-110%)";
-        wordEl.style.opacity = "0";
-      }
-
-      rollTimer = setTimeout(() => {
-        if (!wordEl) return;
-        wordEl.style.transition = "none";
-        wordEl.style.transform = "translateY(110%)";
-        void wordEl.offsetHeight; // trigger reflow
-        wordEl.style.transition = "transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease";
-        wordEl.style.transform = "translateY(0)";
-        wordEl.style.opacity = "1";
-        scrambleTo(nextWord);
-      }, 260);
-    }, 3400);
-
-    return () => {
-      document.removeEventListener("visibilitychange", onVisibilityChange);
-      if (scrambleInterval) clearInterval(scrambleInterval);
-      if (safetyTimer) clearTimeout(safetyTimer);
-      if (rollTimer) clearTimeout(rollTimer);
-      if (mainInterval) clearInterval(mainInterval);
-    };
-  }, [heroData.words]);
-
-  // 4. Parallax & Huge Background Text Slide
+  // 3. Parallax & Huge Background Text Slide
   useEffect(() => {
     const handleScroll = () => {
       if (window.matchMedia("(max-width: 767px)").matches) {
@@ -446,7 +325,6 @@ export function useHeroHead({ paused = false } = {}) {
     rotatingWordRef,
     headlineRef,
     heroData,
-    countdown,
     videoFailed,
     setVideoFailed,
     isMobile,

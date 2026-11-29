@@ -1,4 +1,4 @@
-import { Store, Percent, Layers, Zap, TrendingUp } from "lucide-react";
+import { Store, Percent, Layers, Tag, TrendingUp } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { supabase, isSupabaseConfigured } from "../../lib/supabase.js";
 import { CATEGORY_TABS } from "../data/categories.js";
@@ -11,7 +11,7 @@ const INITIAL_STATS = [
     key: "deals",
     value: 66, suffix: "+", label: "Deals indexed",
     description: "Active discounted products loaded",
-    icon: Zap, color: "#8cff00", glow: "rgba(140, 255, 0, .18)", progress: 90,
+    icon: Tag, color: "#8cff00", glow: "rgba(140, 255, 0, .18)", progress: 90,
     spark: "M0 50 C20 46 30 54 50 42 S80 32 100 36 S140 16 160 20 S190 8 200 4",
   },
   {
@@ -123,9 +123,6 @@ function StatCard({ stat, index, active }) {
         onMouseLeave={leave}
         style={{ "--accent": stat.color, "--glow": stat.glow, "--soft": `${stat.color}14`, "--line": `${stat.color}45` }}
       >
-        {/* Gradient border (always faint, full + spinning on hover) */}
-        <div className="st-ring"><div className="st-spin" /></div>
-
         <div className="st-inner">
           {/* Cursor spotlight */}
           <div className="st-spot" />
@@ -152,7 +149,6 @@ function StatCard({ stat, index, active }) {
           <div className="st-top">
             <span className="st-live">
               <span className="st-dot">
-                <span className="st-dot-ping" style={{ background: stat.color }} />
                 <span className="st-dot-core" style={{ background: stat.color }} />
               </span>
               Live
@@ -162,7 +158,6 @@ function StatCard({ stat, index, active }) {
 
           {/* Icon */}
           <div className="st-icon">
-            <div className="st-icon-glow" />
             <Icon size={28} strokeWidth={1.8} className="relative" />
           </div>
 
@@ -180,7 +175,6 @@ function StatCard({ stat, index, active }) {
               style={{
                 width: active ? `${stat.progress}%` : "0%",
                 background: stat.color,
-                boxShadow: `0 0 12px ${stat.color}`,
                 transitionDelay: `${delay + 500}ms`,
               }} />
           </div>
@@ -256,11 +250,11 @@ function Stats() {
           </div>
 
           <h2 className="text-3xl font-black text-white sm:text-4xl lg:text-5xl" style={{ ...revealStyle(active, 120, 32), lineHeight: 1.12 }}>
-            Deals that <span className="st-gradient-text">move fast.</span>
+            Live store <span className="st-gradient-text">comparison numbers.</span>
           </h2>
 
           <p className="st-sub text-sm text-white/40 sm:text-base" style={revealStyle(active, 240, 28)}>
-            Real-time deal discovery across stores, categories and discounts.
+            Tracking active discounted products and price updates across verified Indian retail platforms.
           </p>
         </div>
 
@@ -282,11 +276,8 @@ function Stats() {
 
       <style>{`
         @keyframes stFloat { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(40px,-28px,0) scale(1.08); } }
-        @keyframes stSpin { to { transform: rotate(360deg); } }
         @keyframes stShift { to { background-position: 200% 0; } }
         @keyframes stBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-        @keyframes stPing { 75%,100% { transform: scale(2.4); opacity: 0; } }
-        @keyframes stPulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
 
         .st-float { animation: stFloat 18s ease-in-out infinite; }
         .st-blur { filter: blur(120px); }
@@ -309,7 +300,7 @@ function Stats() {
         .st-section .st-head { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; max-width: 46rem; text-align: center; }
         .st-section .st-badge { display: inline-flex; align-items: center; gap: .6rem; padding: .55rem 1.1rem; border-radius: 999px; border: 1px solid rgba(140, 255, 0, .28);
           background: rgba(140, 255, 0, .06); color: #8cff00; font-size: .68rem; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; }
-        .st-section .st-badge-dot { width: .4rem; height: .4rem; border-radius: 999px; background: #8cff00; animation: stPulse 1.8s ease-in-out infinite; }
+        .st-section .st-badge-dot { width: .4rem; height: .4rem; border-radius: 999px; background: #8cff00; }
         .st-section .st-sub { max-width: 34rem; line-height: 1.8; }
         .st-section .st-grid { width: 100%; display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
 
@@ -320,12 +311,8 @@ function Stats() {
           transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s ease, filter .35s ease, box-shadow .35s ease;
           will-change: transform;
         }
-        .st-section .st-card:hover { --s: 1.05; z-index: 5; box-shadow: 0 40px 70px -32px var(--accent); }
+        .st-section .st-card:hover { --s: 1.05; z-index: 5; box-shadow: 0 20px 30px -15px rgba(0, 0, 0, 0.7); }
         .st-section .st-grid:has(.st-card:hover) .st-card:not(:hover) { --s: .96; opacity: .6; filter: saturate(.7); }
-        .st-section .st-ring { position: absolute; inset: 0; border-radius: 26px; overflow: hidden; pointer-events: none; }
-        .st-section .st-spin { position: absolute; inset: -100%; opacity: 0; transition: opacity .5s ease; animation: stSpin 7s linear infinite;
-          background: conic-gradient(from 0deg, var(--accent), #38BDF8, #A855F7, #FFD60A, var(--accent)); }
-        .st-section .st-card:hover .st-spin { opacity: .8; }
 
         .st-section .st-inner { position: relative; display: flex; flex-direction: column; align-items: center; height: 100%; min-height: 290px;
           padding: 2rem 1.5rem 2.25rem; overflow: hidden; border-radius: 25px; background: #080808; text-align: center; }
@@ -339,16 +326,13 @@ function Stats() {
         .st-section .st-live { display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .65rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.1);
           background: rgba(255,255,255,.025); color: rgba(255,255,255,.4); font-size: .6rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
         .st-section .st-dot { position: relative; display: flex; width: .4rem; height: .4rem; }
-        .st-section .st-dot-ping { position: absolute; inset: 0; border-radius: 999px; opacity: .6; animation: stPing 1.8s cubic-bezier(0,0,.2,1) infinite; }
         .st-section .st-dot-core { position: relative; width: .4rem; height: .4rem; border-radius: 999px; }
         .st-section .st-trend { opacity: .25; transition: all .3s ease; }
         .st-section .st-card:hover .st-trend { opacity: .9; transform: translate(4px,-4px); }
 
         .st-section .st-icon { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 4rem; height: 4rem; margin: 1.75rem 0 1.5rem;
           border-radius: 1rem; border: 1px solid var(--line); background: var(--soft); color: var(--accent); transition: all .5s cubic-bezier(.34,1.56,.64,1); }
-        .st-section .st-icon-glow { position: absolute; inset: 0; border-radius: 1rem; background: var(--accent); filter: blur(18px); opacity: .25; transition: opacity .5s ease; }
         .st-section .st-card:hover .st-icon { transform: rotate(-6deg) scale(1.12); background: var(--accent); color: #050505; }
-        .st-section .st-card:hover .st-icon-glow { opacity: .7; }
         .st-section .st-num { position: relative; z-index: 1; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; transition: color .3s ease; }
         .st-section .st-card:hover .st-num { color: var(--accent); }
         .st-section .st-suffix { color: var(--accent); }
@@ -362,7 +346,7 @@ function Stats() {
 
         .st-section .st-status { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .6rem; color: rgba(255,255,255,.28);
           font-size: .62rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; text-align: center; }
-        .st-section .st-status-dot { width: .4rem; height: .4rem; border-radius: 999px; background: #8cff00; box-shadow: 0 0 10px #8cff00; animation: stPulse 1.8s ease-in-out infinite; }
+        .st-section .st-status-dot { width: .4rem; height: .4rem; border-radius: 999px; background: #8cff00; }
 
         @media (min-width: 640px) {
           .st-section { padding: 6rem 0; }

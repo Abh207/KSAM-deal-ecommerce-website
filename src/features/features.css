@@ -928,13 +928,13 @@
   user-select: none;
 }
 
-/* Right-side Inner Card */
+/* Right-side Form Container (Flattened, no nested card) */
 .ft-welcome-form-card {
-  background: var(--su-surface);
-  border-radius: 20px;
-  box-shadow: var(--su-shadow-raised);
-  padding: clamp(28px, 4vw, 38px);
-  border: 1px solid var(--su-border-secondary);
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  border: none;
 }
 
 .ft-form-card-header {
@@ -1631,7 +1631,7 @@
   }
 
   .ft-welcome-form-card {
-    padding: 20px 16px;
+    padding: 0;
   }
 
   .ft-countdown-tiles {

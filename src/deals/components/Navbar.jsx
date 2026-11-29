@@ -1469,7 +1469,6 @@ export default function Navbar({ onProductClick, onViewAll, searchPlaceholder })
                 aria-label={`View shopping cart with ${count} items`}
                 onClick={() => setIsCartOpen(true)}
               >
-                <div className="kh-nav-cart-conic-ring" aria-hidden="true" />
                 <div className="kh-nav-cart-inner">
                   <svg
                     className="kh-nav-cart-icon"
@@ -1477,7 +1476,7 @@ export default function Navbar({ onProductClick, onViewAll, searchPlaceholder })
                     height="20"
                     viewBox="0 0 24 24"
                     fill="none"
-                    stroke="url(#khNavCartIconGrad)"
+                    stroke="currentColor"
                     strokeWidth="2.2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -1505,22 +1504,19 @@ export default function Navbar({ onProductClick, onViewAll, searchPlaceholder })
                 aria-label={userSession ? "Open your profile" : "Sign in to KSAM Deal"}
               >
                 {userSession ? (
-                  <>
-                    <div className="kh-nav-avatar-ring" aria-hidden="true" />
-                    <div className="kh-nav-avatar-inner">
-                      {userProfile?.avatar_url ? (
-                        <img
-                          src={userProfile.avatar_url}
-                          alt={userProfile.full_name || "Profile avatar"}
-                          className="kh-nav-avatar-img"
-                        />
-                      ) : (
-                        <div className="kh-nav-avatar-initials">
-                          {getInitials(userProfile, userSession)}
-                        </div>
-                      )}
-                    </div>
-                  </>
+                  <div className="kh-nav-avatar-inner">
+                    {userProfile?.avatar_url ? (
+                      <img
+                        src={userProfile.avatar_url}
+                        alt={userProfile.full_name || "Profile avatar"}
+                        className="kh-nav-avatar-img"
+                      />
+                    ) : (
+                      <div className="kh-nav-avatar-initials">
+                        {getInitials(userProfile, userSession)}
+                      </div>
+                    )}
+                  </div>
                 ) : (
                   <div className="kh-nav-avatar-guest-inner">
                     <svg

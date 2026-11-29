@@ -6,45 +6,11 @@ import {
     Globe
 } from "lucide-react";
 
-import { useEffect, useState } from "react";
+import React from "react";
 
 
 function Hero() {
-
-    const phrases = [
-        "FIND THE DEAL.",
-        "COMPARE SMARTER.",
-        "SAVE MORE.",
-        "SHOP WITHOUT NOISE."
-    ];
-
-
-    const [index, setIndex] =
-        useState(0);
-
-
-    useEffect(() => {
-
-        const timer =
-            setInterval(() => {
-
-                setIndex(
-                    previous =>
-                        (previous + 1) %
-                        phrases.length
-                );
-
-            }, 2500);
-
-
-        return () =>
-            clearInterval(timer);
-
-    }, []);
-
-
     return (
-
         <section
             id="home"
             className="
@@ -55,38 +21,6 @@ function Hero() {
                 pt-32
             "
         >
-
-            {/* Background */}
-
-            <div
-                className="
-                    pointer-events-none
-                    absolute
-                    left-[10%]
-                    top-40
-                    h-72
-                    w-72
-                    rounded-full
-                    bg-[#8cff00]/10
-                    blur-[100px]
-                "
-            />
-
-            <div
-                className="
-                    pointer-events-none
-                    absolute
-                    right-[10%]
-                    top-72
-                    h-80
-                    w-80
-                    rounded-full
-                    bg-[#38BDF8]/10
-                    blur-[110px]
-                "
-            />
-
-
             <div
                 className="
                     relative
@@ -100,11 +34,8 @@ function Hero() {
                     lg:grid-cols-2
                 "
             >
-
                 {/* Text */}
-
                 <div>
-
                     <div
                         className="
                             mb-6
@@ -113,24 +44,17 @@ function Hero() {
                             gap-2
                             rounded-full
                             border
-                            border-[#8cff00]/20
-                            bg-[#8cff00]/5
+                            border-[#84cc16]/25
+                            bg-[#84cc16]/10
                             px-4
                             py-2
                             text-sm
-                            text-[#8cff00]
+                            text-[#84cc16]
                         "
                     >
-
-                        <Zap
-                            size={15}
-                            fill="currentColor"
-                        />
-
+                        <Zap size={15} fill="currentColor" />
                         Your personal deal hunter
-
                     </div>
-
 
                     <h1
                         className="
@@ -144,25 +68,11 @@ function Hero() {
                             lg:text-8xl
                         "
                     >
-
-                        {phrases[index]}
-
-                        <span
-                            className="
-                                block
-                                bg-gradient-to-r
-                                from-[#8cff00]
-                                via-white
-                                to-[#38BDF8]
-                                bg-clip-text
-                                text-transparent
-                            "
-                        >
+                        FIND THE DEAL.
+                        <span className="block text-[#84cc16]">
                             NOT THE NOISE.
                         </span>
-
                     </h1>
-
 
                     <p
                         className="
@@ -179,7 +89,6 @@ function Hero() {
                         to the original seller.
                     </p>
 
-
                     <div
                         className="
                             mt-10
@@ -188,7 +97,6 @@ function Hero() {
                             gap-4
                         "
                     >
-
                         <a
                             href="#deals"
                             className="
@@ -196,24 +104,20 @@ function Hero() {
                                 items-center
                                 gap-2
                                 rounded-xl
-                                bg-[#8cff00]
+                                bg-[#84cc16]
                                 px-6
                                 py-4
                                 font-black
                                 text-black
                                 transition
                                 hover:-translate-y-1
-                                hover:shadow-[0_0_35px_rgba(140, 255, 0, .3)]
+                                hover:bg-[#65a30d]
+                                hover:shadow-lg
                             "
                         >
                             Explore Deals
-
-                            <ArrowRight
-                                size={18}
-                            />
-
+                            <ArrowRight size={18} />
                         </a>
-
 
                         <a
                             href="#how"
@@ -231,19 +135,14 @@ function Hero() {
                                 text-white
                                 backdrop-blur
                                 transition
-                                hover:border-[#38BDF8]
-                                hover:text-[#38BDF8]
+                                hover:border-white/30
+                                hover:bg-white/10
                             "
                         >
-
                             <Play size={17} />
-
                             How It Works
-
                         </a>
-
                     </div>
-
 
                     <div
                         className="
@@ -255,11 +154,10 @@ function Hero() {
                             text-gray-500
                         "
                     >
-
                         <span className="flex gap-2">
                             <ShieldCheck
                                 size={17}
-                                className="text-[#8cff00]"
+                                className="text-[#84cc16]"
                             />
                             Verified links
                         </span>
@@ -267,18 +165,14 @@ function Hero() {
                         <span className="flex gap-2">
                             <Globe
                                 size={17}
-                                className="text-[#38BDF8]"
+                                className="text-gray-400"
                             />
                             Multiple stores
                         </span>
-
                     </div>
-
                 </div>
 
-
                 {/* Visual */}
-
                 <div
                     className="
                         relative
@@ -287,35 +181,6 @@ function Hero() {
                         lg:block
                     "
                 >
-
-                    <div
-                        className="
-                            absolute
-                            left-10
-                            top-20
-                            h-72
-                            w-72
-                            rounded-full
-                            bg-[#8cff00]/10
-                            blur-[100px]
-                        "
-                    />
-
-
-                    <div
-                        className="
-                            absolute
-                            right-10
-                            top-10
-                            h-64
-                            w-64
-                            rounded-full
-                            bg-[#38BDF8]/10
-                            blur-[100px]
-                        "
-                    />
-
-
                     <div
                         className="
                             absolute
@@ -332,29 +197,21 @@ function Hero() {
                             animate-float
                         "
                     >
-
                         <img
-                            src={phrases.length
-                                ? "images/remote/unsplash_1505740420928-5e560c06d30e.webp"
-                                : ""}
+                            src="images/remote/unsplash_1505740420928-5e560c06d30e.webp"
                             alt="Featured headphones"
                             className="h-72 w-full object-cover"
                         />
 
                         <div className="p-5">
-
                             <p className="text-gray-400">
                                 Wireless Headphones
                             </p>
-
-                            <p className="mt-1 text-2xl font-black text-[#8cff00]">
+                            <p className="mt-1 text-2xl font-black text-[#84cc16]">
                                 ₹1,499
                             </p>
-
                         </div>
-
                     </div>
-
 
                     <div
                         className="
@@ -375,7 +232,6 @@ function Hero() {
                             animationDelay: "1.2s"
                         }}
                     >
-
                         <img
                             src="images/remote/unsplash_1523275335684-37898b6baf30.webp"
                             alt="Smart watch"
@@ -387,24 +243,19 @@ function Hero() {
                         />
 
                         <div className="p-4">
-
                             <p className="text-gray-400">
                                 Smart Watch
                             </p>
-
-                            <p className="text-xl font-black text-[#38BDF8]">
+                            <p className="text-xl font-black text-[#84cc16]">
                                 ₹1,999
                             </p>
-
                         </div>
-
                     </div>
-
                 </div>
-
             </div>
-
         </section>
+    );
+}
 
     );
 

@@ -7,6 +7,7 @@ const testimonialTemplate =
     document.querySelector("#testimonialTemplate");
 
 const showTestimonials = () => {
+    if (!testimonialContainer || !testimonialTemplate) return;
 
     testimonials.forEach((testimonial) => {
 
