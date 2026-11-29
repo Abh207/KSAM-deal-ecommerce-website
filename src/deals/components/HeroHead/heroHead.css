@@ -184,14 +184,19 @@
   --safe-bottom: 96px;
   position: relative;
   width: 100%;
-  height: 100svh;
-  min-height: 100svh;
-  max-height: 920px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: 100dvh;
+  max-height: none;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
   overflow: hidden;
   background: #010204;
   padding-top: var(--nav-h);
+  padding-bottom: 40px;
+  box-sizing: border-box;
 }
 
 /* Background Layer */
@@ -1245,15 +1250,18 @@
   .kh-root .hero {
     --safe-top: calc(var(--nav-h) + 12px);
     --safe-bottom: 32px;
-    height: 100svh;
-    min-height: 100svh;
-    max-height: 920px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: 100dvh;
+    max-height: none;
     display: flex;
-    align-items: center;
-    justify-content: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
     position: relative;
     padding-top: var(--nav-h);
-    padding-bottom: 0;
+    padding-bottom: 40px;
+    box-sizing: border-box;
   }
 
   /* Tablet: Video layer width about 70%, right aligned */
@@ -1392,84 +1400,90 @@
     --card-btn-size: 30px;
   }
 
-  /* Two-Part Stacked Hero (Phone Only): follows content height */
+  /* Full Viewport Height Hero (Phone): 100vh followed by 100dvh */
   .kh-root .hero {
     --safe-top: calc(var(--nav-h) + 12px);
     --safe-bottom: 24px;
-    height: auto;
-    min-height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: 100dvh;
     max-height: none;
     padding-top: var(--nav-h);
-    padding-bottom: 24px;
+    padding-bottom: 48px;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
+    justify-content: center;
     align-items: stretch;
     position: relative;
-    overflow-x: clip;
+    overflow: hidden;
     background: #010204;
+    box-sizing: border-box;
   }
 
-  /* Background layer acts as top block in document flow */
+  /* Background layer covers 100% of the full viewport height */
   .kh-root .hero-bg-layer {
-    position: relative;
-    inset: auto;
+    position: absolute;
+    inset: 0;
     width: 100%;
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    height: 100%;
+    display: block;
     background: #010204;
     overflow: hidden;
     z-index: 1;
     pointer-events: none;
   }
 
-  /* 1. TOP VIDEO SECTION: 100% width, aspect-ratio 16/10, gentle fade */
+  /* Full-bleed video wrapper covering 100% height */
   .kh-root .hero-video-wrapper {
-    position: relative;
-    top: auto;
-    left: auto;
-    right: auto;
-    bottom: auto;
+    position: absolute;
+    inset: 0;
     width: 100%;
-    aspect-ratio: 16 / 10;
-    max-height: 50vh;
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
     background: #010204;
     transform: none;
     overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    -webkit-mask-image: 
-      linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%),
-      linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
-    mask-image: 
-      linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%),
-      linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-composite: intersect;
+    display: block;
+    -webkit-mask-image: none;
+    mask-image: none;
+    z-index: 1;
   }
 
-  /* Video inside: full opacity, centered, complete phone artwork visible */
+  /* Background video covering full height with no black bars */
   .kh-root .hero-video,
   .kh-root .hero-poster-fallback {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
     object-position: center center;
-    opacity: 1;
+    opacity: 0.6;
     mix-blend-mode: screen;
     transform: none;
     -webkit-mask-image: none;
     mask-image: none;
-    z-index: 2;
+    z-index: 1;
   }
 
-  /* Hide desktop overlays on phones so video is 100% clear with no text over it */
-  .kh-root .hero-readability-overlay,
+  /* Directional gradient scrim covering full height behind content */
+  .kh-root .hero-readability-overlay {
+    position: absolute;
+    inset: 0;
+    display: block !important;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(1, 2, 4, 0.65) 0%,
+      rgba(1, 2, 4, 0.72) 38%,
+      rgba(1, 2, 4, 0.9) 75%,
+      #010204 100%
+    );
+  }
+
+  /* Hide unnecessary decorative overlays */
   .kh-root .hero-overlay-left,
   .kh-root .hero-overlay-top,
   .kh-root .hero-overlay-bottom,
@@ -1478,27 +1492,22 @@
     display: none !important;
   }
 
-  /* 2. BOTTOM CONTENT SECTION: sits directly below video with light bottom-to-top gradient scrim */
+  /* Content wrap centered vertically within the 100dvh hero */
   .kh-root .hero-content-wrap {
     position: relative;
     z-index: 10;
-    margin-top: -16px;
-    padding: 24px 20px 28px 20px;
+    margin: 0;
+    padding: 0 20px;
     width: 100%;
     max-width: 100%;
     height: auto;
+    flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
+    justify-content: center;
     align-items: stretch;
     box-sizing: border-box;
-    background: linear-gradient(
-      to top,
-      #010204 0%,
-      rgba(1, 2, 4, 0.98) 60%,
-      rgba(1, 2, 4, 0.45) 92%,
-      transparent 100%
-    );
+    background: transparent;
     pointer-events: auto;
   }
 
@@ -1508,7 +1517,10 @@
     transform: none !important;
     opacity: 1 !important;
     gap: 0;
+    display: flex;
+    flex-direction: column;
     align-items: flex-start;
+    justify-content: center;
   }
 
   .kh-root .hero-title {
@@ -1580,9 +1592,15 @@
     justify-content: center;
   }
 
-  /* Keep scroll indicator hidden on phone */
+  /* Scroll indicator anchored cleanly near bottom */
   .kh-root .hero-scroll-indicator {
-    display: none;
+    display: flex;
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    pointer-events: auto;
   }
 
   .kh-root .marquee-arena {
